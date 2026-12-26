@@ -1,0 +1,47 @@
+<dialog id="take" aria-labelledby="takeTitle">
+  <div class="takeHead">
+    <h2 id="takeTitle">我的机位</h2>
+    <button id="loadCam" type="button" title="从本地 JSON 文件继续取景"><svg viewBox="0 0 24 24"><path d="M4 13V6h6l2 2h8v5m-18 8 2-9h18l-2 9Z"/></svg>读入机位</button>
+    <input type="file" id="chooseCam" hidden accept=".json,application/json">
+    <button type="button" id="quitTake" title="关闭" aria-label="关闭机位面板" autofocus><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div id="takeBody">
+    <div id="frameCol">
+      <div id="film"><canvas id="matte" width="960" height="600" aria-label="取景画面"></canvas></div>
+      <div id="takeMeta"><span id="takeInfo"></span><span id="takeSize"></span></div>
+    </div>
+    <div id="renderCol">
+      <div id="cropList" aria-label="选择输出画幅">
+        <button type="button" data-crop="view" aria-pressed="true">原幅</button>
+        <button type="button" data-crop="wide" aria-pressed="false">16∶9</button>
+        <button type="button" data-crop="cinema" aria-pressed="false">2.4∶1</button>
+        <button type="button" data-crop="square" aria-pressed="false">1∶1</button>
+        <button type="button" data-crop="tall" aria-pressed="false">9∶16</button>
+      </div>
+      <button type="button" id="quickPng" class="takeAct"><svg viewBox="0 0 24 24"><path d="m3 20 7-7 4 4 2-2 5 5M3 4h18v16H3z"/><circle cx="15.5" cy="9" r="1.4"/></svg>保存网页图片<span>PNG</span></button>
+      <div id="camOpts">
+        <div id="filmLabel"><b>在 Blender 中渲染</b><span>Cycles</span></div>
+        <label><span>光照</span>
+          <select id="camStyle" aria-label="Blender 光照">
+            <option value="auto">跟随当前光照</option>
+            <option value="hero">晴午</option>
+            <option value="warm">雨后斜阳</option>
+            <option value="ruby">霞光</option>
+            <option value="gilt">晚霞与灯火</option>
+            <option value="azure">蓝调时分</option>
+            <option value="reflect">夜色</option>
+          </select>
+        </label>
+        <label><span>背景</span>
+          <select id="camBack" aria-label="Blender 背景">
+            <option value="full">街区、江面与远山</option>
+            <option value="alpha">独立校区 · 透明底</option>
+          </select>
+        </label>
+        <button type="button" class="takeAct" id="recordCam"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>导出机位<span>JSON</span></button>
+        <p id="takeTip">把导出的文件拖至工程目录里的「渲染我的机位.cmd」。机位保存取景参数，不含模型。光影与材质以 Blender 渲染为准。</p>
+      </div>
+    </div>
+  </div>
+  <p id="readError" role="status" hidden></p>
+</dialog>

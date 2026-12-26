@@ -1,0 +1,69 @@
+# 杭州二中 · 滨江校区
+
+**杭州第二中学滨江本部室外三维复原**　[下载模型与成片](https://github.com/Loughshinny102/HZ2-Binjiang/releases) · [复建步骤](复建说明.md) · [资料来源](来源与使用.md) · [许可与署名](LICENSES.md)
+
+![从东信大道一侧望向校园、钱塘江与远山。Blender Cycles 渲染](docs/gallery/01_cover.jpg)
+
+从南门的校名石到碎心湖，从教学楼的连廊到田径场的银色挑檐。项目以米为单位重建滨江本部、西区旧校舍和部分周边环境。下方画面均由同一套三维几何渲染。
+
+| 教学楼群与涌泉广场 | 映在水面的君复体育馆 |
+| --- | --- |
+| ![中庭、行政楼与各幢教学楼](docs/gallery/04_court.jpg) | ![体育馆与涌泉石](docs/gallery/10_mirror.jpg) |
+| **新看台与八道跑道** | **膜顶球场与计时架** |
+| ![新看台与跑道](docs/gallery/grandstand.jpg) | ![阴天的膜顶球场与计时架](docs/gallery/canopy.jpg) |
+| **鹤琴书院** | **游泳馆拱顶** |
+| ![鹤琴书院朝向跑道的立面](docs/gallery/heqin.jpg) | ![游泳馆拱顶](docs/gallery/poolvault.jpg) |
+
+## 看模型
+
+- **Blender**　打开 `HZ2_Binjiang.blend`，从 61 台相机中选取机位。文件内嵌贴图，使用 Cycles。可以直接查看模型，无需开启脚本自动执行。
+- **其他引擎**　标准 `HZ2_Binjiang.glb` 按片区分组，采用轻量树木和简化材质，不包含 Cycles 的体积光、完整着色器和相机布景。
+- **浏览器**　离线预览支持旋转、缩放、跳转地标。浏览完整图册时，将同一版的分卷解压到同一目录，从 `打开校园.html` 进入。[模型导览](模型导览.md)中的本地链接对应完整离线目录。
+
+## 怎样判断新旧
+
+改建前的航拍能约束球场和屋顶的位置。辨别近年的看台、风雨球场、围网和计时横臂时，再看有日期的[运动会](https://www.dskb.cn/articles/2026-10-22/d5lvWQnREjt)、[球赛](https://www.dskb.cn/articles/2026-03-19/rBVpvBbZBZm)和[体育馆活动](https://www.dskb.cn/articles/2025-05-29/Z4Trqlhq_zG)资料。现状场景没有保留游泳馆旁已撤去的黑顶白墙临时棚。早期篮球场只在对应年代的对照镜位中出现。
+
+- **定位**　[OSM 输入](assets/context.osm)、[相机表](assets/cameras.json)、[总图与留出点拟合](src/flight_fit.py)。
+- **体育区**　[新看台](src/grandstand.py)、[球场棚](src/covered.py)、[泳馆拱线核对](src/check_pool_curve.py)、[计时架位置拟合](src/fit_timing.py)。
+- **高度**　[CNBH 屋顶覆盖率与高度对照](src/roof_check.py)采用早期格网。重建高度综合立面、楼层及各方向轮廓估算，像素偏差不能换算成实地测量精度。
+
+模型来自不同日期的公开资料和现场校核，未使用竣工图或激光扫描。遮挡面、部分楼高、植被、灯光、远景和室内窗景含有推断或艺术处理。本项目独立制作，与校方无隶属关系。
+
+![碎心湖、桥和午后的红砖楼](docs/gallery/13_lakepath.jpg)
+
+## 从源码复建
+
+测试环境为 Windows x64、Python 3.13、Blender 5.3.1 和 Node.js 24。推荐使用一份新的可写目录。源码包含重建输入，成片和两个大型模型单独放在 Releases。无需抓取校方页面、提供私人照片或购买地图服务。
+
+```powershell
+git clone https://github.com/Loughshinny102/HZ2-Binjiang.git
+Set-Location HZ2-Binjiang
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -B src/rebuild.py environment
+python -B src/rebuild.py webdeps
+python -B src/rebuild.py geometry native glb
+```
+
+如果 Blender 不在默认位置，使用 `--blender` 指定可执行文件。字体文件名见 [font_paths.py](src/font_paths.py)，可设置环境变量 `HZ2_FONT_DIR`。默认沿用随仓库提供的窗景 EXR。重建会更新部分派生资源，已有模型受覆盖保护。
+
+| 需要的结果 | 在前一步成功后执行 |
+| --- | --- |
+| 仅渲染一张 4K 图 | `python -B src/produce.py --job still --select cover` |
+| 仅渲染场地近景 | `python -B src/site_angles.py` 和 `python -B src/cloud_light.py` |
+| 全部影像与图纸 | `python -B src/rebuild.py images editions drawings` |
+| 离线页面、PDF 和整体验收 | `python -B src/rebuild.py pages test` |
+
+完整渲染包含 120 张平面图和 26 处昼暮双时段 8K 全景，耗时和显存开销较大。可用 `--cpu` 禁用 GPU 渲染。校验页面使用浏览器，建议安装 Edge 或 Chrome。首次研究建筑时可以只执行 `geometry`，查看生成的 GeoJSON 和各项误差表。
+
+## 复用
+
+原创程序采用 [GPL-3.0-or-later](LICENSE)，独立 PDF 检查程序采用 AGPL-3.0-or-later。原创模型与图像采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。地图、照片与第三方素材保留原许可，详见[开放许可与署名](LICENSES.md)。
+
+OpenFreeMap · © OpenMapTiles · © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0 · Overture Maps Foundation · [CNBH](https://zenodo.org/records/7064268) · Terrain Tiles · Poly Haven · Three.js
+
+## English
+
+An independent, open-source reconstruction of the Binjiang campus of Hangzhou No. 2 High School, Zhejiang, China. The repository includes procedural geometry, render recipes, camera registration, source data and offline WebGL tools. Large prebuilt models and images are distributed through [GitHub Releases](https://github.com/Loughshinny102/HZ2-Binjiang/releases). Dimensions inferred from photographs are approximate. See [licensing](LICENSES.md) for the separate terms covering code, original artwork and map data.

@@ -1,0 +1,35 @@
+#northlook .northNav{display:flex;gap:0;margin:19px 0 21px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+#northlook .northNav button{font-size:15px;padding:9px 14px 12px;color:var(--soft);border-bottom:3px solid transparent}
+#northlook .northNav button[aria-pressed=true]{border-color:var(--accent);color:var(--ink);font-weight:600}
+#northlook .northStage{background:#172e3a;position:relative;overflow:hidden;border-radius:6px}
+#northScene.detailPlot{display:block;width:100%;max-width:none;height:auto;aspect-ratio:1880/1280}
+#northLabels g[data-pin]{cursor:pointer}
+#northLabels text{fill:white;font:600 1px "Segoe UI",sans-serif;user-select:none}
+#northZoom{position:absolute;right:14px;top:14px;background:#102639dd;color:white;padding:8px 14px;border-radius:25px;font-size:13px;letter-spacing:.04em}
+#northZoom:hover{background:#142e40}
+#northlook h4{margin-top:4px}
+#northlook .under{margin-top:9px;align-items:flex-start;gap:7px 17px;flex-wrap:wrap}
+#northlook .under label{display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}
+#northlook .under small{font-size:13px;line-height:1.65}
+.northChoices{display:flex;gap:6px 9px;flex-wrap:wrap;margin:17px 0}
+.northChoices button{padding:6px 10px;font-size:14px;background:var(--shade);border-radius:4px;color:var(--ink)}
+.northChoices button[aria-pressed=true]{background:var(--ink);color:white}
+.northChoices b{font:600 12.5px "Segoe UI",sans-serif;margin-right:7px;opacity:.77}
+#northText{min-height:4.8em;line-height:1.85}
+.northLegend{display:flex;flex-wrap:wrap;gap:5px 16px;margin:18px 0 0;font-size:13px}
+.northLegend span{display:flex;align-items:center;gap:6px}
+.northLegend i{height:11px;width:11px;display:inline-block}
+.nObs{background:#ffca43;border-radius:50%;border:1px solid #b06b24}
+.nModel{border:2px solid #159488}
+.nMap{background:#c45686;transform:rotate(45deg) scale(.83)}
+#northStats{margin-top:11px}
+#northScope{color:var(--soft)}
+@media(max-width:620px){
+ #northlook .northNav{display:grid;grid-template-columns:1fr 1fr}
+ #northlook .northNav button{font-size:14px;padding:8px}
+ #northlook .under div{row-gap:5px}
+ #northZoom{top:8px;right:8px;font-size:12px;padding:5px 10px}
+ #northText{min-height:0}
+ #northlook #northTitle{margin-block:0 8px}
+ #northlook .northChoices{margin-block:11px}
+}

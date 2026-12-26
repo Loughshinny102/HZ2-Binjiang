@@ -1,0 +1,385 @@
+{
+ "matched": [
+  {
+   "id": "sc32",
+   "cam": "lakepath",
+   "title": "碎心湖全景",
+   "key": "garden-fit",
+   "index": 0
+  },
+  {
+   "id": "sc29",
+   "cam": "lakepath",
+   "title": "淳佑桥",
+   "key": "garden-fit",
+   "index": 1
+  },
+  {
+   "id": "sc04",
+   "cam": "brink",
+   "title": "桥畔花枝",
+   "key": "garden-fit",
+   "index": 2
+  },
+  {
+   "id": "vrgarden",
+   "cam": "leaf",
+   "title": "中心花园上空",
+   "key": "garden-fit",
+   "index": 3
+  },
+  {
+   "id": "vrwest",
+   "cam": "westpond",
+   "title": "碎心湖西岸",
+   "key": "garden-fit",
+   "index": 4
+  },
+  {
+   "id": "northa",
+   "cam": "northstar",
+   "title": "操场上空望西北",
+   "key": "north-fit",
+   "index": 0
+  },
+  {
+   "id": "northfield",
+   "cam": "northstar",
+   "title": "草坪望北楼",
+   "key": "north-fit",
+   "index": 1
+  },
+  {
+   "id": "northcourt",
+   "cam": "natatorium",
+   "title": "篮球场望北",
+   "key": "north-fit",
+   "index": 2
+  },
+  {
+   "id": "northline",
+   "cam": "northstar",
+   "title": "直道尽头",
+   "key": "north-fit",
+   "index": 3
+  },
+  {
+   "id": "heqin",
+   "cam": "northstar",
+   "title": "鹤琴书院南门厅",
+   "key": "north-fit",
+   "index": 4
+  },
+  {
+   "id": "swfront",
+   "cam": "natatorium",
+   "title": "游泳馆西南角",
+   "key": "north-fit",
+   "index": 5
+  },
+  {
+   "id": "snowview",
+   "cam": "mirror",
+   "title": "雪日校训墙",
+   "key": "reverse-fit",
+   "index": null
+  }
+ ],
+ "studies": [
+  {
+   "id": "abovehall",
+   "cam": "atlas",
+   "title": "蕙兰之厅 · 石阶与广场",
+   "key": "terrace-fit"
+  },
+  {
+   "id": "gatecourt",
+   "cam": "gum",
+   "title": "君复体育馆 · 旗台与入口",
+   "key": "flag-court"
+  },
+  {
+   "id": "flightfit",
+   "cam": "cover",
+   "title": "东信大道上空 · 校园轮廓",
+   "key": "campus-flight"
+  },
+  {
+   "id": "westfit",
+   "cam": "atlas",
+   "title": "西区校舍 · 迁校前的屋面",
+   "key": "west-flight"
+  },
+  {
+   "id": "roofbay",
+   "cam": "atlas",
+   "title": "教学综合楼 · 屋顶分区",
+   "key": "north-silhouette",
+   "station": {
+    "eye": [
+     125.0,
+     156.0,
+     80.0
+    ],
+    "aim": [
+     149.0,
+     214.0,
+     47.0
+    ],
+    "lens": 35.0
+   }
+  },
+  {
+   "id": "panels",
+   "cam": "trackhigh",
+   "title": "教学综合楼 · 板面与支架",
+   "key": "north-silhouette",
+   "station": {
+    "eye": [
+     157.4,
+     205.05,
+     51.69
+    ],
+    "aim": [
+     162.91,
+     212.74,
+     47.87
+    ],
+    "lens": 24.82
+   }
+  },
+  {
+   "id": "crowns",
+   "cam": "atlas",
+   "title": "北望钱塘江 · 双塔斜顶",
+   "key": "north-silhouette",
+   "station": {
+    "eye": [
+     75.0,
+     211.0,
+     125.3
+    ],
+    "aim": [
+     96.0,
+     337.0,
+     79.9
+    ],
+    "lens": 31.0
+   }
+  }
+ ],
+ "seasons": [
+  {
+   "id": "early",
+   "cam": "tulip",
+   "title": "春 · 花下读书",
+   "file": "01_early.png"
+  },
+  {
+   "id": "earlybank",
+   "cam": "westpond",
+   "title": "春 · 湖光照花",
+   "file": "02_earlybank.png"
+  },
+  {
+   "id": "earlyarch",
+   "cam": "walk",
+   "title": "春 · 风过长廊",
+   "file": "03_earlyarch.png"
+  },
+  {
+   "id": "earlyblue",
+   "cam": "northstar",
+   "title": "春 · 花枝映桥",
+   "file": "04_earlyblue.png"
+  },
+  {
+   "id": "lily",
+   "cam": "waterlily",
+   "title": "夏 · 一叶一花",
+   "file": "05_lily.png"
+  },
+  {
+   "id": "green",
+   "cam": "volleyball",
+   "title": "夏 · 球网之间",
+   "file": "06_green.png"
+  },
+  {
+   "id": "daybreak",
+   "cam": "faculty",
+   "title": "夏 · 林间楼影",
+   "file": "07_daybreak.png"
+  },
+  {
+   "id": "showers",
+   "cam": "rainbow",
+   "title": "夏 · 云开雨霁",
+   "file": "08_showers.png"
+  },
+  {
+   "id": "harvest",
+   "cam": "eastdorm",
+   "title": "秋 · 寝室窗前",
+   "file": "09_harvest.png"
+  },
+  {
+   "id": "harvestgold",
+   "cam": "natatorium",
+   "title": "秋 · 落叶成行",
+   "file": "10_harvestgold.png"
+  },
+  {
+   "id": "harvestyard",
+   "cam": "xiwen",
+   "title": "秋 · 希文楼下",
+   "file": "11_harvestyard.png"
+  },
+  {
+   "id": "harvestflight",
+   "cam": "flight",
+   "title": "秋 · 望江",
+   "file": "12_harvestflight.png"
+  },
+  {
+   "id": "snowcourt",
+   "cam": "hero",
+   "title": "冬 · 广场新雪",
+   "file": "13_snowcourt.png"
+  },
+  {
+   "id": "snowlake",
+   "cam": "lakepath",
+   "title": "冬 · 素桥",
+   "file": "14_snowlake.png"
+  },
+  {
+   "id": "snowgate",
+   "cam": "gate",
+   "title": "冬 · 校门初雪",
+   "file": "15_snowgate.png"
+  },
+  {
+   "id": "snowbridgeeve",
+   "cam": "reflect",
+   "title": "冬 · 苍茫桥灯",
+   "file": "16_snowbridgeeve.png"
+  }
+ ],
+ "large": [
+  {
+   "id": "cover",
+   "cam": "cover",
+   "file": "cover.png"
+  },
+  {
+   "id": "atlas",
+   "cam": "atlas",
+   "file": "atlas.png"
+  },
+  {
+   "id": "ortho",
+   "cam": "ortho",
+   "file": "ortho.png"
+  },
+  {
+   "id": "hero",
+   "cam": "hero",
+   "file": "hero.png"
+  },
+  {
+   "id": "lakepath",
+   "cam": "lakepath",
+   "file": "lakepath.png"
+  },
+  {
+   "id": "gilt",
+   "cam": "gilt",
+   "file": "gilt.png"
+  },
+  {
+   "id": "reflect",
+   "cam": "reflect",
+   "file": "reflect.png"
+  },
+  {
+   "id": "afterglow",
+   "cam": "afterglow",
+   "file": "afterglow.png"
+  }
+ ],
+ "visions": [
+  {
+   "id": "firstlight",
+   "title": "第一道光",
+   "cam": "warm",
+   "part": "晨光"
+  },
+  {
+   "id": "plane",
+   "title": "飞向 203",
+   "cam": "warm",
+   "part": "晨光"
+  },
+  {
+   "id": "lantern",
+   "title": "塔影",
+   "cam": "warm",
+   "part": "晨光"
+  },
+  {
+   "id": "readyset",
+   "title": "第四道",
+   "cam": "warm",
+   "part": "课间"
+  },
+  {
+   "id": "readerdeck",
+   "title": "翻开之前",
+   "cam": "dorm",
+   "part": "课间"
+  },
+  {
+   "id": "panda",
+   "title": "林下的读者",
+   "cam": "dorm",
+   "part": "课间"
+  },
+  {
+   "id": "fountain",
+   "title": "涌泉",
+   "cam": "warm",
+   "part": "斜阳"
+  },
+  {
+   "id": "leafgold",
+   "title": "秋信",
+   "cam": "warm",
+   "part": "斜阳"
+  },
+  {
+   "id": "morrow",
+   "title": "赤子",
+   "cam": "warm",
+   "part": "斜阳"
+  },
+  {
+   "id": "shower",
+   "title": "荷塘夜雨",
+   "cam": "reflect",
+   "part": "入夜"
+  },
+  {
+   "id": "lamp",
+   "title": "收伞以后",
+   "cam": "nightstall",
+   "part": "入夜"
+  },
+  {
+   "id": "afterrain",
+   "title": "雨歇",
+   "cam": "gilt",
+   "part": "入夜"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+#west .track-box{align-items:start}
+#westFrame{position:relative;background:#182c37;border-radius:10px;overflow:hidden}
+#westView{display:block;width:100%;height:auto;aspect-ratio:1.47}
+#westView [data-west]{cursor:zoom-in}
+#westOut{position:absolute;top:11px;right:11px;padding:8px 13px;border-radius:6px;font-size:14px;background:#143549e8;color:white;box-shadow:0 2px 8px #16293a42}
+#westGroup{display:block;width:100%;font-size:15px;border:1px solid var(--rule);color:var(--ink);background:white;border-radius:7px;padding:10px 12px}
+#westTargets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#westTargets button{background:#e7eff4;color:var(--ink);border-radius:6px;font-size:13px;padding:8px 11px}
+#westTargets button[aria-pressed=true]{background:#17374a;color:#fff}
+#westPoint{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;row-gap:6px;background:#f0f4f6;border-radius:6px;padding:13px 16px;color:#304f62;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.7}
+#westPoint select{color:inherit;background:white;border:1px solid #9fafb9;border-radius:5px;padding:6px 8px;font-size:13px}
+#westStats{font-variant-numeric:tabular-nums}
+#west .planSwitch label{cursor:pointer}
+#wObs{accent-color:#9d6112}#wBase{accent-color:#9b3669}#wNew{accent-color:#087d8f}
+@media(max-width:880px){#west .track-box{align-items:stretch}#west h3{margin-top:0}}
+@media(max-width:540px){#westOut{font-size:11px;top:6px;right:6px;padding:6px 8px}#westPoint{padding:10px 12px;font-size:12px;column-gap:9px}#westTargets button{font-size:12px;padding:7px 9px}}

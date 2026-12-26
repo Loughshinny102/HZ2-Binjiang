@@ -1,0 +1,127 @@
+{
+ "url": "https://huggingface.co/buckets/alreadyopen/world-buildings/resolve/v/2026-09-23.1/r014.pmtiles",
+ "matched": [
+  {
+   "id": 0,
+   "xy": [
+    -40,
+    199
+   ],
+   "attrs": {
+    "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w501114200@4\",\"update_time\":\"2018-09-19T05:50:03.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-09-06T00:00:00.000Z\"}]",
+    "height": 40,
+    "subtype": "residential",
+    "class": "dormitory",
+    "source": "overture"
+   }
+  },
+  {
+   "id": 0,
+   "xy": [
+    -37,
+    68
+   ],
+   "attrs": {
+    "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w501114196@7\",\"update_time\":\"2026-09-03T11:04:59.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-09-06T00:00:00.000Z\"}]",
+    "height": 40,
+    "subtype": "education",
+    "class": "school",
+    "source": "overture"
+   }
+  },
+  {
+   "id": 0,
+   "xy": [
+    -29,
+    144
+   ],
+   "attrs": {
+    "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w501114197@5\",\"update_time\":\"2018-09-19T05:50:03.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-09-06T00:00:00.000Z\"}]",
+    "height": 30,
+    "subtype": "education",
+    "class": "school",
+    "source": "overture"
+   }
+  },
+  {
+   "id": 0,
+   "xy": [
+    26,
+    196
+   ],
+   "attrs": {
+    "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w501114199@5\",\"update_time\":\"2018-09-19T05:50:03.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-09-06T00:00:00.000Z\"}]",
+    "height": 30,
+    "subtype": "residential",
+    "class": "dormitory",
+    "source": "overture"
+   }
+  },
+  {
+   "id": 0,
+   "xy": [
+    -119,
+    128
+   ],
+   "attrs": {
+    "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w533159467@2\",\"update_time\":\"2018-09-19T05:50:03.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-09-06T00:00:00.000Z\"}]",
+    "height": 20,
+    "source": "overture"
+   }
+  },
+  {
+   "id": 0,
+   "xy": [
+    -105,
+    189
+   ],
+   "attrs": {
+    "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w501114206@6\",\"update_time\":\"2020-07-19T22:17:51.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-09-06T00:00:00.000Z\"}]",
+    "height": 20,
+    "subtype": "commercial",
+    "source": "overture"
+   }
+  },
+  {
+   "id": 0,
+   "xy": [
+    -104,
+    117
+   ],
+   "attrs": {
+    "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w501114198@4\",\"update_time\":\"2018-09-19T05:50:03.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-09-06T00:00:00.000Z\"}]",
+    "height": 20,
+    "subtype": "education",
+    "class": "school",
+    "source": "overture"
+   }
+  },
+  {
+   "id": 0,
+   "xy": [
+    -67,
+    124
+   ],
+   "attrs": {
+    "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w501114205@6\",\"update_time\":\"2022-04-19T07:23:00.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-09-06T00:00:00.000Z\"}]",
+    "height": 20,
+    "num_floors": 1,
+    "subtype": "education",
+    "class": "school",
+    "source": "overture"
+   }
+  },
+  {
+   "id": 0,
+   "xy": [
+    79,
+    34
+   ],
+   "attrs": {
+    "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w626567355@1\",\"update_time\":\"2018-09-19T05:49:54.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-09-06T00:00:00.000Z\"}]",
+    "height": 20,
+    "source": "overture"
+   }
+  }
+ ]
+}

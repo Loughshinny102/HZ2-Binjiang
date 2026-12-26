@@ -1,0 +1,242 @@
+[
+ {
+  "number": 1,
+  "name": "君复体育馆",
+  "x": 76,
+  "y": 34.93,
+  "z": 20.34,
+  "span": 98,
+  "pano": "gum",
+  "still": "gum"
+ },
+ {
+  "number": 2,
+  "name": "行政楼",
+  "x": -49,
+  "y": 52.26,
+  "z": 19.91,
+  "span": 95,
+  "pano": "tower",
+  "still": "tower"
+ },
+ {
+  "number": 3,
+  "name": "仲云楼",
+  "x": 5.1,
+  "y": 74.1,
+  "z": 20.39,
+  "span": 93,
+  "pano": "corner",
+  "still": "corner"
+ },
+ {
+  "number": 4,
+  "name": "希文楼",
+  "x": 2.1,
+  "y": 109.01,
+  "z": 20.29,
+  "span": 92,
+  "pano": "xiwen",
+  "still": "bell"
+ },
+ {
+  "number": 5,
+  "name": "达夫图书馆",
+  "x": 5,
+  "y": 147,
+  "z": 23.84,
+  "span": 66,
+  "pano": "book",
+  "still": "book"
+ },
+ {
+  "number": 6,
+  "name": "钱宁楼",
+  "x": -45.2,
+  "y": 142.7,
+  "z": 23.92,
+  "span": 98,
+  "pano": "wisteria",
+  "still": "wisteria"
+ },
+ {
+  "number": 7,
+  "name": "箴华音乐厅",
+  "x": -104.24,
+  "y": 117,
+  "z": 18.3,
+  "span": 76,
+  "pano": "music",
+  "still": "music"
+ },
+ {
+  "number": 8,
+  "name": "食堂",
+  "x": -102.15,
+  "y": 187,
+  "z": 14.8,
+  "span": 82,
+  "pano": "lunch",
+  "still": "lunch"
+ },
+ {
+  "number": 9,
+  "name": "第一学生公寓",
+  "x": -40.32,
+  "y": 199,
+  "z": 23.01,
+  "span": 88,
+  "pano": "dorm",
+  "still": "dorm"
+ },
+ {
+  "number": 10,
+  "name": "第二学生公寓",
+  "x": 22.33,
+  "y": 199,
+  "z": 23.12,
+  "span": 88,
+  "pano": "eastdorm",
+  "still": "dorm"
+ },
+ {
+  "number": 11,
+  "name": "游泳馆",
+  "x": 79,
+  "y": 198,
+  "z": 14.34,
+  "span": 91,
+  "pano": "natatorium",
+  "still": "three"
+ },
+ {
+  "number": 12,
+  "name": "教师公寓",
+  "x": 103.1,
+  "y": 199.4,
+  "z": 21.24,
+  "span": 80,
+  "pano": "faculty",
+  "still": "trackhigh"
+ },
+ {
+  "number": 13,
+  "name": "教学综合楼",
+  "x": 147.65,
+  "y": 213,
+  "z": 51.1,
+  "span": 122,
+  "pano": "northstar",
+  "still": "sprint"
+ },
+ {
+  "number": 14,
+  "name": "风雨球场",
+  "x": 86,
+  "y": 106.2,
+  "z": 13.63,
+  "span": 140,
+  "pano": "layup",
+  "still": "layup"
+ },
+ {
+  "number": 15,
+  "name": "田径场",
+  "x": 169.1,
+  "y": 104,
+  "z": 0.6,
+  "span": 215,
+  "pano": "trackside",
+  "still": "trackhigh"
+ },
+ {
+  "number": 16,
+  "name": "排球场",
+  "x": 239.73,
+  "y": 33.22,
+  "z": 4,
+  "span": 78,
+  "pano": "volleyball",
+  "still": "atlas"
+ },
+ {
+  "number": 17,
+  "name": "南门",
+  "x": 4.05,
+  "y": 6.71,
+  "z": 3.41,
+  "span": 41,
+  "pano": "gate",
+  "still": "gate"
+ },
+ {
+  "number": 18,
+  "name": "东门",
+  "x": 195.2,
+  "y": 216.3,
+  "z": 4.03,
+  "span": 55,
+  "pano": "eastgate",
+  "still": "atlas"
+ },
+ {
+  "number": 19,
+  "name": "碎心湖",
+  "x": -59.77,
+  "y": 105.4,
+  "z": 3.48,
+  "span": 43,
+  "pano": "lakepath",
+  "still": "lakepath"
+ },
+ {
+  "number": 20,
+  "name": "赤子之钟",
+  "x": 28.09,
+  "y": 122.916,
+  "z": 4.72,
+  "span": 40,
+  "pano": "bell",
+  "still": "bell"
+ },
+ {
+  "number": 21,
+  "name": "涌泉池",
+  "x": 6.73,
+  "y": 35.52,
+  "z": 3.29,
+  "span": 62,
+  "pano": "hero",
+  "still": "hero"
+ },
+ {
+  "number": 22,
+  "name": "竺可桢长廊",
+  "x": -61.61,
+  "y": 125.42,
+  "z": 5.02,
+  "span": 65,
+  "pano": "bench",
+  "still": "bench"
+ },
+ {
+  "number": 23,
+  "name": "美食广场",
+  "x": -86.16,
+  "y": 223.31,
+  "z": 4.48,
+  "span": 57,
+  "pano": "market",
+  "still": "market"
+ },
+ {
+  "number": 24,
+  "name": "中心花园",
+  "x": -62.13,
+  "y": 77.05,
+  "z": 5.13,
+  "span": 51,
+  "pano": "leaf",
+  "still": "leaf"
+ }
+]

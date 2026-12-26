@@ -1,0 +1,446 @@
+[
+ {
+  "key": "hero",
+  "title": "涌泉广场",
+  "detail": "行政楼与仲云楼",
+  "file": "01_hero.jpg",
+  "thumb": "hero",
+  "yaw": -29,
+  "pitch": 9.1,
+  "fov": 74,
+  "links": [
+   "gate",
+   "tower",
+   "corner",
+   "trackside",
+   "gum",
+   "skywalk"
+  ]
+ },
+ {
+  "key": "gate",
+  "title": "南门",
+  "detail": "东信大道 · 校名石",
+  "file": "02_gate.jpg",
+  "thumb": "gate",
+  "yaw": 0.2,
+  "pitch": 6.1,
+  "fov": 47,
+  "links": [
+   "hero",
+   "gum"
+  ]
+ },
+ {
+  "key": "tower",
+  "title": "钟楼前",
+  "detail": "行政楼与架空门廊",
+  "file": "03_tower.jpg",
+  "thumb": "tower",
+  "yaw": -45,
+  "pitch": 17.7,
+  "fov": 61,
+  "links": [
+   "hero",
+   "lakepath",
+   "gate",
+   "leaf",
+   "skywalk"
+  ]
+ },
+ {
+  "key": "lakepath",
+  "title": "碎心湖畔",
+  "detail": "曲岸、睡莲与石桥",
+  "file": "04_lakepath.jpg",
+  "thumb": "lakepath",
+  "yaw": 18.9,
+  "pitch": 6.7,
+  "fov": 62,
+  "links": [
+   "wisteria",
+   "music",
+   "tower",
+   "leaf",
+   "westpond"
+  ]
+ },
+ {
+  "key": "wisteria",
+  "title": "淳佑桥上",
+  "detail": "竺可桢长廊与钱宁楼",
+  "file": "05_wisteria.jpg",
+  "thumb": "wisteria",
+  "yaw": 12,
+  "pitch": -1.3,
+  "fov": 75,
+  "links": [
+   "lakepath",
+   "bench",
+   "music",
+   "bell",
+   "westpond"
+  ]
+ },
+ {
+  "key": "music",
+  "title": "箴华音乐厅",
+  "detail": "林荫下的红砖门厅",
+  "file": "06_music.jpg",
+  "thumb": "music",
+  "yaw": -36,
+  "pitch": 12.43,
+  "fov": 74,
+  "links": [
+   "lakepath",
+   "bench",
+   "lunch",
+   "westpond",
+   "skywalk"
+  ]
+ },
+ {
+  "key": "lunch",
+  "title": "食堂",
+  "detail": "生活区 · 西北一角",
+  "file": "07_lunch.jpg",
+  "thumb": "lunch",
+  "yaw": -20,
+  "pitch": 9.2,
+  "fov": 65,
+  "links": [
+   "music",
+   "market",
+   "dorm"
+  ]
+ },
+ {
+  "key": "dorm",
+  "title": "第一学生公寓",
+  "detail": "生活区 · 树下书亭",
+  "file": "08_dorm.jpg",
+  "thumb": "dorm",
+  "yaw": -36.5,
+  "pitch": 12.4,
+  "fov": 71,
+  "links": [
+   "lunch",
+   "market",
+   "bell",
+   "layup",
+   "book",
+   "eastdorm",
+   "skywalk"
+  ]
+ },
+ {
+  "key": "bell",
+  "title": "赤子广场",
+  "detail": "达夫图书馆与赤子之钟",
+  "file": "09_bell.jpg",
+  "thumb": "bell",
+  "yaw": -89.3,
+  "pitch": 7.55,
+  "fov": 64,
+  "links": [
+   "corner",
+   "bench",
+   "wisteria",
+   "dorm",
+   "layup",
+   "book",
+   "xiwen",
+   "skywalk"
+  ]
+ },
+ {
+  "key": "corner",
+  "title": "教学长廊",
+  "detail": "仲云楼 · 二层",
+  "file": "10_corner.jpg",
+  "thumb": "corner",
+  "yaw": 94.2,
+  "pitch": -0.8,
+  "fov": 61,
+  "links": [
+   "hero",
+   "bell",
+   "book",
+   "xiwen"
+  ]
+ },
+ {
+  "key": "layup",
+  "title": "风雨球场",
+  "detail": "球架、膜顶与游泳馆",
+  "file": "11_layup.jpg",
+  "thumb": "layup",
+  "yaw": 174.1,
+  "pitch": 14.4,
+  "fov": 73,
+  "links": [
+   "trackside",
+   "bell",
+   "dorm",
+   "eastgate",
+   "natatorium",
+   "skywalk"
+  ]
+ },
+ {
+  "key": "trackside",
+  "title": "田径场",
+  "detail": "看台与教学综合楼",
+  "file": "12_trackside.jpg",
+  "thumb": "sprint",
+  "yaw": -6.2,
+  "pitch": 7.3,
+  "fov": 70,
+  "links": [
+   "layup",
+   "hero",
+   "eastgate",
+   "gum",
+   "volleyball",
+   "northstar",
+   "faculty",
+   "skywalk"
+  ]
+ },
+ {
+  "key": "skywalk",
+  "title": "空中看校园",
+  "detail": "俯瞰红楼与操场",
+  "file": "13_skywalk.jpg",
+  "thumb": "cover",
+  "yaw": -3.2,
+  "pitch": -47,
+  "fov": 85,
+  "links": [
+   "hero",
+   "tower",
+   "music",
+   "dorm",
+   "layup",
+   "trackside",
+   "bell",
+   "eastgate",
+   "gum",
+   "volleyball",
+   "northstar"
+  ]
+ },
+ {
+  "key": "gum",
+  "title": "君复体育馆",
+  "detail": "广场东侧 · 玻璃入口",
+  "file": "14_gum.jpg",
+  "thumb": "gum",
+  "yaw": 89.3,
+  "pitch": 12.7,
+  "fov": 59,
+  "links": [
+   "hero",
+   "gate",
+   "tower",
+   "trackside",
+   "layup",
+   "skywalk"
+  ]
+ },
+ {
+  "key": "bench",
+  "title": "竺可桢长廊",
+  "detail": "曲廊与木长椅",
+  "file": "15_bench.jpg",
+  "thumb": "bench",
+  "yaw": 109.3,
+  "pitch": 1.9,
+  "fov": 64,
+  "links": [
+   "music",
+   "wisteria",
+   "bell",
+   "lunch",
+   "book"
+  ]
+ },
+ {
+  "key": "market",
+  "title": "美食广场",
+  "detail": "北侧木廊与餐车",
+  "file": "16_market.jpg",
+  "thumb": "market",
+  "yaw": 86.7,
+  "pitch": 2.6,
+  "fov": 66,
+  "links": [
+   "lunch",
+   "dorm"
+  ]
+ },
+ {
+  "key": "book",
+  "title": "达夫图书馆",
+  "detail": "图书馆前 · 格栅露台",
+  "file": "17_book.jpg",
+  "thumb": "book",
+  "yaw": 24.2,
+  "pitch": 15.8,
+  "fov": 64,
+  "links": [
+   "bell",
+   "corner",
+   "wisteria",
+   "bench",
+   "dorm"
+  ]
+ },
+ {
+  "key": "eastgate",
+  "title": "东门外",
+  "detail": "林荫道 · 教学综合楼",
+  "file": "18_eastgate.jpg",
+  "thumb": "trackhigh",
+  "yaw": -89.8,
+  "pitch": 11.6,
+  "fov": 63,
+  "links": [
+   "trackside",
+   "dorm",
+   "layup",
+   "northstar",
+   "volleyball",
+   "skywalk"
+  ]
+ },
+ {
+  "key": "leaf",
+  "title": "三水一生",
+  "detail": "草坪上的镜面水滴",
+  "file": "19_leaf.jpg",
+  "thumb": "leaf",
+  "yaw": -86,
+  "pitch": 2.4,
+  "fov": 54,
+  "links": [
+   "tower",
+   "lakepath",
+   "music",
+   "westpond"
+  ]
+ },
+ {
+  "key": "westpond",
+  "title": "湖西岸",
+  "detail": "竺可桢坐像与临水石径",
+  "file": "20_westpond.jpg",
+  "thumb": "lakepath",
+  "yaw": 105,
+  "pitch": 1.5,
+  "fov": 78,
+  "links": [
+   "leaf",
+   "lakepath",
+   "wisteria",
+   "bench",
+   "music"
+  ]
+ },
+ {
+  "key": "xiwen",
+  "title": "希文楼",
+  "detail": "仲云楼与希文楼之间的庭院",
+  "file": "21_xiwen.jpg",
+  "thumb": "corner",
+  "yaw": 46.5,
+  "pitch": 21.3,
+  "fov": 74,
+  "links": [
+   "corner",
+   "wisteria",
+   "bell",
+   "layup"
+  ]
+ },
+ {
+  "key": "eastdorm",
+  "title": "第二学生公寓",
+  "detail": "林荫路与南向阳台",
+  "file": "22_eastdorm.jpg",
+  "thumb": "dorm",
+  "yaw": 7.53,
+  "pitch": 24.3,
+  "fov": 77,
+  "links": [
+   "dorm",
+   "book",
+   "natatorium",
+   "bell"
+  ]
+ },
+ {
+  "key": "natatorium",
+  "title": "游泳馆",
+  "detail": "金属弧顶与长窗",
+  "file": "23_natatorium.jpg",
+  "thumb": "three",
+  "yaw": -4.8,
+  "pitch": 21.4,
+  "fov": 74,
+  "links": [
+   "layup",
+   "eastdorm",
+   "faculty",
+   "northstar"
+  ]
+ },
+ {
+  "key": "faculty",
+  "title": "教师公寓",
+  "detail": "游泳馆与教学综合楼之间",
+  "file": "24_faculty.jpg",
+  "thumb": "trackhigh",
+  "yaw": -19.3,
+  "pitch": 20.6,
+  "fov": 64,
+  "links": [
+   "natatorium",
+   "northstar",
+   "trackside"
+  ]
+ },
+ {
+  "key": "northstar",
+  "title": "教学综合楼",
+  "detail": "北侧的高楼与柱廊",
+  "file": "25_northstar.jpg",
+  "thumb": "sprint",
+  "yaw": 2.7,
+  "pitch": 24,
+  "fov": 70,
+  "links": [
+   "faculty",
+   "natatorium",
+   "eastgate",
+   "trackside",
+   "skywalk"
+  ]
+ },
+ {
+  "key": "volleyball",
+  "title": "排球场",
+  "detail": "四片排球场与西侧篮球场",
+  "file": "26_volleyball.jpg",
+  "thumb": "trackhigh",
+  "yaw": -25.8,
+  "pitch": 5.3,
+  "fov": 67,
+  "links": [
+   "trackside",
+   "eastgate",
+   "gum",
+   "skywalk"
+  ]
+ }
+]

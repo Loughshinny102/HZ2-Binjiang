@@ -1,0 +1,118 @@
+{
+ "hero": [
+  "gilt",
+  -0.06
+ ],
+ "gate": [
+  "warmgate",
+  0.12
+ ],
+ "tower": [
+  "gilt",
+  0.07
+ ],
+ "lakepath": [
+  "moonglow",
+  0.86
+ ],
+ "wisteria": [
+  "moonglow",
+  0.55
+ ],
+ "music": [
+  "gilt",
+  0.93
+ ],
+ "lunch": [
+  "warmgate",
+  0.28
+ ],
+ "dorm": [
+  "gilt",
+  0.51
+ ],
+ "bell": [
+  "gilt",
+  0.18
+ ],
+ "corner": [
+  "office",
+  0.34
+ ],
+ "layup": [
+  "warmgate",
+  0.72
+ ],
+ "trackside": [
+  "afterglow",
+  0.2
+ ],
+ "skywalk": [
+  "afterglow",
+  0.31
+ ],
+ "gum": [
+  "afterglow",
+  0.14
+ ],
+ "bench": [
+  "reflect",
+  0.74
+ ],
+ "market": [
+  "nightstall",
+  0.68
+ ],
+ "book": [
+  "gilt",
+  0.19
+ ],
+ "eastgate": [
+  "warmgate",
+  0.749
+ ],
+ "cover": [
+  "afterglow",
+  0.12
+ ],
+ "atlas": [
+  "ruby",
+  0.24
+ ],
+ "ortho": [
+  "gilt",
+  0.31
+ ],
+ "leaf": [
+  "gilt",
+  1.466
+ ],
+ "westpond": [
+  "reflect",
+  0.84
+ ],
+ "xiwen": [
+  "office",
+  0.61
+ ],
+ "eastdorm": [
+  "gilt",
+  0.549
+ ],
+ "natatorium": [
+  "warmgate",
+  0.681
+ ],
+ "faculty": [
+  "gilt",
+  0.353
+ ],
+ "northstar": [
+  "afterglow",
+  0.28
+ ],
+ "volleyball": [
+  "afterglow",
+  1.194
+ ]
+}

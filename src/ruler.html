@@ -1,0 +1,17 @@
+<canvas id="measureLine" aria-hidden="true" hidden></canvas>
+<section id="ruler" class="card" aria-label="三维量距" hidden>
+  <div class="mhead"><b>模型量距</b><small>米</small><span></span>
+    <button id="mMin" title="收起结果" aria-label="收起或展开结果" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+    <button id="mUndo" disabled title="撤回上一个点" aria-label="撤回上一个点"><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3"/></svg></button>
+    <button id="mShot" disabled title="保存标注图" aria-label="保存标注图"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <button id="mClose" title="退出量距" aria-label="退出量距"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div id="mHint">点击建筑、地面或水面取点。拖动仍可旋转，树木暂时隐藏。</div>
+  <div id="mPoints" aria-live="polite"></div>
+  <div id="mTotals" hidden>
+    <div>水平<b id="mFlat"></b></div>
+    <div>高差 B−A<b id="mRise"></b></div>
+    <div>直线<b id="mDist"></b></div>
+  </div>
+  <div class="mfoot"><span id="mNote">本地基准面 · 估算</span><button disabled id="mReset">重选</button></div>
+</section>

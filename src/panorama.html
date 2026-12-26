@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13202a">
+<title>杭州二中 · 滨江校区 ｜ 360° 全景漫游</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font:14px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;background:#172836;color:#fff}
+:root{--m:clamp(23px,2.75vw,54px);--soft:#11223198;--blur:blur(18px);--border:1px solid #ffffff36;--accent:#ffb185;--thumb:clamp(79px,6.8vw,120px)}
+button,a{color:inherit;font:inherit;cursor:pointer;border:none;outline-offset:4px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button{background:none;margin:0;padding:0;border-radius:10px;transition:background .19s,color .19s}
+button:hover{background:#ffffff30}button[aria-pressed="true"]{background:#fffb;color:#192c3b}
+button:focus-visible,a:focus-visible{outline:3px solid #ffba97}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.62;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+#pan{display:block;touch-action:none;width:100vw;height:100vh;position:fixed;top:0;left:0;cursor:grab;user-select:none;outline:none}
+#pan:active{cursor:grabbing}
+#base{position:fixed;inset:0;background-position:center;background-size:cover;filter:blur(6px);transform:scale(1.04);opacity:.7;pointer-events:none}
+#frame{position:fixed;inset:0;pointer-events:none;user-select:none;transition:opacity .18s}
+#frame:before,#frame:after{content:"";position:absolute;left:0;right:0;z-index:-1}
+#frame:before{top:0;height:20vh;background:linear-gradient(0deg,transparent,#0f192458 80%,#111b2678)}
+#frame:after{bottom:0;height:min(39vh,392px);background:linear-gradient(0deg,#101e2bec 0%,#111d2880 54%,transparent 100%)}
+#frame :is(a,button,nav,.group,#floor){pointer-events:auto}
+body.clean #frame,body.clean #pins{opacity:0;visibility:hidden}
+.glass{background:var(--soft);backdrop-filter:var(--blur);border:var(--border);box-shadow:0 3px 15px #05101c10}
+#heading{display:flex;align-items:center;gap:13px;position:absolute;top:var(--m);left:var(--m);text-shadow:0 2px 10px #061d2d61}
+#heading .emblem{width:35px;height:47px;stroke:none;fill:currentColor;filter:drop-shadow(0 2px 5px #16213147)}
+h1,h2,p{margin:0}
+h1{font:700 clamp(21px,1.74vw,33px)/1.23 "Songti SC","SimSun",serif;letter-spacing:.11em}
+#heading p{font-size:10px;letter-spacing:.19em;opacity:.95;line-height:1.5;text-transform:uppercase;margin-top:4px}
+#top{position:absolute;right:var(--m);top:var(--m);display:flex;gap:9px}
+#top .glass{height:42px;min-width:42px;padding:0 14px;border-radius:13px;font-size:13.5px;white-space:nowrap}
+#top .glass:hover{background:#17232fb5}
+#top .glass[aria-pressed=true]{color:#233342;background:#fbfaf8}
+#top svg{height:19px;width:19px}
+#bar{position:absolute;right:var(--m);top:46%;display:grid;justify-items:center;gap:11px;transform:translateY(-50%)}
+#bar .group{display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:13px}
+#bar button{width:39px;height:39px}
+#sky[aria-pressed=true] .ascend{transform-origin:12px 9px;transform:rotate(180deg)}
+#bar #compass{border-radius:50%;width:50px;height:50px}
+#compass svg{width:42px;height:42px;stroke:none;fill:currentColor}#compass text{font-size:9px;font-weight:680}
+#bar .group i{height:1px;background:#ffffff38;margin:1px 6px}
+#floor{position:absolute;right:var(--m);top:calc(var(--m) + 55px);width:min(715px,76vw);max-height:calc(100vh - 130px);overflow:auto;padding:19px;border-radius:20px;background:#122330ed;box-shadow:0 9px 60px #1525363c;border:var(--border);backdrop-filter:var(--blur)}
+#floor .topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+#floor h2{font-size:17px;font-weight:560;letter-spacing:.09em}
+#floor .topline small{margin-left:9px;color:#bfd0d9;font-size:12px;font-weight:400}
+#floor .topline button{width:31px;height:31px}
+#plan{position:relative;border-radius:11px;overflow:hidden}
+#plan #leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:none;stroke:none}
+#plan img{display:block;width:100%;aspect-ratio:16 / 9;opacity:.91}
+#plan button{position:absolute;transform:translate(-50%,-50%);height:24px;width:24px;border-radius:99px;background:#fff;color:#202e36;font-weight:670;padding-bottom:1px;font-size:11px;box-shadow:0 2px 6px #12253266}
+#plan button.active,#plan button:hover{background:#b8472d;color:#fff;z-index:2;box-shadow:0 0 0 3px #fffc,0 3px 11px #12181697}
+#plan .fan{position:absolute;width:68px;height:68px;transform-origin:center;background:linear-gradient(#ff8057ef,#ff9f5a);clip-path:polygon(0 0,100% 0,50% 50%);pointer-events:none}
+#maplist{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:11px}
+#maplist button{padding:6px 5px;justify-content:flex-start;text-align:left;font-size:13px;gap:7px}
+#maplist b{font-size:11px;color:#b1c6d5;font-weight:500}
+#maplist button.active,#maplist button.active b{color:var(--accent);font-weight:600}
+#title{position:absolute;left:var(--m);bottom:calc(var(--thumb)*.62 + 77px);text-shadow:0 1px 9px #0f192f83}
+#title .meta{font-size:12px;letter-spacing:.16em;color:#fff}
+#title .meta span{color:#ffe1cc;padding-left:13px;letter-spacing:.14em}
+#title h2{font:600 clamp(30px,2.65vw,50px)/1.23 "Songti SC","SimSun",serif;margin:5px 0 3px;letter-spacing:.09em}
+#title p{font-size:13.5px;letter-spacing:.106em;font-weight:400}
+#navline{position:absolute;display:flex;align-items:center;gap:12px;left:var(--m);right:var(--m);bottom:32px}
+#navline .round{width:36px;height:36px;border-radius:30px;flex:none}
+#film{display:flex;gap:9px;padding:7px 4px;align-items:center;overflow:auto;scrollbar-width:none;scroll-behavior:smooth;width:max-content;margin:auto;scroll-snap-type:x proximity}
+#film button{width:var(--thumb);height:calc(var(--thumb)*.625);overflow:hidden;flex:none;position:relative;border-radius:9px;justify-content:flex-start;align-items:flex-end;padding:6px 8px;scroll-snap-align:center}
+#film button img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;opacity:.84;transition:all .15s}
+#film button:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#0717221f 25%,#061620b8)}
+#film b{position:relative;z-index:1;font-size:12px;font-weight:520;letter-spacing:.015em;line-height:1.35;text-shadow:0 1px 3px #071822;white-space:nowrap}
+#film button.active{box-shadow:0 0 0 2px #fff}
+#film button:hover img,#film button.active img{opacity:1;transform:scale(1.06)}
+#mini{position:absolute;right:var(--m);bottom:calc(var(--thumb)*.62 + 79px);display:flex;align-items:center;gap:11px;font-size:12px;letter-spacing:.04em}
+#mini a{border-radius:10px;padding:7px 13px}
+#mini a:hover{background:#172c3dbf}#mini svg{width:16px;height:16px}
+#foot{display:flex;position:absolute;bottom:8px;left:var(--m);right:var(--m);justify-content:space-between;gap:12px;font-size:10.5px;color:#dde8ed}
+#foot a:hover{text-decoration:underline}
+#loading{position:fixed;top:49%;left:50%;transform:translate(-50%,-50%);font-size:13px;letter-spacing:.1em;padding:12px 21px;background:#12222cec;border-radius:15px;pointer-events:none;text-align:center}
+#back{display:none;position:fixed;right:15px;top:14px;opacity:.53;border-radius:11px;width:36px;height:36px}
+body.clean #back{display:flex}#back:hover{opacity:1}
+#pins{position:fixed;inset:0;pointer-events:none}
+#pins button{position:absolute;left:0;top:0;background:#10212be0;border:1px solid #fff5;box-shadow:0 3px 14px #05152329;backdrop-filter:blur(7px);pointer-events:auto;padding:5px 12px 5px 5px;gap:6px;border-radius:30px;font-size:12.5px;letter-spacing:.04em;white-space:nowrap}
+#pins button:hover{background:#a94532}
+#pins svg{background:#fff;color:#213842;width:22px;height:22px;border-radius:50%;stroke-width:2;padding:3px}
+@media(max-width:900px){:root{--m:21px}#heading .emblem{width:29px;height:39px}#heading{gap:9px}#heading p{font-size:9px;letter-spacing:.12em}#mini span{display:none}#top .glass{height:38px;padding:0 11px}#bar button{width:34px;height:34px}#bar .group{gap:1px;padding:3px}#bar #compass{width:43px;height:43px}#bar{right:14px}#floor{max-height:calc(100vh - 105px);width:calc(100vw - 42px)}#maplist{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){:root{--m:14px;--thumb:84px}#heading{gap:7px}h1{font-size:18px;letter-spacing:.04em}#heading p{font-size:8px;letter-spacing:.072em}#heading .emblem{width:24px;height:34px}#top .glass{gap:0;width:35px;min-width:35px;padding:0;height:35px;border-radius:10px}#top span{display:none}#top{gap:6px}#bar{gap:8px;right:11px}#bar .group{padding:2px}#bar button{width:33px;height:34px}#bar svg{width:18px;height:18px}#navline .round{display:none}#navline{left:8px;right:8px;bottom:25px}#title{bottom:103px}#title p{font-size:12px}#title .meta{font-size:10px}#title h2{font-size:29px}#mini{bottom:109px;font-size:11px}#mini a{padding:6px 9px}#foot{font-size:clamp(7px,2.1vw,9px);bottom:5px;justify-content:center}#foot .left{display:none}#floor{padding:12px;right:12px;top:64px;max-height:calc(100vh - 85px);width:calc(100vw - 24px)}#plan button{width:16px;height:16px;font-size:9px}#plan .fan{width:44px;height:44px}#maplist button{font-size:12px;gap:4px;letter-spacing:0;padding:6px 1px}#maplist{gap:4px}}
+@media(max-width:365px){h1{font-size:16px}#heading p{font-size:7px}#maplist{grid-template-columns:repeat(2,1fr)}#top{gap:4px}}
+@media(max-height:572px){:root{--m:13px;--thumb:78px}#bar{top:61px;right:12px;transform:none;display:flex}#bar .group{flex-direction:row}#bar .group i{width:1px;height:auto;margin:5px 1px}#title{bottom:83px}#title h2{font-size:24px}#title p,#title .meta,#mini{display:none}#navline{bottom:18px}#foot{font-size:8px;bottom:3px}#floor{top:58px;max-height:calc(100vh - 67px)}#floor #plan{display:none}#maplist{margin-top:0}#bar #compass{width:39px;height:39px}}
+#top .glass#time[aria-pressed=true]{background:#ffdeb8;color:#482519}
+#time{min-width:98px!important}
+@media(max-width:730px){#top span{display:none}#time{min-width:42px!important}}
+@media(max-width:620px){#time{min-width:35px!important}#bar button{height:31px}}
+@media(max-width:428px){h1{font-size:16px;letter-spacing:.024em}#heading p{font-size:7px;letter-spacing:.069em}#heading .emblem{width:21px;height:31px}#heading{gap:5px}#top{gap:4px}#top .glass,#time{min-width:33px!important;width:33px}#title h2{font-size:26px}}
+@media(max-width:376px){#heading .emblem{display:none}h1{font-size:15px}}
+@media(max-width:364px){#heading p{display:none}#heading .emblem{display:none}#top .glass{width:32px;min-width:32px!important;height:32px}#time{min-width:32px!important}h1{font-size:15px;letter-spacing:.015em}#heading{height:32px}}
+@media(max-height:687px) and (min-height:573px){#bar button{height:32px}#bar{gap:6px;top:42.5%}#bar #compass{width:39px;height:39px}}
+@media(max-height:470px) and (max-width:600px){#bar{transform:scale(.87);transform-origin:right top}}
+@media(max-width:339px){:root{--m:10px}#top .glass,#time{min-width:31px!important;width:31px}#heading h1{font-size:14px}#maplist{grid-template-columns:repeat(2,1fr)}}
+@media(max-height:355px){#bar{top:47px}#navline{--thumb:62px}#title h2{font-size:20px}#title{bottom:74px}}
+@media(max-height:620px) and (min-height:573px){#bar{top:43%}#bar button{height:27px}}
+@media(max-height:572px) and (max-width:429px){#bar{transform:scale(.74);transform-origin:right top}}
+@media(max-height:572px) and (max-width:350px){#bar{transform:scale(.635)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body>
+<svg style="position:fixed;width:0;height:0" aria-hidden="true"><defs>__DEFS__</defs></svg>
+<div id="base"></div><canvas id="pan" aria-label="渲染全景，按住拖动可环视" tabindex="0"></canvas>
+<div id="pins" hidden></div>
+<main id="frame">
+<div id="heading"><svg class="emblem"><use href="#mark"/></svg><div><h1>杭州二中 · 滨江校区</h1><p>Binjiang Campus · 360°</p></div></div>
+<div id="top">
+<button class="glass" id="time" title="切换到暮色 (T)" aria-label="切换到暮色" aria-pressed="false"><svg><use href="#i-eve"/></svg><span>看暮色</span></button>
+<button class="glass" id="waypoints" title="显示场景跳转点" aria-label="显示场景跳转点" aria-pressed="false"><svg><use href="#i-pin"/></svg></button>
+<button class="glass" id="map" title="总平面与地点" aria-label="总平面与地点" aria-pressed="false"><svg><use href="#plan-icon"/></svg><span>地点</span></button>
+<a class="glass" id="model" title="返回三维模型" aria-label="返回三维模型" href="HZ2_Binjiang.html"><svg><use href="#cube"/></svg><span>三维模型</span></a>
+</div>
+<div id="bar">
+<button class="glass" id="compass" aria-label="朝北" title="面向正北"><svg id="north" viewBox="0 0 48 48"><text x="24" y="10" text-anchor="middle">N</text><path fill="#ffaf86" d="M24 13L32 33L24 28L16 33Z"/><path fill="#fff" d="M24 30L32 35L24 40L16 35Z"/></svg></button>
+<div class="glass group">
+<button id="plus" title="放大" aria-label="放大"><svg><use href="#i-plus"/></svg></button><i></i>
+<button id="minus" title="缩小" aria-label="缩小"><svg><use href="#i-minus"/></svg></button></div>
+<div class="glass group">
+<button id="sky" title="升至空中看校园 (A)" aria-label="升至空中看校园" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.78" stroke-linecap="round" stroke-linejoin="round"><path d="m2 16 10 5 10-5-6-3M8 13l-6 3"/><path class="ascend" d="M12 15V3m-5 5 5-5 5 5"/></svg></button>
+<button id="orbit" title="自动环视" aria-label="自动环视" aria-pressed="false"><svg><use href="#i-orbit"/></svg></button>
+<button id="reset" title="重置视角" aria-label="重置视角"><svg><use href="#i-reset"/></svg></button>
+<button id="capture" title="保存当前视角 (S)" aria-label="保存当前视角"><svg><use href="#capture-icon"/></svg></button>
+<button id="hide" title="隐藏界面 (H)" aria-label="隐藏界面"><svg><use href="#eye"/></svg></button>
+<button id="full" aria-label="全屏" title="全屏"><svg><use href="#i-expand"/></svg></button></div>
+</div>
+<div id="title" aria-live="polite"><div class="meta"><b id="index"></b><span id="mood">日光 · 360° 环视</span></div><h2 id="place"></h2><p id="detail"></p></div>
+<div id="mini"><span>拖动环视　滚轮缩放　双击隐藏界面</span><a class="glass" id="origin" target="_blank" rel="noopener" href="#">8K 全景图 <svg><use href="#i-open"/></svg></a></div>
+<div id="navline"><button id="prev" class="glass round" aria-label="前一处"><svg><use href="#i-left"/></svg></button><nav id="film" aria-label="校园全景"></nav><button id="next" class="glass round" aria-label="后一处"><svg><use href="#i-right"/></svg></button></div>
+<div id="foot"><span class="left">室外三维复原　·　Cycles 渲染</span><span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>　·　<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>　·　Poly Haven　·　Terrain Tiles</span></div>
+<section id="floor" hidden><div class="topline"><h2>校园总平面<small>上北下南 · 选择地点</small></h2><button id="close" aria-label="关闭地图"><svg><use href="#i-x"/></svg></button></div>
+<div id="plan"><img alt="校园正北正射渲染" src="__MAP__" draggable="false"><div class="fan" id="fan"></div><svg id="leads" aria-hidden="true"></svg></div><div id="maplist"></div>
+</section>
+</main>
+<button class="glass" id="back" aria-label="显示界面" title="显示界面"><svg><use href="#eye"/></svg></button>
+<div id="loading" role="status">正在载入本地全景</div>
+<script id="locations" type="application/json">__DB__</script>
+__PANOS__
+<script>__PANO_JS__</script>
+</body>
+</html>

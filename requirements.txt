@@ -1,0 +1,20 @@
+# Tested with Windows x64, CPython 3.13. Dependencies are only needed for a rebuild.
+numpy==2.4.6
+shapely==2.1.2
+Pillow==12.2.0
+scipy==1.18.0
+opencv-python==5.0.0.93
+embreex==4.4.0.post1
+fast-simplification==0.2.0
+reportlab==5.0.1
+PyMuPDF==1.27.2.3
+pypdf==6.18.0
+playwright==1.60.0
+# Optional source sampling and reconstruction
+scikit-image==0.26.0
+mapbox-vector-tile==2.3.0
+protobuf==6.33.6
+pmtiles==3.8.2
+requests==2.33.1
+beautifulsoup4==4.15.0
+pyproj==3.8.0

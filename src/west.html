@@ -1,0 +1,32 @@
+  <details id="west">
+    <summary>西区旧校舍的屋面与入口塔</summary>
+    <div class="track-box detailBox">
+      <div>
+        <div id="westFrame">
+          <svg id="westView" viewBox="407 315 1150 665" role="img" aria-label="西区屋顶对照。金色圆点标出参考位置，青色方框标出复原位置，粉色三角表示按楼层估高时的位置。">
+            <image id="westImage" width="1880" height="1280" preserveAspectRatio="none"></image>
+            <g id="westMarks"></g>
+          </svg>
+          <button type="button" id="westOut">切到全景</button>
+        </div>
+        <div class="planSwitch">
+          <label><input type="checkbox" id="wObs" checked>航拍估读</label>
+          <label><input type="checkbox" id="wNew" checked>复原屋面</label>
+          <label><input type="checkbox" id="wBase">原估高</label>
+          <label><input type="checkbox" id="wJoin" checked>偏差连线</label>
+        </div>
+        <p class="tip">底图为同向三维渲染。点击角点放大，或从菜单选择建筑。金色圆点来自迁校前的公开全景。各点按 1880 × 1280 的视窗记录，缩放不会改变像素偏差。</p>
+        <div id="westPoint" aria-live="polite"></div>
+      </div>
+      <div>
+        <h3>两片白屋盖，两个不同的檐高</h3>
+        <p>地图把南北两座建筑画成相邻矩形。航拍能分辨出两条屋脊，北侧檐口明显更低。入口塔、连廊和小球场的蓝色雨棚也按这个视角调整。</p>
+        <select id="westGroup" aria-label="选择西区建筑或复核点"></select>
+        <dl id="westStats"></dl>
+        <p class="tip" id="westNote"></p>
+        <div id="westTargets"><button type="button" data-openwest="54">白色屋盖</button><button type="button" data-openwest="66">入口塔</button><button type="button" data-openwest="60">南侧长楼</button></div>
+        <div class="links"><a href="https://www.720yun.com/t/dfvksyqms2y?scene_id=46373557">航拍原景</a><a id="fullWest" target="_blank" rel="noopener">同向渲染</a><a href="西区屋面投影.csv">逐点读数</a><a href="west-flight.json">相机参数</a><a id="west3D" href="../preview/HZ2_Binjiang.html#west" target="_blank" rel="noopener">转动模型</a></div>
+      </div>
+    </div>
+    <p class="tip">计算时，用 5 处场地参照和 25 个屋面点共同估计相机及 9 组檐高。另 26 个点未参与这次求解。建模也参考了同一组影像，这项检查反映画面吻合程度。旧地块的细部、用途和今天的建设状态仍有不确定性。</p>
+  </details>

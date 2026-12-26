@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfbfa">
+<title>复原依据与精度 | 杭州二中 · 滨江校区</title>
+<style>__CSS__
+__ROOF_CSS__
+__WEST_CSS__
+__NORTH_CSS__
+__POOL_CSS__</style>
+</head>
+<body>
+<svg id="symbols" aria-hidden="true"><defs>__DEFS__</defs></svg>
+<header id="top" class="wrap">
+  <a class="brand" href="../打开校园.html"><svg class="logo"><use href="#mark"/></svg><b>杭州二中 <i>/</i> 滨江校区</b></a>
+  <a class="back" href="../打开校园.html"><svg><use href="#i-left"/></svg>校园首页</a>
+</header>
+<main>
+<div id="intro" class="wrap">
+  <h1>复原依据与精度</h1>
+  <nav aria-label="校核项目"><a href="#photos">同机位对照</a><a href="#geometry">总平面</a><a href="#track">田径场</a><a href="#court">球场</a><a href="#recent">场地变化</a><a href="#archive">资料索引</a></nav>
+</div>
+<section class="wrap" id="photos">
+  <div class="heading"><h2><em>01</em>同机位对照</h2><span>21 个视角　/　594 处标记</span></div>
+  <div id="families" aria-label="机位分组">
+    <button type="button" data-family="0" aria-pressed="true">校门与广场 <small>09</small></button>
+    <button type="button" data-family="1" aria-pressed="false">湖畔与雪景 <small>06</small></button>
+    <button type="button" data-family="2" aria-pressed="false">北区与操场 <small>06</small></button>
+    <div><button id="stepBack" aria-label="上一机位"><svg><use href="#i-left"/></svg></button><span id="shotIndex"></span><button id="stepNext" aria-label="下一机位"><svg><use href="#i-right"/></svg></button></div>
+  </div>
+  <nav id="choices" aria-label="选择照片机位"></nav>
+  <div class="split">
+    <div class="left">
+      <div id="image" class="stage">
+        <img id="render" alt="同机位三维渲染" draggable="false">
+        <img id="photo" alt="同机位实拍" draggable="false">
+        <div id="cut"><b>‹　›</b></div>
+        <svg id="errors" aria-hidden="true"></svg>
+        <input type="range" aria-label="左边为实拍，右边为渲染" min="0" max="100" step="0.1" value="46" id="mix">
+        <span id="real-label">实拍</span><span id="model-label">渲染</span>
+        <div id="loading" hidden>载入中</div><canvas id="loupe" hidden width="540" height="540" aria-hidden="true"></canvas>
+      </div>
+      <div class="under">
+        <span id="help"></span>
+        <div><button id="glass" aria-pressed="false" title="点按或移动光标放大局部"><svg><use href="#i-plus"/></svg>放大镜</button><a id="original" target="_blank" rel="noopener">参考照片<svg><use href="#i-open"/></svg></a><a id="full" target="_blank" rel="noopener">渲染原图<svg><use href="#i-open"/></svg></a></div>
+      </div>
+    </div>
+    <aside id="stats">
+      <div class="kicker" id="img-source"></div>
+      <h3 id="location"></h3>
+      <p id="time"></p><p id="shotNote"></p>
+      <div class="metrics">
+        <div>中位偏差 <strong id="med"></strong></div><div>均方根偏差 <strong id="rms"></strong></div>
+      </div>
+      <dl id="more"></dl>
+      <fieldset><legend>标记与偏差</legend>
+        <div class="switch" id="modes"><button aria-pressed="true" value="0">隐藏</button><button value="1" aria-pressed="false">拟合</button><button value="2" aria-pressed="false">留出重算</button><button value="3" id="laneCheck" aria-pressed="false" hidden>另选 12 处</button></div>
+        <div id="point-inspector" hidden>
+          <div class="legend"><i class="dot"></i>照片标记　<i class="cross">+</i>计算位置</div>
+          <label for="point">标记</label> <select id="point" aria-label="选择具体标记"></select>
+          <div id="measure"></div>
+        </div>
+      </fieldset>
+      <div id="local">
+        <label for="add" tabindex="0"><svg><use href="#i-plus"/></svg>选择本机照片对照</label>
+        <input type="file" id="add" accept="image/*" hidden>
+        <button id="remove" hidden>移除</button><span id="upload-tip" role="status"></span>
+      </div>
+    </aside>
+  </div>
+  <details id="method"><summary>像素偏差怎样计算</summary>
+    <div class="cols">
+      <div><h4>位置与相机</h4><p>在同一组照片中标记校名石的分缝、塔顶、建筑转角、水池外沿、钟架等位置。结合地图、楼层和照片视角，共同调整物体几何及镜头。只看得清一条边时，只约束对应方向。圆点是照片标记，十字是几何模型的控制点投影，单方向偏差沿另一轴对齐显示。</p></div>
+      <div><h4>怎样理解数字</h4><p>偏差按各张校准图的像素计算，显示的 4K 渲染按原比例缩放。均方根对较大偏差更敏感。投影点参与过建模，数字只能反映这些控制点。窗格、植栽、图案与遮挡等区域仍须看原图，不宜从像素换算全校的实际误差。</p></div>
+      <div><h4>留出重算</h4><p>前九张先将整幅照片留出本组几何求解，再用其余标记求相机，逐点预测被留出的标记。其中涌泉池组保留行政楼参照点。后十二个视角固定模型形状，只重算相机。两套结果用于检查敏感位置，不能视为独立测绘验证。</p></div>
+    </div>
+    <div class="links"><a href="all-landmarks.csv" download>594 处标记 CSV</a><a href="straight-check.json" download>直道 12 处复核</a><a href="early-baskets.json" download>旧球场 10 处复核</a><a href="entry-fit.json">南门</a><a href="pool-fit.json">涌泉池</a><a href="stone-profile.json">石景轮廓</a><a href="bell-fit.json">钟台</a><a href="sensitivity.json">首组留出重算</a><a href="garden-fit.json">淳佑桥</a><a href="arcade-fit.json">竺可桢长廊</a><a href="reverse-fit.json">校训墙雪景</a><a href="north-fit.json">北楼与游泳馆</a><a href="north-holdout.json">北区留出重算</a></div>
+  </details>
+  <details id="stones">
+    <summary>涌泉石的四面轮廓</summary>
+    <div class="track-box detailBox">
+      <div>
+        <div class="formTabs" id="stoneHeads" aria-label="选取涌泉石的观察方向">
+          <button data-side="0">广场</button><button data-side="1">体育馆</button><button data-side="2">池畔</button><button data-side="3">雪景</button>
+        </div>
+        <svg class="detailPlot" id="outlineProof" viewBox="0 0 740 426" role="img" aria-label="同一视角下的照片轮廓、初版和细化后三维模型轮廓"></svg>
+        <div class="planSwitch">
+          <label><input id="showFixed" type="checkbox" checked>照片取点</label>
+          <label><input id="showOld" type="checkbox" checked>初版</label>
+          <label><input id="showCarved" type="checkbox" checked>细化后</label>
+        </div>
+      </div>
+      <div>
+        <h3 id="outlineCaption">保留顶面的凹陷</h3>
+        <p>最初从 32 个方向寻找石头的最外边界，容易把顶面凹陷填平。第二次沿照片轮廓校准石面，四个视角共用同一块三维模型，金属顶和石座沿同一圈边缘拼合。</p>
+        <p id="outlineText"></p>
+        <dl id="outlineStats"></dl>
+        <p class="tip">表中是在校准图上沿 160 条射线比较轮廓的平均绝对距离。雪景照片上估读了积雪下的边缘。所有轮廓都参与过拟合。</p>
+        <div class="links"><a id="visitStone" href="#ref-sc35">查看该机位</a><a href="stone-radial.json">轮廓与偏差</a><a href="stone-profile.json">32 方向检查</a></div>
+      </div>
+    </div>
+  </details>
+  <details id="flight">
+    <summary>从东信大道上空核对校园轮廓</summary>
+    <div class="track-box detailBox">
+      <div>
+        <div id="flightFrame">
+          <svg id="flightView" viewBox="0 0 1880 1280" role="img" aria-label="校园航拍同向渲染。黄色圆点是航拍读数，青色方框是模型投影，连线长度表示偏差。">
+            <image id="flightImage" width="1880" height="1280" x="0" y="0" preserveAspectRatio="none"></image>
+            <g id="flightMarks"></g>
+          </svg>
+          <button id="flightOut" type="button" hidden>返回全图</button>
+        </div>
+        <div class="planSwitch">
+          <label><input type="checkbox" id="fObs" checked>航拍估读</label>
+          <label><input type="checkbox" id="fPhys" checked>模型投影</label>
+          <label><input type="checkbox" id="fLines" checked>偏差连线</label>
+          <label><input type="checkbox" id="fOsm" checked>综合楼地图轮廓</label>
+        </div>
+        <p class="tip">底图由模型按航拍视角渲染，隐藏了旧全景中尚未出现的膜顶和看台。黄色圆点来自公开全景，坐标按 1880 × 1280 的画面记录。点击圆点可放大。</p>
+      </div>
+      <div>
+        <h3>从南门一直看到北侧校舍</h3>
+        <p>先用 6 组共 22 个角点定位相机，再检查其余 11 组共 42 个点。切换下方地点，比较同一视角中的檐口和屋顶。</p>
+        <select id="flightGroup" aria-label="选择局部或切回全图"></select>
+        <dl id="flightStats"></dl>
+        <p class="tip" id="flightNote"></p>
+        <button id="northCase" type="button">查看教学综合楼的差异</button>
+        <div class="links"><a href="https://www.720yun.com/t/dfvksyqms2y?scene_id=46373557">航拍原景</a><a id="fullFlight" target="_blank" rel="noopener">同向渲染</a><a href="campus-flight.json">角点与相机参数</a></div>
+      </div>
+    </div>
+  </details>
+__NORTH_PANEL__
+__WEST_PANEL__
+  <details id="landings">
+    <summary>蕙兰之厅的两段石阶</summary>
+    <div class="track-box detailBox">
+      <div>
+        <svg class="detailPlot" viewBox="0 0 740 426" id="stepPlot" role="img" aria-label="台阶局部平面与剖面。蓝线为模型，黄色圆点为航拍估读的转角。"></svg>
+        <div class="planSwitch">
+          <label><input type="checkbox" id="stepMarks" checked>航拍估读</label>
+          <label><input type="checkbox" id="stepModel" checked>模型踏步</label>
+        </div>
+      </div>
+      <div>
+        <h3>把台阶从楼前延伸到广场</h3>
+        <p>正面照片能数出每段四级踏步，航拍显示两侧各有转折，中间还有宽平台。投影中先用池角、门柱、花盆和塔楼等 20 个参照点估计视角，再把折角投到三个假定高度上。</p>
+        <p>图按行政楼立面转正，面向建筑看。浅蓝剖面标出高度关系。左侧被树遮住的边线、石材分缝和迎宾花台的样式有推定成分。</p>
+        <dl id="stepStats"></dl>
+        <div class="links"><a href="#ref-sc33">查看厅前正面</a><a href="https://www.720yun.com/t/dfvksyqms2y?scene_id=46373557">航拍来源</a><a href="terrace-fit.json">投影与折线</a><a href="flag-court.json">旗台估算</a></div>
+      </div>
+    </div>
+  </details>
+</section>
+<section class="band" id="geometry">
+  <div class="wrap">
+    <div class="heading"><h2><em>02</em>总平面叠图</h2><span>34 组轮廓　/　199 个地图树位</span></div>
+    <div class="split">
+      <div class="left">
+        <div class="map-pad">
+          <svg viewBox="0 0 1126 633.375" id="plan" role="group" aria-label="上北下南，点击轮廓显示建筑或场地信息">
+            <image href="../renders/03_ortho.png" width="1126" height="633.375" id="base"/>
+            <g id="outlines"></g><g id="mesh"></g><g id="osm"></g><g id="trees"></g><g id="pick"></g><g id="panos"></g>
+          </svg>
+          <span class="north">N ↑</span><span class="ruler">50 m</span>
+          <button id="zoom" title="放大选择区" aria-label="放大选择区" aria-pressed="false"><svg><use href="#i-plus"/></svg></button>
+        </div>
+        <div id="layers" class="under">
+          <div>
+            <label><input type="checkbox" value="mesh" checked>模型投影</label>
+            <label><input type="checkbox" value="osm" checked>地图轮廓</label>
+            <label><input type="checkbox" value="trees">树位</label>
+            <label><input type="checkbox" value="panos">全景点</label>
+            <label><input type="checkbox" value="base" checked>正射底图</label>
+          </div>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+        </div>
+        <p class="tip">点选轮廓或用下拉菜单切换，按右下角的按钮查看局部。打开全景点后，点击圆点即可前往对应的漫游视角。黄色树位因音乐厅入口台阶而调整。</p>
+      </div>
+      <aside id="areas">
+        <div class="kicker"><label for="area">建筑与场地</label></div>
+        <select id="area"></select>
+        <div class="metrics">
+          <div>交并比<strong id="iou"></strong></div><div>质心间距<strong id="offset"></strong></div>
+        </div>
+        <dl id="spatial"></dl>
+        <div id="ways"></div>
+        <p id="remark"></p>
+        <button id="roofCurrent">转到屋面高度对照 ↓</button>
+      </aside>
+    </div>
+    <div class="cols notes">
+      <div><h4>坐标与轮廓</h4><p>以东经 120.1332°、北纬 30.1786° 为原点，X 向东，Y 向北，Z 向上。单位为米。平面取自 WGS84 经纬度的局部换算，Z 值以模型地坪为基准，不表示海拔。图中白线圈出两个参照地块。</p></div>
+      <div><h4>交并比</h4><p>两种轮廓的重叠面积除以合并面积。屋檐、连廊、挑台、弧形池岸和建成年代都会造成偏差。建模本就参考了地图，这个比值只反映轮廓一致程度。统计按所选网格的水平投影计算，交互图层另作轻微简化。</p></div>
+      <div><h4>地块与树木</h4><p>地图东侧约 83,852 平方米。物业公告的滨江服务范围为 85,052 平方米。加上西侧地块，地图合计约 105,854 平方米，校方招生资料写约 10.7 万平方米。保留原图边线，范围仅供比较。199 个地图树位中 197 个沿用，另两处分别移约 5.0 米和 3.1 米。林下花草及许多乔木另行补配。</p></div>
+    </div>
+    <div class="links"><a href="campus.geojson" download>轮廓与点位 GeoJSON</a><a href="footprints.csv" download>轮廓指标 CSV</a><a href="open-model.json">开放建筑模型记录</a><a href="../renders/03_ortho.png" target="_blank" rel="noopener">正射原图</a></div>
+    __ROOFS__
+  </div>
+</section>
+<section class="wrap" id="track">
+  <div class="heading"><h2><em>03</em>田径场标线</h2><span>2023 年施工航拍　/　105 个观测点</span></div>
+  <div class="track-box">
+    <svg viewBox="0 0 620 362" id="oval" role="img" aria-label="将跑道长轴横放，右侧为北。九条线围出八条跑道"></svg>
+    <div>
+      <h3>从白线反推弯道</h3>
+      <p>先按 400 米跑道、每道宽 1.22 米、第一道测量线距内缘 0.30 米的假设校正航拍的透视。再从 105 个白线位置拟合弯道半径和直道长度。</p>
+      <dl id="track-fit"></dl>
+      <p>图中橙点为校正后的采样位置，右侧朝北。残差只反映同一套假定尺度下观测点到设计线的垂直距离。摄影高度、透视校正与标线中心读数都会影响结果。</p>
+      <div class="links"><a href="https://www.hzhaige.com/index.php?c=show&amp;id=90" target="_blank" rel="noopener">施工方图文</a><a href="track-fit.json">拟合数据</a></div>
+    </div>
+  </div>
+</section>
+<section class="wrap" id="court">
+  <div class="heading"><h2><em>04</em>东南角球场</h2><span>44 处场地标记　/　62 个弯道采样</span></div>
+  <div class="track-box">
+    <div>
+      <svg viewBox="0 0 730 516" id="courtPlan" role="img" aria-label="北向上的东南球场，黄色为标线观测点，深蓝为弯道采样点"></svg>
+      <div class="planSwitch"><label><input id="fieldPts" type="checkbox" checked> 44 处场地标记</label><label><input id="trackPts" type="checkbox" checked> 62 个弯道采样</label></div>
+    </div>
+    <div>
+      <h3>分清篮球场和排球场</h3>
+      <p>航拍里的红色过道将东侧绿地分为四片。模型按每片 9 × 18 米布置排球网。西侧保留完整篮球场、北端练习区和第二组黄色局部标线。北沿为蓝色挡墙。</p>
+      <p>把航拍透视图中 44 个角点和交点投回地面，再用相邻跑道的弧线约束位置。图中黄点取自照片，白线对应模型。排球场尺寸和跑道圈长都用作拟合先验，围网与练习区位置仍为估计。</p>
+      <dl id="courtMetrics"></dl>
+      <div class="links"><a href="https://www.720yun.com/t/dfvksyqms2y?scene_id=93050370" target="_blank" rel="noopener">操场航拍全景</a><a href="court-fit.json">透视参数</a><a href="court-landmarks.csv" download>44 个标记 CSV</a><a href="../preview/HZ2_Panorama.html#volleyball" target="_blank" rel="noopener">排球场漫游</a></div>
+    </div>
+  </div>
+  <div class="cols notes">
+    <div><h4>风雨球场的屋盖</h4><p>早期全景与 2023 年跑道施工画面未完整显示现有看台和膜顶。校方 2024 年 3 月 29 日照片能看到桁架、白色张拉膜、看台金属面板和运动剪影。主模型根据近期照片重建看台与棚架，屏幕画面和装饰剪影另绘。<a href="#ref-northcourt">旧球场</a>和另六个历史镜位采用三排场地，每排一片全场及两列练习架。场线间隔依照片估算。</p>
+    <div class="links"><a href="http://www.hz2hs.cn/uploadotherall/hz2hs/categoryphoto/id122857177710506762166/38248251747548799.jpg" target="_blank" rel="noopener">球场膜顶</a><a href="http://www.hz2hs.cn/uploadotherall/hz2hs/categoryphoto/id122857177710506762166/39377384545438030.jpg" target="_blank" rel="noopener">看台近照</a></div></div>
+    <div><h4>教学综合楼</h4><p>用北部六个视角的 191 处标记核对建筑。教学综合楼的模型投影与地图交并比为 63.8%，质心间距约 7.22 米。为兼顾立面轴线、两侧门厅与操场相对位置，保留了这处差异。游泳馆西南角的留出中位偏差为 12.91 像素。</p>
+    <div class="links"><a href="https://tidenews.com.cn/news.html?id=2650999" target="_blank" rel="noopener">鹤琴书院报道</a><a href="https://www.720yun.com/t/dfvksyqms2y?scene_id=92896428" target="_blank" rel="noopener">南门厅全景</a></div></div>
+    <div><h4>碎心湖与淳佑桥</h4><p>校方三张照片与两个全景视角共提供 204 个标记。选用照片中的桥拱、驳岸和两岸参照物后，模型桥心与地图步道中点相距约 7.65 米。地图所示水面约 251 平方米，模型约 389 平方米，岸线与引桥划分是主要不确定项。</p>
+    <div class="links"><a href="https://www.openstreetmap.org/way/544747738" target="_blank" rel="noopener">桥上步道</a><a href="https://www.openstreetmap.org/way/544747729" target="_blank" rel="noopener">水面轮廓</a><a href="https://www.720yun.com/t/dfvksyqms2y?scene_id=46186780" target="_blank" rel="noopener">花园全景</a></div></div>
+  </div>
+</section>
+__RECENT__
+<section class="band" id="archive">
+<div class="wrap">
+  <div class="heading"><h2><em>06</em>资料索引</h2><span>公开资料复原　/　未做现场测绘</span></div>
+  <div class="cols">
+    <article>
+      <h4>校园范围与时间</h4>
+      <p>按东信大道 76 号滨江本部选址。主要楼名与编号参考公开考点图。早期全景显示西侧原杭州国际学校。2023 年校方介绍，收回后的宿舍、食堂已投入使用。2026 年 8 月另有改扩建咨询中标备案。西区按迁校前的形态单列。以旧地图为底图，参照 9 组屋面调整高度、连廊及小球场。改造后的用途和外观可能已有变化。</p>
+      <ul>
+        <li><a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web149/site/attach/0/a9066ba447d04857a296960b5a1f8b2f.pdf">学校章程</a> · <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3257/site/attach/0/15a0c6066bf347e3bce2ae5fc87f49e5.pdf">招生资料</a></li>
+        <li><a href="https://zhaobiao.agecms.com/n/8717007810076425">物业服务面积 · 2026 年 11 月公告转载</a></li>
+        <li><a href="https://www.zizzs.com/gk/jingsai/175887.html">公开考点平面图</a> · <a href="https://cdn.zizzs.com/1724658346548_image.png">查看原图</a></li>
+        <li><a href="https://www.720yun.com/t/dfvksyqms2y?scene_id=46373557">校园全景与西侧地块</a></li>
+        <li><a href="https://m.bidcenter.com.cn/news-2-412133854.html">招标计划转载</a> · <a href="https://www.ggzy.gov.cn/information/deal/html/b/330000/0104/20260806/0033a0db262b121d4922a85a73f8145a7dba.html">工程咨询中标备案</a> · <a href="https://www.schoolhot.com/hangzhou/events/%E6%9D%AD%E4%BA%8C%E6%BB%A8%E6%B1%9F%E6%A0%A1%E5%8C%BA%E6%94%B9%E6%89%A9%E5%BB%BA%E7%A1%AE%E8%AE%A4%E6%89%A918%E4%B8%AA%E7%8F%AD-%E6%8A%95%E8%B5%84%E4%BC%B0%E7%AE%971-26%E4%BA%BF%E5%85%83-2026%E5%B9%B48%E6%9C%88%E5%AE%8C%E6%88%90%E5%85%A8%E8%BF%87%E7%A8%8B%E5%92%A8%E8%AF%A2%E4%B8%AD%E6%A0%87%E5%A4%87%E6%A1%88-dc29d39c">项目摘要</a></li>
+      </ul>
+    </article>
+    <article>
+      <h4>照片与构件</h4>
+      <p>校门题字、落款和印章轮廓取自 Huandy618 的 CC0 照片。其他照片用于观察比例、颜色与局部形制。首组八个视角与碎心湖两个春日视角按可读的拍摄时间估算太阳方位。植被、天气、夜灯和水面按画面设计，镜头之间保留季节变化。</p>
+      <ul>
+        <li><a href="http://www.hz2hs.cn/category/id122857177710506762166.htm?tagId=id124524131560349583065">校方校园掠影</a> · <a href="../references/gallery.json">图片链接索引</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Hangzhou_No._2_High_School_03.jpg">南门实拍与授权</a> · <a href="../references/gate2025.jpg">本地原片</a></li>
+        <li><a href="https://www.720yun.com/t/dfvksyqms2y?scene_id=46131549">赤子之钟</a> · <a href="https://www.720yun.com/t/dfvksyqms2y?scene_id=46131560">碎心湖</a> · <a href="https://www.720yun.com/t/dfvksyqms2y?scene_id=46131550">竺可桢长廊</a></li>
+        <li><a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA 太阳位置近似公式</a></li>
+      </ul>
+    </article>
+    <article>
+      <h4>地理数据与三维资产</h4>
+      <p>校园轮廓依据 OpenStreetMap。对照的 9 条开放建筑记录也来自 OSM，含 20 米高的长廊等粗略值。模型改以照片、开间和层数推算高度。城市和山脊为简化背景，窗后空间为示意。人物雕像、钟体下部铭纹和视线遮挡处按可见形态近似塑造。</p>
+      <ul>
+        <li><a href="https://www.openstreetmap.org/way/388703034">本部</a> · <a href="https://www.openstreetmap.org/way/392184894">原校舍地块</a> · <a href="https://github.com/milleleaf/world-buildings">World Buildings</a></li>
+        <li><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a></li>
+        <li><a href="https://civil.swjtu.edu.cn/info/1333/61592.htm">钱塘江大桥</a> · <a href="https://www.ehangzhou.gov.cn/2018-06/14/c_271617.htm">六和塔</a></li>
+        <li><a href="https://polyhaven.com/license">Poly Haven</a> · <a href="../assets/polyhaven.json">材质、植物与光照</a></li>
+      </ul>
+    </article>
+  </div>
+</div>
+</section>
+</main>
+<footer class="wrap"><a href="../打开校园.html">杭州二中 · 滨江校区</a><a href="https://www.openstreetmap.org/copyright">OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · ODbL 1.0</a><a href="#top">回到顶部 ↑</a></footer>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>__APP__</script>
+<script>__ROOF_JS__</script>
+<script>__WEST_JS__</script>
+<script>__NORTH_JS__</script>
+<script>__POOL_JS__</script>
+</body></html>

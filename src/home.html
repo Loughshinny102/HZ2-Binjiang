@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#152c3b">
+<title>杭州二中 · 滨江校区 | 三维校园</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<svg id="symbols" aria-hidden="true"><defs>__DEFS__
+<symbol id="person" viewBox="0 0 24 24"><circle cx="13.5" cy="4" r="2"/><path d="m5 13 2-4 5-1.8 3.5 4.8 4 1.2M12 7.5l-1.3 6L15 16l.7 5.5M10.7 13.5 9 18l-4 3"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m3 6.7 9-4.8 9 4.8v10.6l-9 4.8-9-4.8Zm0 0 9 5.1 9-5.1M12 11.8v9.9M7.5 4.3l9 5.1v5.3"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M3.5 12h17M14 5.5l6.5 6.5-6.5 6.5"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 4Q7 2 12 5Q17 2 22 4V20Q17 18 12 21Q7 18 2 20ZM12 5v15"/></symbol>
+<symbol id="sb" viewBox="0 0 24 24"><path d="M10 7l-5 5 5 5M14 7l5 5-5 5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M6 10l6-6 6 6m-6-6v16"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</defs></svg>
+<a class="jump" href="#main">跳到图集与导览</a>
+<header id="top">
+    <div id="sky"><img alt="" class="active" fetchpriority="high"><img alt=""></div>
+    <div class="wrap topbar">
+        <a class="brand" href="#top"><svg class="logo"><use href="#mark"/></svg><div><b>杭州二中</b><small>HANGZHOU NO. 2 HIGH SCHOOL</small></div></a>
+        <nav aria-label="页内导航" id="nav">
+            <a href="#light">昼暮对照</a><a href="#gallery">校园图集</a><a href="#seasons">四时</a><a href="#visions">光影手记</a><a href="#map">地点索引</a><a href="#study">影像校核</a><a href="#files">工程与图册</a>
+        </nav>
+        <button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+    </div>
+    <div class="wrap cover">
+        <div class="opening">
+            <div class="strap"><span></span>室外三维复原<span>东信大道 76 号</span></div>
+            <h1>滨江校区</h1>
+            <div class="buttons">
+                <a class="action primary" href="preview/HZ2_Binjiang.html" id="open-model" target="_blank" rel="noopener"><svg><use href="#cube"/></svg>旋转三维模型</a>
+                <a class="action glass" href="preview/HZ2_Panorama.html" id="open-tour" target="_blank" rel="noopener"><svg><use href="#i-orbit"/></svg>360° 漫游</a>
+            </div>
+        </div>
+        <div id="browse">
+            <button class="caption" id="show-feature" title="打开大图"><span id="featured-title"></span><svg><use href="#i-expand"/></svg></button>
+            <div class="carousel">
+                <span id="i"></span><div id="parts"></div><span id="n"></span>
+                <div><button id="prev" aria-label="上一张封面"><svg><use href="#i-left"/></svg></button><button id="next" aria-label="下一张封面"><svg><use href="#i-right"/></svg></button></div>
+            </div>
+        </div>
+    </div>
+</header>
+<main id="main">
+    <section id="light" class="wrap">
+        <div class="line">
+            <h2><small>01</small>昼暮对照</h2>
+            <nav id="pairs" aria-label="选择光照对比地点" class="tabs"></nav>
+        </div>
+        <div id="compare" style="--cut:47%">
+            <img id="late" alt="同机位暮色" draggable="false" decoding="async">
+            <img id="early" alt="同机位日光" draggable="false" decoding="async">
+            <span class="chip" id="day"><svg><use href="#i-sun"/></svg>日光</span><span class="chip" id="eve"><svg><use href="#i-eve"/></svg>暮色</span>
+            <div id="split"><span><svg><use href="#sb"/></svg></span></div>
+            <input type="range" min="0" max="100" step=".1" value="47" id="slide" aria-label="拖动比较日光与暮色">
+            <div id="swap" role="status" hidden>正在载入两张 4K 原图</div>
+        </div>
+        <div class="comparison-foot">
+            <span id="prompt"><svg><use href="#sb"/></svg>拖动分界线，比较同一机位下的两种光照。</span>
+            <a id="sun-image" target="_blank" rel="noopener">日光原图<svg><use href="#i-open"/></svg></a>
+            <a id="dusk-image" target="_blank" rel="noopener">暮色原图<svg><use href="#i-open"/></svg></a>
+            <a class="link" id="at-night" target="_blank" rel="noopener">在此环视<svg><use href="#turn"/></svg></a>
+        </div>
+    </section>
+    <section id="gallery" class="wrap">
+        <div class="line">
+            <h2><small>02</small>校园图集</h2>
+            <nav id="chapters" aria-label="切换图集章节" class="tabs"></nav>
+        </div>
+        <div id="cards"></div>
+        <div class="draw-actions">
+            <button id="more" class="outline"><span>全部 36 张</span><svg><use href="#down"/></svg></button>
+            <a href="preview/HZ2_Site.html#grandstand" class="outline" id="go-near" target="_blank" rel="noopener" title="十个近景，可拖入本机实拍对照">场地实拍对照<svg><use href="#i-open"/></svg></a>
+            <a href="preview/HZ2_Architecture.html#hero" class="outline" id="read-model" target="_blank" rel="noopener" title="对照 36 幅建筑线稿和成片，点选构件与量距">建筑线稿对照<svg><use href="#i-open"/></svg></a>
+        </div>
+    </section>
+    <section id="seasons" class="wrap">
+        <div class="line"><h2><small>03</small>校园四时</h2>
+            <nav id="quarters" aria-label="四季选图" class="tabs"></nav>
+        </div>
+        <div id="almanac"></div>
+        <div class="season-intro"><div id="intro" aria-live="polite"></div><span>同一座模型的四季想象　/　16 幅</span></div>
+    </section>
+    <section id="visions" class="wrap">
+        <div class="line">
+            <h2><small>04</small>光影手记</h2>
+            <nav id="hours" class="tabs" aria-label="选择光影手记的时段"></nav>
+        </div>
+        <div id="sequence" aria-label="三联画"></div>
+        <div class="season-intro">
+            <p id="verso" role="status"></p>
+            <a href="preview/HZ2_Binjiang.html#reading" class="link" target="_blank" rel="noopener">去书亭走走<svg><use href="#turn"/></svg></a>
+        </div>
+        <p class="lens-credit">这 12 幅用模型重新取景，光线、天气和临时道具由画面构思决定。点开可看原始画幅。</p>
+    </section>
+    <section id="map">
+        <div class="wrap">
+            <div class="line">
+                <h2><small>05</small>地点索引</h2>
+                <a class="text" target="_blank" rel="noopener" href="output/pdf/滨江校区导览与图册.pdf">A3 校园导览图<svg><use href="#i-open"/></svg></a>
+            </div>
+            <div class="atlas">
+                <div id="locator">
+                    <figure id="plan">
+                        <img draggable="false" id="ortho" alt="校园正射渲染，上北下南">
+                        <svg id="leads" aria-hidden="true"></svg>
+                        <div class="compass"><b>N</b><svg><use href="#up"/></svg></div>
+                        <div class="scale" aria-label="图内比例尺五十米">50 m</div>
+                    </figure>
+                    <div id="selection">
+                        <div id="station" aria-live="polite"><b id="num"></b><strong id="destination"></strong></div>
+                        <div class="routes">
+                            <a id="found" class="link" target="_blank" rel="noopener"><svg><use href="#cube"/></svg>模型定位</a>
+                            <a id="on-foot" target="_blank" rel="noopener"><svg><use href="#person"/></svg>步行</a>
+                            <a id="near" target="_blank" rel="noopener"><svg><use href="#i-orbit"/></svg><span></span></a>
+                            <button id="related"><svg><use href="#i-gallery"/></svg>相关图景</button>
+                        </div>
+                    </div>
+                </div>
+                <nav id="index" aria-label="校园地点"></nav>
+            </div>
+            <div class="map-caption"><span>编号对应图册首页。步行模式下拖动转头，用 WASD 或摇杆移动，按 F 返回鸟瞰。西侧校舍按改造前资料保留，可单独隐藏。</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+        </div>
+    </section>
+    <section id="study" class="wrap">
+        <div class="line"><h2><small>06</small>影像校核</h2>
+            <a class="text" target="_blank" rel="noopener" href="evidence/复原说明.html#ref-gate">对照 21 组视角<svg><use href="#turn"/></svg></a>
+        </div>
+        <div class="study-row">
+            <article>
+                <button class="visual" id="flight-shot" aria-label="从东信大道上空看校园轮廓"><img loading="lazy" alt="按早期全景重现的校舍与操场" id="flight-thumb"><svg><use href="#i-expand"/></svg></button>
+                <h3>从南门看向北侧校舍</h3>
+                <p>沿着体育馆、游泳馆和教学楼的檐口，逐组检查 64 个角点。切换到教学综合楼，还能对比地图上的矩形轮廓。</p>
+                <a class="link" target="_blank" rel="noopener" href="evidence/复原说明.html#flight">看航拍角点<svg><use href="#turn"/></svg></a>
+            </article>
+            <article>
+                <button class="visual" id="hall-shot" aria-label="俯瞰蕙兰之厅前的两段石阶"><img loading="lazy" alt="门前广场和石阶的三维渲染"><svg><use href="#i-expand"/></svg></button>
+                <h3>两段台阶如何衔接广场</h3>
+                <p>对齐上空全景与地面照片，沿台阶转折线估计平台位置。每段按四级建模，树下遮挡处沿用相邻边线的走向。</p>
+                <a class="link" target="_blank" rel="noopener" href="evidence/复原说明.html#landings">看平面与剖面<svg><use href="#turn"/></svg></a>
+            </article>
+            <article>
+                <button class="visual" id="court-shot" aria-label="从君复体育馆看涌泉池"><img loading="lazy" alt="广场旗台与涌泉池的三维渲染"><svg><use href="#i-expand"/></svg></button>
+                <h3>从四个方向看涌泉石</h3>
+                <p>同一块石头，从教学楼望下去和从台阶边平视，轮廓差别很大。沿 160 个方向比对照片和模型，校正石顶与两侧的起伏。</p>
+                <a class="link" target="_blank" rel="noopener" href="evidence/复原说明.html#stones">看轮廓叠图<svg><use href="#turn"/></svg></a>
+            </article>
+            <article>
+                <button class="visual" id="west-shot" aria-label="从东南侧俯瞰迁校前的西区校舍"><img loading="lazy" alt="两片白色屋盖、弧顶连廊和入口塔"><svg><use href="#i-expand"/></svg></button>
+                <h3>西区的两片白屋盖</h3>
+                <p>航拍里的两片白色屋盖，看似并排，檐高却相差约 3.8 米。切换 51 个角点，查看旧校舍复原前后的轮廓。</p>
+                <a class="link" target="_blank" rel="noopener" href="evidence/复原说明.html#west">看西区屋面<svg><use href="#turn"/></svg></a>
+            </article>
+        </div>
+        <div class="study-links"><span>更多对照</span>
+          <a target="_blank" rel="noopener" href="evidence/复原说明.html#ref-gate">南门实拍</a>
+          <a target="_blank" rel="noopener" href="evidence/复原说明.html#ref-sc29">淳佑桥</a>
+          <a target="_blank" rel="noopener" href="evidence/复原说明.html#ref-vrgarden">中心花园</a>
+          <a target="_blank" rel="noopener" href="evidence/复原说明.html#ref-northfield">田径场</a>
+          <a target="_blank" rel="noopener" href="evidence/复原说明.html#ref-heqin">鹤琴书院</a>
+          <a target="_blank" rel="noopener" href="evidence/复原说明.html#ref-snowview">广场雪景</a>
+          <a target="_blank" rel="noopener" href="evidence/复原说明.html#heights">屋面高度对照</a>
+          <a target="_blank" rel="noopener" href="evidence/复原说明.html#northlook">楼顶与双塔</a>
+        </div>
+    </section>
+    <section id="files" class="wrap">
+        <div class="line">
+            <h2><small>07</small>工程与图册</h2>
+            <a class="text" href="evidence/复原说明.html" target="_blank" rel="noopener">复原依据与精度<svg><use href="#i-open"/></svg></a>
+        </div>
+        <div class="files">
+            <a href="model/HZ2_Binjiang.blend" download><div class="type">BLEND<svg><use href="#save"/></svg></div><strong>Blender 工程</strong><span>完整材质、植被、环境和 61 台相机</span></a>
+            <a href="model/HZ2_Binjiang.glb" download><div class="type">GLB<svg><use href="#save"/></svg></div><strong>通用三维模型</strong><span>标准 glTF 2.0 格式，含 14 个分区</span></a>
+            <a href="output/pdf/滨江校区导览与图册.pdf" target="_blank" rel="noopener"><div class="type">PDF<svg><use href="#i-open"/></svg></div><strong>导览与图册</strong><span>A3 横版 28 页，含总平面、四时和十个场地近景</span></a>
+        </div>
+        <p class="note"><strong>在 Blender 中续作</strong>　把 renders 或 panoramas 中的原图拖到项目里的「从成片还原布景.cmd」，即可另存这一镜的相机、光照与布景。<br>本作品依据开放地图、公开照片和校园全景重建。楼高与细节按可见影像推定，花期、晚霞和灯光经过艺术设计。校园以外的城市和远山做了简化。</p>
+    </section>
+</main>
+<footer><div class="wrap">
+    <div>杭州二中 · 滨江校区 <span>3D / Cycles</span></div>
+    <div class="credits"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · OpenFreeMap · © OpenMapTiles · Terrain Tiles · Poly Haven</div>
+    <a class="back" href="#top" aria-label="回到顶部"><svg><use href="#up"/></svg></a>
+</div></footer>
+<dialog id="viewer" aria-labelledby="photo-title">
+    <div id="photo-head"><div><b id="photo-id"></b><strong id="photo-title"></strong></div>
+        <div>
+            <button id="pixel" title="查看原始像素" aria-label="原始大小"><svg><use href="#i-plus"/></svg><span>100%</span></button>
+            <a id="openFrame" target="_blank" rel="noopener" title="在三维模型中对照这个机位，拖动分界线或从这里旋转" hidden>三维<span>对照</span><svg><use href="#cube"/></svg></a>
+            <a id="reading" target="_blank" rel="noopener" title="同机位建筑线稿与量距工具" hidden>读图<svg><use href="#i-stack"/></svg></a>
+            <a id="siteCompare" target="_blank" rel="noopener" title="与本机照片对照" hidden>实拍对照<svg><use href="#i-open"/></svg></a>
+            <a id="large" target="_blank" rel="noopener" title="打开 7680 × 4320 版本" hidden>8K<svg><use href="#i-open"/></svg></a>
+            <a id="source" target="_blank" rel="noopener" title="单独打开原图">原图 <svg><use href="#i-open"/></svg></a>
+            <button id="wide" title="全屏" aria-label="全屏"><svg><use href="#i-expand"/></svg></button>
+            <button id="close" aria-label="关闭大图"><svg><use href="#i-x"/></svg></button>
+        </div>
+    </div>
+    <div id="paper"><img draggable="false" alt="" id="full"></div>
+    <button id="before" class="arrow" aria-label="上一张图片"><svg><use href="#i-left"/></svg></button>
+    <button id="after" class="arrow" aria-label="下一张图片"><svg><use href="#i-right"/></svg></button>
+    <nav id="strip" aria-label="图集缩略图"></nav>
+</dialog>
+<script type="application/json" id="inventory">__JSON__</script>
+<script>__APP__</script>
+</body>
+</html>

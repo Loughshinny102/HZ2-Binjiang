@@ -1,0 +1,296 @@
+{
+ "unit": "m",
+ "blender": "5.3.1",
+ "render": {
+  "width": 3840,
+  "samples": 320,
+  "threshold": 0.0075
+ },
+ "pano": {
+  "width": 8192,
+  "samples": 224,
+  "threshold": 0.0096
+ },
+ "primary": "cover",
+ "stills": [
+  {
+   "key": "cover",
+   "file": "01_cover.png",
+   "title": "望江 · 红楼与远山",
+   "chapter": "江山与校舍"
+  },
+  {
+   "key": "atlas",
+   "file": "02_atlas.png",
+   "title": "滨江本部与西区",
+   "chapter": "江山与校舍"
+  },
+  {
+   "key": "ortho",
+   "file": "03_ortho.png",
+   "title": "校园正射总图",
+   "chapter": "江山与校舍"
+  },
+  {
+   "key": "court",
+   "file": "04_court.png",
+   "title": "行政楼与教学楼群",
+   "chapter": "江山与校舍"
+  },
+  {
+   "key": "garden",
+   "file": "05_garden.png",
+   "title": "中心花园",
+   "chapter": "江山与校舍"
+  },
+  {
+   "key": "trackhigh",
+   "file": "06_trackhigh.png",
+   "title": "田径场与膜顶",
+   "chapter": "江山与校舍"
+  },
+  {
+   "key": "gate",
+   "file": "07_gate.png",
+   "title": "杭州二中南门",
+   "chapter": "沿东信大道入校"
+  },
+  {
+   "key": "hero",
+   "file": "08_hero.png",
+   "title": "涌泉广场",
+   "chapter": "沿东信大道入校"
+  },
+  {
+   "key": "tower",
+   "file": "09_tower.png",
+   "title": "行政楼 · 钟与塔",
+   "chapter": "沿东信大道入校"
+  },
+  {
+   "key": "mirror",
+   "file": "10_mirror.png",
+   "title": "涌泉池 · 镜与石",
+   "chapter": "沿东信大道入校"
+  },
+  {
+   "key": "gum",
+   "file": "11_gum.png",
+   "title": "君复体育馆",
+   "chapter": "沿东信大道入校"
+  },
+  {
+   "key": "leaf",
+   "file": "12_leaf.png",
+   "title": "中心花园 · 三水一生",
+   "chapter": "沿东信大道入校"
+  },
+  {
+   "key": "lakepath",
+   "file": "13_lakepath.png",
+   "title": "碎心湖 · 淳佑桥",
+   "chapter": "碎心湖畔"
+  },
+  {
+   "key": "wisteria",
+   "file": "14_wisteria.png",
+   "title": "桥上望钱宁楼",
+   "chapter": "碎心湖畔"
+  },
+  {
+   "key": "bench",
+   "file": "15_bench.png",
+   "title": "竺可桢长廊",
+   "chapter": "碎心湖畔"
+  },
+  {
+   "key": "music",
+   "file": "16_music.png",
+   "title": "箴华音乐厅",
+   "chapter": "碎心湖畔"
+  },
+  {
+   "key": "bell",
+   "file": "17_bell.png",
+   "title": "赤子广场",
+   "chapter": "碎心湖畔"
+  },
+  {
+   "key": "book",
+   "file": "18_book.png",
+   "title": "达夫图书馆",
+   "chapter": "碎心湖畔"
+  },
+  {
+   "key": "corner",
+   "file": "19_corner.png",
+   "title": "仲云楼 · 课间",
+   "chapter": "课间与午后"
+  },
+  {
+   "key": "sculpt",
+   "file": "20_sculpt.png",
+   "title": "赤子之钟",
+   "chapter": "课间与午后"
+  },
+  {
+   "key": "lunch",
+   "file": "21_lunch.png",
+   "title": "学生食堂",
+   "chapter": "课间与午后"
+  },
+  {
+   "key": "market",
+   "file": "22_market.png",
+   "title": "美食广场",
+   "chapter": "课间与午后"
+  },
+  {
+   "key": "dorm",
+   "file": "23_dorm.png",
+   "title": "公寓前的书亭",
+   "chapter": "课间与午后"
+  },
+  {
+   "key": "three",
+   "file": "24_three.png",
+   "title": "篮架与游泳馆",
+   "chapter": "课间与午后"
+  },
+  {
+   "key": "layup",
+   "file": "25_layup.png",
+   "title": "风雨球场",
+   "chapter": "操场到傍晚"
+  },
+  {
+   "key": "sprint",
+   "file": "26_sprint.png",
+   "title": "八道起跑线",
+   "chapter": "操场到傍晚"
+  },
+  {
+   "key": "stadium",
+   "file": "27_stadium.png",
+   "title": "司令台 · 校史",
+   "chapter": "操场到傍晚"
+  },
+  {
+   "key": "warm",
+   "file": "28_warm.png",
+   "title": "雨后斜阳",
+   "chapter": "操场到傍晚"
+  },
+  {
+   "key": "warmgate",
+   "file": "29_warmgate.png",
+   "title": "南门 · 傍晚",
+   "chapter": "操场到傍晚"
+  },
+  {
+   "key": "nightstall",
+   "file": "30_nightstall.png",
+   "title": "美食广场 · 初灯",
+   "chapter": "操场到傍晚"
+  },
+  {
+   "key": "gilt",
+   "file": "31_gilt.png",
+   "title": "暮色广场",
+   "chapter": "暮色与灯火"
+  },
+  {
+   "key": "office",
+   "file": "32_office.png",
+   "title": "廊下灯影",
+   "chapter": "暮色与灯火"
+  },
+  {
+   "key": "reflect",
+   "file": "33_reflect.png",
+   "title": "碎心湖 · 桥灯",
+   "chapter": "暮色与灯火"
+  },
+  {
+   "key": "azure",
+   "file": "34_azure.png",
+   "title": "雨后蓝调",
+   "chapter": "暮色与灯火"
+  },
+  {
+   "key": "ruby",
+   "file": "35_ruby.png",
+   "title": "江上霞光",
+   "chapter": "暮色与灯火"
+  },
+  {
+   "key": "afterglow",
+   "file": "36_afterglow.png",
+   "title": "山河与万家灯火",
+   "chapter": "暮色与灯火"
+  }
+ ],
+ "keep": [
+  "cover",
+  "atlas",
+  "ortho",
+  "court",
+  "garden",
+  "trackhigh",
+  "gate",
+  "hero",
+  "tower",
+  "mirror",
+  "gum",
+  "leaf",
+  "lakepath",
+  "wisteria",
+  "bench",
+  "music",
+  "bell",
+  "book",
+  "corner",
+  "sculpt",
+  "lunch",
+  "market",
+  "dorm",
+  "three",
+  "layup",
+  "sprint",
+  "stadium",
+  "warm",
+  "warmgate",
+  "nightstall",
+  "gilt",
+  "office",
+  "reflect",
+  "azure",
+  "ruby",
+  "afterglow",
+  "skywalk",
+  "trackside",
+  "track",
+  "library",
+  "brink",
+  "walk",
+  "medal",
+  "eastgate",
+  "back",
+  "spire",
+  "noon",
+  "flight",
+  "balcony",
+  "field",
+  "rainbow",
+  "moonglow",
+  "xiwen",
+  "eastdorm",
+  "natatorium",
+  "faculty",
+  "northstar",
+  "volleyball",
+  "westpond",
+  "waterlily",
+  "tulip"
+ ]
+}

@@ -1,0 +1,51 @@
+<details id="northlook">
+  <summary>教学综合楼屋顶与北侧双塔</summary>
+  <div class="northNav" id="northNav" aria-label="屋面视角">
+    <button type="button" aria-pressed="true">综合楼屋顶</button>
+    <button type="button" aria-pressed="false">板面分缝</button>
+    <button type="button" aria-pressed="false">双塔斜顶</button>
+    <button type="button" aria-pressed="false">塔高对照</button>
+  </div>
+  <div class="split">
+    <div>
+      <div class="northStage">
+        <svg id="northScene" class="detailPlot" viewBox="0 0 1880 1280" width="1880" height="1280" aria-label="平面渲染与屋面标记">
+          <defs>
+            <pattern id="northHatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="13" height="13" fill="#283d50"/><rect width="2" height="13" fill="#364f65"/>
+            </pattern>
+          </defs>
+          <g id="northBackdrop"></g>
+          <image id="northFrame" x="0" y="0" width="1880" height="1280" preserveAspectRatio="none"></image>
+          <g id="northLabels"></g>
+        </svg>
+        <button id="northZoom" type="button">查看局部</button>
+      </div>
+      <div class="under">
+        <div>
+          <label><input type="checkbox" id="northShow" checked>显示标记</label>
+          <label id="northOSMBox" hidden><input type="checkbox" id="northOSM" checked>地图标高</label>
+          <small id="northHint"></small>
+        </div>
+        <a id="northFull" target="_blank" rel="noopener">打开原幅 ↗</a>
+      </div>
+    </div>
+    <aside>
+      <h4 id="northTitle"></h4>
+      <div class="northChoices" id="northChoices"></div>
+      <div class="tip" id="northText" aria-live="polite"></div>
+      <div id="northStudy" hidden>
+        <div class="northLegend">
+          <span><i class="nObs"></i>实景</span><span><i class="nModel"></i>斜顶模型</span><span id="northKey"><i class="nMap"></i>地图 160 米</span>
+        </div>
+        <dl id="northStats"></dl>
+        <p class="tip" id="northScope"></p>
+      </div>
+      <div class="links">
+        <a id="northOriginal" target="_blank" rel="noopener">查看实景</a>
+        <a id="northProject" target="_blank" rel="noopener">施工照片 · 第 13 页</a>
+        <a id="northFile" target="_blank" rel="noopener" href="north-silhouette.json">查看记录</a>
+      </div>
+    </aside>
+  </div>
+</details>

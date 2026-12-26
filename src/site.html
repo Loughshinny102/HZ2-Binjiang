@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: blob: data:; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>场地近景与实拍对照 · 杭州二中滨江校区</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>__DEFS__</defs></svg>
+<header>
+    <a id="brand" href="../打开校园.html"><svg class="logo"><use href="#mark"/></svg><span>杭州二中 <em>·</em> 滨江校区<small>HANGZHOU NO. 2 HIGH SCHOOL</small></span></a>
+    <span class="section">场地近景 <small>FIELD VIEWS</small></span>
+    <nav aria-label="其他视图">
+        <a href="../打开校园.html#gallery"><svg><use href="#i-gallery"/></svg>图集</a>
+        <a id="orbit" href="HZ2_Binjiang.html#place-14" target="_blank" rel="noopener"><svg><use href="#i-orbit"/></svg>旋转模型</a>
+    </nav>
+</header>
+<main>
+    <section id="desk" aria-label="模型近景和实拍">
+        <div id="imageBox">
+            <div id="paper" tabindex="0" role="group" aria-label="滚轮缩放，拖动平移，双击复位。可拖入本机照片。">
+                <div id="world"><img id="model" alt="" draggable="false"></div>
+                <div id="reveal" hidden><div id="sheet"><img id="original" alt="所选的本机照片" draggable="false"></div></div>
+                <div id="strokes" hidden><img id="trace" alt="" draggable="false"></div>
+                <div id="ribbon" hidden><span>实拍</span><span>模型</span></div>
+                <div id="slider" hidden><input id="split" aria-label="实拍占比" type="range" value="50" min="0" max="100" step=".1">
+                    <span id="seam"><i><svg><use href="#i-left"/></svg><svg><use href="#i-right"/></svg></i></span>
+                </div>
+            </div>
+            <div id="drop" hidden>松开鼠标以对照本机照片</div>
+        </div>
+        <div class="controls">
+            <a id="full" target="_blank" rel="noopener" title="打开原尺寸渲染"><span id="dim"></span><span id="compact">原图</span><svg><use href="#i-open"/></svg></a>
+            <div role="group" id="weather" aria-label="模型光线" title="按 W 切换晴天和阴天" hidden>
+                <span>模型光线</span>
+                <button id="sunny" aria-pressed="true" aria-keyshortcuts="W"><svg aria-hidden="true"><use href="#i-sun"/></svg>晴天</button>
+                <button id="overcast" aria-pressed="false" aria-keyshortcuts="W"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 19a4.5 4.5 0 0 1-1.25-8.82 7 7 0 0 1 13.63.96A4 4 0 0 1 18 19Z"/></svg>阴天</button>
+                <kbd>W</kbd>
+            </div>
+            <button id="outline" aria-pressed="false" aria-keyshortcuts="L" title="L · 叠加模型可见边线，不含树木与周边城市"><svg><use href="#i-stack"/></svg>轮廓线</button>
+            <div class="tools">
+                <button id="minus" title="缩小" aria-label="缩小"><svg><use href="#i-minus"/></svg></button>
+                <button id="zoom" title="恢复初始视图" aria-label="重置缩放">100%</button>
+                <button id="plus" title="放大" aria-label="放大"><svg><use href="#i-plus"/></svg></button>
+                <span></span>
+                <button id="fill" aria-label="放大工作区" title="切换大图"><svg><use href="#i-expand"/></svg></button>
+            </div>
+        </div>
+    </section>
+    <aside>
+        <div class="util"><b><strong id="num"></strong> / 10</b><div class="tools">
+            <button id="prev" title="上一张" aria-label="上一张"><svg><use href="#i-left"/></svg></button>
+            <button id="next" title="下一张" aria-label="下一张"><svg><use href="#i-right"/></svg></button>
+        </div></div>
+        <div id="reading" aria-live="polite">
+            <h1 id="name"></h1><h2 id="angle"></h2><p id="desc"></p>
+        </div>
+        <div id="import">
+            <input type="file" hidden id="file" accept="image/jpeg,image/webp,image/png,image/avif">
+            <button id="choose"><svg><use href="#i-gallery"/></svg><span>选取本机照片</span></button>
+            <p id="privacy">照片只在当前页内显示，关闭即清除。</p>
+            <div id="adjust" hidden>
+                <div class="choices">
+                    <button id="wipe" aria-pressed="true">划分对照</button><button id="mix" aria-pressed="false">重叠</button><button id="align" aria-pressed="false">调位置</button>
+                </div>
+                <label id="fader" hidden>实拍占比<input aria-label="实拍透明度" id="strength" type="range" value="50" min="0" max="100"></label>
+                <div id="fine" hidden><p>在图中拖动或滚动可调实拍位置和大小。</p><button id="straight">重置对齐</button></div>
+                <div class="choices"><button id="change">换一张</button><button id="clear">清除实拍</button></div>
+            </div>
+            <output id="msg" role="status"></output>
+        </div>
+        <div id="record">
+            <h3>复原依据</h3>
+            <p id="note"></p>
+            <a id="ref" target="_blank" rel="noopener noreferrer"><span></span><svg><use href="#i-open"/></svg></a>
+            <p id="credits"><a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors (ODbL)</a></p>
+        </div>
+    </aside>
+    <nav id="roll" aria-label="切换近景"></nav>
+</main>
+<script type="application/json" id="angles">__JSON__</script>
+<script>__APP__</script>
+</body></html>

@@ -1,0 +1,26 @@
+<section id="pool-arch" aria-labelledby="pool-heading">
+ <div class="pa-brief">
+  <p class="pa-kicker">泳馆南立面　/　五个视角</p>
+  <h3 id="pool-heading">拱顶该有多高？</h3>
+  <p>2015 年的报道写了 15 米。模型从场地零点算起，屋面最高处约 13.01 米，南侧包边约 13.11 米，连天窗约 13.20 米。报道没有交代从哪里量起。</p>
+  <p>把泳馆高度相关的测点全部撤出，按其他建筑和场地线索重算相机。再从五幅旧影像读出拱边位置，用模型的金属包边投影作比较。</p>
+  <p>五个方向都以现模型的偏差较小。四个点超出各方案共有的投影范围，只显示位置。校舍布局用过同一批照片，这项比较只能判断画面吻合程度。</p>
+  <div class="links"><a href="__PC_SOURCE__" target="_blank" rel="noopener noreferrer">2015 年报道</a><a href="pool-curve.json">66 个读点与投影</a></div>
+ </div>
+ <div class="pa-panel">
+  <div class="pa-options">
+   <label>取景方向<select id="pa-photo"></select></label>
+   <label>试算方式<select id="pa-variant"><option value="1">整体抬高 1.80 米</option><option value="2">檐口不动，加大拱高</option></select></label>
+  </div>
+  <div class="pa-key"><span class="pa-dot">实拍读点</span><span class="pa-now">现模型</span><span class="pa-lift">抬高试算</span><span class="pa-cut">未计入</span></div>
+  <svg class="detailPlot" id="pa-plot" width="620" role="img" aria-label="泳馆南端外拱边的实拍读点和模型投影"></svg>
+  <div class="pa-strip" aria-live="polite">
+    <span>计入读点<b id="pa-count"></b></span>
+    <span>现模型偏差<b id="pa-err"></b></span>
+    <span>抬高后偏差<b id="pa-alt"></b></span>
+  </div>
+  <div class="pa-caption" id="pa-caption"></div>
+  <div class="links"><a id="pa-ref" href="#ref-northfield">回到对应机位</a><a id="pa-web" href="https://www.720yun.com/t/dfvksyqms2y?scene_id=92896426" target="_blank" rel="noopener noreferrer">原图出处 ↗</a></div>
+ </div>
+ <script type="application/json" id="pa-observations">__PC_DATA__</script>
+</section>

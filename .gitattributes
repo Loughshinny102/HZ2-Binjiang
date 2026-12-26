@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+assets/** -text
+references/** -text
+*.jpg -text
+*.png -text
+*.glb -text
+*.pdf -text
+*.blend -text
+*.zip -text
+*.osm -text
+*.gltf -text
+*.exr -text
+*.hdr -text
+*.bin -text
+*.npz -text

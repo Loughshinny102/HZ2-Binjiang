@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e7eff5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>杭州二中 · 滨江校区 ｜ 三维速览</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+__MARK__
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m7 1-1.5 1.5M22 12h-2m-1 7-1.5-1.5M12 22v-2m-7-1 1.5-1.5M2 12h2m1-7 1.5 1.5"/></symbol>
+<symbol id="sunset" viewBox="0 0 24 24"><path d="M2 17h20M8 21h8M7 14a5 5 0 1 1 10 0M12 3v2m8.1 1-1.5 1.5M22 13h-2M2 13h2M4 6l1.5 1.5"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11.8 7.8h.4M12 11.5V17"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-5-1 3.3-3.3a4.3 4.3 0 0 1 6 6L16 14m-2 2-3.3 3.3a4.3 4.3 0 0 1-6-6L8 10"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="in" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 6M4 3v6h6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+</defs></svg>
+<main id="world" aria-label="杭州二中滨江校区三维模型"></main>
+<header class="bar">
+  <button id="home" class="brand glass" title="回到全校鸟瞰（R）">
+    <svg class="seal"><use href="#mark"/></svg>
+    <span>杭州二中<span class="split">·</span>滨江校区<small>三维速览<span>BINJIANG CAMPUS</span></small></span>
+  </button>
+  <div class="actions">
+    <div class="modes glass" aria-label="光照" role="group">
+      <button type="button" id="day" aria-label="晴日" aria-pressed="true" title="晴日"><svg><use href="#sun"/></svg><span>晴日</span></button>
+      <button type="button" id="gold" aria-label="夕照" aria-pressed="false" title="夕照"><svg><use href="#sunset"/></svg><span>夕照</span></button>
+    </div>
+    <div class="items glass">
+      <button type="button" id="share" aria-label="分享当前视角" title="分享当前视角"><svg><use href="#link"/></svg></button>
+      <button type="button" id="help" aria-label="操作与来源" title="操作与来源"><svg><use href="#note"/></svg></button>
+    </div>
+  </div>
+</header>
+<aside id="rail">
+  <button id="compass" class="glass" title="正北俯视（N）" aria-label="正北俯视">
+    <svg id="needle" viewBox="0 0 42 42" aria-hidden="true">
+      <path fill="currentColor" stroke="none" d="M18 10V3h1.5l3.1 4.6V3H24v7h-1.4L19.4 5.4V10z"/>
+      <path fill="var(--brick)" stroke="none" d="M21 12 14.7 26.6 21 24l6.3 2.6z"/>
+      <path fill="currentColor" stroke="none" d="m21 26 5.1 2.2L21 37l-5.1-8.8z"/>
+    </svg>
+  </button>
+  <div class="tools glass">
+    <button id="more" type="button" aria-label="放大" title="放大（+）"><svg><use href="#in"/></svg></button>
+    <button id="less" type="button" aria-label="缩小" title="缩小（−）"><svg><use href="#out"/></svg></button>
+    <button id="resetView" type="button" aria-label="重置取景" title="重置当前取景"><svg><use href="#reset"/></svg></button>
+  </div>
+  <button class="glass" id="layersBtn" aria-controls="options" aria-expanded="false" aria-label="图层" title="图层"><svg><use href="#layers"/></svg></button>
+  <div id="options" class="glass" hidden>
+    <label><input type="checkbox" checked id="trees">树木花草</label>
+    <label><input type="checkbox" checked id="roof">球场膜顶</label>
+    <label><input type="checkbox" checked id="west">西区旧貌</label>
+    <label><input type="checkbox" checked id="shade">日照阴影</label>
+  </div>
+</aside>
+<div id="dock">
+  <section class="legend glass" aria-live="polite">
+    <span id="number">01</span>
+    <div><h1 id="label">滨江校区</h1><p id="caption">西侧保留改造前的原校舍</p></div>
+    <button type="button" id="reverse"><svg><use href="#swap"/></svg><span id="reverseTxt">俯视</span></button>
+  </section>
+  <nav class="glass" id="stops" aria-label="校园地标"></nav>
+</div>
+<div id="footer"><span>拖动旋转　滚轮缩放　右键平移　双击聚焦</span><span>© OpenStreetMap contributors · ODbL</span></div>
+<dialog id="about">
+  <div class="top"><h2>三维速览</h2><button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+  <p>这是杭州二中滨江校区的独立室外复原。按地标切换视角，再点取景栏右侧的按钮，从另一侧观察同一区域。</p>
+  <p>电脑上拖动旋转，右键拖动平移。手机上双指缩放或平移。双击建筑聚焦，按数字键 1 至 8 选地标，按 R 回全校，按 N 朝北俯视。</p>
+  <h3>范围与精度</h3>
+  <p>主看台与风雨球场分别建模。游泳馆旁旧影像中的临时棚已移除。西区按改造前的校舍表现。楼高、隐蔽立面与绿化含估算，实时光影为示意。模型不供测绘或施工使用。</p>
+  <p id="statistics"></p>
+  <h3>来源与授权</h3>
+  <p class="notice">独立复原项目 HZ2-Binjiang。原创模型适用 CC BY 4.0，浏览器代码适用 GPL-3.0-or-later。地名、题字和标识用于辨识，相关权利归原权利人。</p>
+  <p class="notice">OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · Overture Maps Foundation / ODbL 1.0。材质与天空来自 Poly Haven / CC0。南门参考照片由 Huandy618 摄于 2025 年 / CC0。</p>
+  <details><summary>Three.js · MIT 许可及数据出处</summary><pre id="thirdParty"></pre></details>
+</dialog>
+<dialog id="linkBox">
+  <div class="top"><h2>分享当前视角</h2><button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+  <p>复制下方视角码发送给使用同一版本的人。对方在这里粘贴，点击「读取」即可定位。视角码仅含取景参数和图层状态。</p>
+  <input id="shareCode" spellcheck="false" autocomplete="off" aria-label="视角码" maxlength="160">
+  <div class="foot"><output id="hint" role="status"></output><button id="go">读取</button><button id="copy">复制</button></div>
+</dialog>
+<div id="loadScreen" role="status">
+  <svg class="seal"><use href="#mark"/></svg>
+  <h2>杭州二中 · 滨江校区</h2>
+  <progress id="progress" max="100" value="3"></progress>
+  <p id="loading">正在读取校园模型</p>
+  <noscript>请启用浏览器 JavaScript 和硬件加速后重新打开。</noscript>
+</div>
+<script type="application/json" id="locations">__LOCATIONS__</script>
+__BINARY__
+<script>__CODE__</script>
+</body>
+</html>

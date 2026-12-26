@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>杭州二中 · 滨江校区 ｜ 建筑读图</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<svg aria-hidden="true" class="defs"><defs>__DEFS__</defs></svg>
+<header>
+  <a id="home" aria-label="返回校园首页"><svg class="mark" viewBox="0 0 51 65"><use href="#mark"/></svg>
+  <div>杭州二中<span> · 滨江校区</span><small>HANGZHOU NO. 2 HIGH SCHOOL</small></div></a>
+  <h1>建筑读图</h1>
+  <div class="tray">
+    <a href="HZ2_Binjiang.html" id="model"><svg><use href="#i-orbit"/></svg>三维模型</a>
+    <a href="HZ2_Panorama.html" id="pano">附近全景<svg><use href="#i-open"/></svg></a>
+    <button class="square" id="help" aria-label="查看操作说明" title="操作说明"><svg><use href="#i-info"/></svg></button>
+    <button class="square" id="wide" aria-label="切换全屏" title="全屏"><svg><use href="#i-expand"/></svg></button>
+  </div>
+</header>
+<main>
+  <div id="toolbar">
+    <div id="scene">
+      <span id="num"></span>
+      <h2 id="title"></h2>
+      <select id="select" aria-label="选择镜位"></select><svg class="chev"><use href="#i-right"/></svg>
+    </div>
+    <div class="mode" role="group" aria-label="看线稿、对照或渲染图">
+      <button id="raw">线稿</button><button id="split" aria-pressed="true">对照</button><button id="light">渲染</button>
+    </div>
+    <div class="interact">
+    <button id="tape" title="在模型上取两点测量" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 15 12-12 6 6-12 12Z M6 12l2 2m1-5 3 3m0-6 2 2"/></svg>量距</button>
+    <button id="mapSwitch" aria-label="机位图" title="机位图" aria-pressed="false"><svg><use href="#i-pin"/></svg><span>机位图</span></button>
+    <div class="zoom">
+      <button class="square" id="minus" aria-label="缩小"><svg><use href="#i-minus"/></svg></button>
+      <button id="ratio" aria-label="恢复全图" title="恢复全图">100%</button>
+      <button class="square" id="plus" aria-label="放大"><svg><use href="#i-plus"/></svg></button>
+    </div></div>
+  </div>
+  <div id="visual">
+    <div id="board" tabindex="0" aria-label="拖动白色分界线看两种表现。在线稿一侧点选构件。滚轮放大。">
+      <div id="base" class="holder"><img alt="" draggable="false" id="photo"></div>
+      <div id="cut"><div id="overlay" class="holder"><img alt="" draggable="false" id="drawing"><canvas id="paint" aria-hidden="true"></canvas></div></div>
+      <svg id="measureLine" aria-hidden="true" hidden></svg>
+      <span class="flag paper" id="rawFlag">模型线稿</span>
+      <span class="flag film" id="lightFlag">Cycles 渲染</span>
+      <div id="rule" tabindex="0" role="slider" aria-label="线稿显示比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal">
+        <div><svg><use href="#i-left"/></svg><svg><use href="#i-right"/></svg></div>
+      </div>
+      <div id="progress" role="status">载入线稿与原图</div>
+    </div>
+    <div class="pager" id="pager"></div>
+    <div class="arrows">
+      <button id="prev" class="arrow" aria-label="上一幅" title="上一幅"><svg><use href="#i-left"/></svg></button>
+      <button id="next" class="arrow" aria-label="下一幅" title="下一幅"><svg><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+  <div id="foot">
+    <div id="what"><svg><use href="#i-stack"/></svg><span id="object">拖动分界线，在线稿上点选构件。</span>
+        <button id="unlock" class="square" aria-label="取消高亮" hidden><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div id="rulerReport" hidden><svg viewBox="0 0 24 24"><path d="m3 15 12-12 6 6-12 12Z M6 12l2 2m1-5 3 3m0-6 2 2"/></svg><span id="readout" role="status"></span><button id="clean" class="square" aria-label="清空量距" title="清空"><svg><use href="#i-reset"/></svg></button></div>
+    <div id="lens"></div>
+    <div class="read"><a id="openDrawing" target="_blank" rel="noopener">线稿原图<svg><use href="#i-open"/></svg></a><a id="openPhoto" target="_blank" rel="noopener">渲染原图<svg><use href="#i-open"/></svg></a></div>
+  </div>
+  <aside id="locator" aria-label="当前机位和所选构件">
+    <div id="mapHead"><strong>镜头与位置</strong><button id="closeMap" class="square" aria-label="收起机位图"><svg><use href="#i-x"/></svg></button></div>
+    <div id="planBox"><svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="上北下南。淡蓝区域为镜头在基准平面的取景范围。"><g id="grounds"></g><polygon id="sector"/><g id="agent"></g><g id="targets"></g></svg>
+       <span class="N">N</span>
+    </div>
+    <div id="planText">
+      <div class="key"><span>机位</span><span>地面取景</span><span>选中点</span></div>
+      <div id="details"></div><div id="pointNote"></div>
+      <div class="explanation">已按镜头偏移计算地面范围，未扣除楼体遮挡。测量取自模型，供比例参考。</div>
+    </div>
+  </aside>
+</main>
+<footer>
+  <div id="rail"><nav id="thumbs" aria-label="所有镜位"></nav></div>
+  <div id="notes"><span>由同一模型和镜位生成，建筑线稿省略了成片中的树冠、城市与光学效果。</span>
+    <span>© <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap contributors</a>　·　<a href="https://polyhaven.com/license" rel="noopener" target="_blank">Poly Haven</a></span>
+  </div>
+</footer>
+<dialog id="tips" aria-labelledby="how">
+  <div><h3 id="how">同机位看建筑</h3><button class="square" id="close" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+  <p>左边从三维网格直接计算轮廓、接缝和阴影。右边是同一镜位在 Cycles 中完成的场景渲染。拖动分界线或切换顶部选项查看整幅图。</p>
+  <p>在线稿上移动指针可识别构件。点按时保持高亮，再次点按取消。名称按三维建模分组，某些构件的位置和造型来自照片推测。</p>
+  <p>机位图上的扇形取景范围按镜头与模型基准地面的交面绘制。按“量距”后，在线稿上选两处表面，查看三维直线距离、水平距离和高差。可先放大画面再点选。位置取自最近的可见网格，杆件、屋檐边缘可能落到背景上。玻璃与水按表面计算。数据仅表示模型中的估算尺寸。</p>
+  <p>滚轮或双指缩放，放大后拖动画布平移。双击可在局部和全图之间切换。镜头高度相对于模型地面基准。</p>
+  <dl>
+    <dt>←　→</dt><dd>切换镜位。焦点在分界线时则微调对照比例</dd>
+    <dt>1　2　3</dt><dd>线稿、对照、渲染</dd>
+    <dt>＋　－　0</dt><dd>放大、缩小、恢复全图</dd>
+  </dl>
+  <p class="fine">底图来自 OpenStreetMap，街道和校园场地有简化。原始几何与拟真渲染之间可能存在倒角、透明和景深差异。</p>
+</dialog>
+<script type="application/json" id="plates">__DATA__</script>
+<script>__PLAN__</script><script>__APP__</script>
+</body></html>

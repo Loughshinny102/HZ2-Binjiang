@@ -1,0 +1,56 @@
+<details id="heights">
+  <summary>屋面高度对照　·　全国建筑高度网格与开放模型</summary>
+  <div class="roofExplain">
+    <p>把 2020 年卫星资料估算的楼高与模型对照。底图每格宽 10 米，格内若有多栋建筑、树木或地面，预测值就很难对应某一片屋顶。这里优先看大片屋顶的整体高度。</p>
+    <a href="屋面高度对照.csv" download>下载 3 档筛选结果</a>
+  </div>
+  <div class="split">
+    <div class="left">
+      <div class="roofTop">
+        <div id="roofMode" role="group" aria-label="网格颜色">
+          <button data-m="value">卫星估计</button>
+          <button data-m="model">模型屋面</button>
+          <button data-m="delta" aria-pressed="true">两者相差</button>
+        </div>
+        <button id="roofZoom" aria-pressed="false" disabled>放大本组</button>
+      </div>
+      <svg viewBox="0 0 1126 633.375" id="roofView" tabindex="0" role="group" aria-label="上北下南。点选网格，或按方向键在相邻网格之间移动。">
+        <defs>
+          <pattern width="6" height="6" patternUnits="userSpaceOnUse" id="nullGrid" patternTransform="rotate(-40)">
+            <rect width="6" height="6" fill="#d3dce0"/><path d="M0,0 V6" stroke-width="2" stroke="#718393"/>
+          </pattern>
+        </defs>
+        <image href="../renders/03_ortho.png" width="1126" height="633.375" preserveAspectRatio="none" opacity=".19"/>
+        <g id="roofBorders"></g>
+        <g id="roofCells"></g>
+        <g id="roofEdges" pointer-events="none"></g>
+        <g id="roofPin" pointer-events="none"></g>
+      </svg>
+      <div id="roofScale"></div>
+      <div id="cellReport" aria-live="polite"></div>
+    </div>
+    <aside id="roofChart">
+      <div class="kicker"><label for="roofArea">统计范围</label></div>
+      <select id="roofArea"></select>
+      <span class="limitLabel">一组建筑在单格的最小覆盖率</span>
+      <div id="roofLimit" role="group" aria-label="单组覆盖率">
+        <button data-p="0.5">50%</button><button data-p="0.75" aria-pressed="true">75%</button><button data-p="0.9">90%</button>
+      </div>
+      <div id="roofMain" class="metrics"></div>
+      <dl id="roofMeasures"></dl>
+      <p class="tip" id="roofComment"></p>
+    </aside>
+  </div>
+  <div class="cols notes">
+    <div><h4>选格规则</h4><p>每格向下发射 20 × 20 条射线，按第一处表面高度取样。将建筑投影内 3 米以上的点归到相应楼组，取覆盖最多的一组。只用达到覆盖率且有卫星预测的格子计算比较指标。可点选网格，查看单格对应的楼组。</p></div>
+    <div><h4>怎样理解差值</h4><p>模型值取格内该组屋面采样点的中位数。正值表示模型较高，负值表示模型较低。两侧各自的中位数之差，可能不同于配对后再取中位数。格子在空间上相邻，测量误差可能相关。</p></div>
+    <div><h4>年代与缺测</h4><p>本部统计包含十组主要建筑，不计长廊、张拉膜和门房。2020 年栅格缺失的地方用斜纹表示，不算作零米。教学综合楼和风雨球场应结合建设时间与较新的影像判断。西区低矮校舍与遥感值差异较大，未按栅格抬升。</p></div>
+  </div>
+  <div class="links">
+    <a href="https://doi.org/10.5281/zenodo.7064268" target="_blank" rel="noopener">Wanben Wu · CNBH-10 m</a>
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+    <a href="../assets/cnbh.json">校园邻域原值与转换坐标</a>
+    <a href="roof-grid.json">逐格对照 JSON</a>
+    <a href="https://zjnews.zjol.com.cn/zjnews/202304/t20230426_25676453.shtml?v=1.0" target="_blank" rel="noopener">2023 年校方访谈</a>
+  </div>
+</details>
