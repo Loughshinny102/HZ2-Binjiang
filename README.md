@@ -1,8 +1,8 @@
 # 杭州二中 · 滨江校区
 
-**杭州第二中学滨江本部室外三维复原**　[下载模型与成片](https://github.com/Loughshinny102/HZ2-Binjiang/releases) · [复建步骤](复建说明.md) · [资料来源](来源与使用.md) · [许可与署名](LICENSES.md)
+**[在线旋转校园](https://loughshinny102.github.io/HZ2-Binjiang/)**　·　[站上跑道看主看台](https://loughshinny102.github.io/HZ2-Binjiang/#site-grandstand)　·　[晴阴近景与轮廓](https://loughshinny102.github.io/HZ2-Binjiang/field/#grandstand)　·　[下载模型与近景](https://github.com/Loughshinny102/HZ2-Binjiang/releases) · [复建步骤](复建说明.md) · [资料来源](来源与使用.md) · [许可与署名](LICENSES.md)
 
-![从东信大道一侧望向校园、钱塘江与远山。Blender Cycles 渲染](docs/gallery/01_cover.jpg)
+[![从东信大道一侧望向校园、钱塘江与远山。Blender Cycles 渲染](docs/gallery/01_cover.jpg)](https://loughshinny102.github.io/HZ2-Binjiang/)
 
 从南门的校名石到碎心湖，从教学楼的连廊到田径场的银色挑檐。项目以米为单位重建滨江本部、西区旧校舍和部分周边环境。下方画面均由同一套三维几何渲染。
 
@@ -16,9 +16,20 @@
 
 ## 看模型
 
+拖动旋转，滚轮或双指缩放。下方可跳到 8 个地标，切换晴日和夕照。选择场地对照，在 10 个近景之间切换。按 **L** 叠加建筑线稿，按 **W** 对照相同机位的晴天与阴天。选入的照片只在当前页面使用，关闭后清除。
+
+| 直接下载 | 大小 | 适用场景 |
+| --- | ---: | --- |
+| [网页单文件](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/HZ2_Explore.html) | 47.8 MiB | 双击浏览，不用安装 Blender |
+| [可编辑工程](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/HZ2_Binjiang.blend) | 473.2 MiB | 重选相机、调整材质与布光 |
+| [标准三维模型](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/HZ2_Binjiang.glb) | 183.4 MiB | 导入其他引擎 |
+| [4K 场地近景包](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/HZ2_Field_4K.zip) | 244.7 MiB | 14 张原尺寸 PNG、10 张线稿、离线对照和旋转模型 |
+
+[复建校验记录](docs/verification.json)　·　[下载文件校验值](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/SHA256SUMS.txt)
+
 - **Blender**　打开 `HZ2_Binjiang.blend`，从 61 台相机中选取机位。文件内嵌贴图，使用 Cycles。可以直接查看模型，无需开启脚本自动执行。
 - **其他引擎**　标准 `HZ2_Binjiang.glb` 按片区分组，采用轻量树木和简化材质，不包含 Cycles 的体积光、完整着色器和相机布景。
-- **浏览器**　离线预览支持旋转、缩放、跳转地标。浏览完整图册时，将同一版的分卷解压到同一目录，从 `打开校园.html` 进入。[模型导览](模型导览.md)中的本地链接对应完整离线目录。
+- **浏览器**　离线预览支持旋转、缩放、跳转地标。可以直接从 [泳馆屋顶](https://loughshinny102.github.io/HZ2-Binjiang/#site-poolvault)、[鹤琴书院](https://loughshinny102.github.io/HZ2-Binjiang/#site-heqin) 或 [西区石阶](https://loughshinny102.github.io/HZ2-Binjiang/#site-westcourt) 进入。近景包解压后，打开 `index.html` 看模型，打开 `field/index.html` 作照片对照。
 
 ## 怎样判断新旧
 
@@ -47,7 +58,7 @@ python -B src/rebuild.py webdeps
 python -B src/rebuild.py geometry native glb
 ```
 
-如果 Blender 不在默认位置，使用 `--blender` 指定可执行文件。字体文件名见 [font_paths.py](src/font_paths.py)，可设置环境变量 `HZ2_FONT_DIR`。默认沿用随仓库提供的窗景 EXR。几何构建会从附带的 CC0 照片与石板四角标定重新生成南门石刻，不需要额外的照片或书法文件。重建会更新部分派生资源，已有模型受覆盖保护。
+如果 Blender 不在默认位置，使用 `--blender` 指定可执行文件。字体文件名见 [font_paths.py](src/font_paths.py)，可设置环境变量 `HZ2_FONT_DIR`。默认沿用随仓库提供的窗景 EXR。几何构建会从附带的 CC0 照片与石板四角标定重新生成南门石刻。重建会更新部分派生资源，已有模型受覆盖保护。
 
 | 需要的结果 | 在前一步成功后执行 |
 | --- | --- |
@@ -58,6 +69,14 @@ python -B src/rebuild.py geometry native glb
 
 完整渲染包含 120 张平面图和 26 处昼暮双时段 8K 全景，耗时和显存开销较大。可用 `--cpu` 禁用 GPU 渲染。校验页面使用浏览器，建议安装 Edge 或 Chrome。首次研究建筑时可以只执行 `geometry`，查看生成的 GeoJSON 和各项误差表。
 
+## 离线与网页版本
+
+- 不用复建也可以下载仓库，双击 `docs/index.html` 旋转校园，或打开 `docs/field/index.html` 看多角度近景。
+- 如已安装网页依赖并备好 GLB，执行 `python -B src/quickview.py --check`，可从 GLB 重建单页预览并校验模型数据和机位。无需渲染 4K 图像。
+- 已生成场地视图和建筑线稿时，用 `python -B src/site_compare.py`、`python -B src/web_studies.py`、`python -B src/check_site.py --web` 生成并检查网页近景。用 `python -B src/field_pack.py` 打包原尺寸 PNG。
+- `docs/` 是 GitHub Pages 的静态目录。需要更新线上三维模型时，将 `preview/HZ2_Explore.html` 复制为 `docs/index.html`，核对机位后再提交。
+- [模型导览](模型导览.md)和[复建步骤](复建说明.md)中的本地成片、图纸与全景链接对应完整构建目录。本文开头的链接可直接访问。
+
 ## 复用
 
 原创程序采用 [GPL-3.0-or-later](LICENSE)，独立 PDF 检查程序采用 AGPL-3.0-or-later。原创模型与图像采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。地图、照片与第三方素材保留原许可，详见[开放许可与署名](LICENSES.md)。
@@ -65,5 +84,7 @@ python -B src/rebuild.py geometry native glb
 OpenFreeMap · © OpenMapTiles · © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0 · Overture Maps Foundation · [CNBH](https://zenodo.org/records/7064268) · Terrain Tiles · Poly Haven · Three.js
 
 ## English
+
+[Open the interactive campus](https://loughshinny102.github.io/HZ2-Binjiang/) · [Compare ten field views](https://loughshinny102.github.io/HZ2-Binjiang/field/)
 
 An independent, open-source reconstruction of the Binjiang campus of Hangzhou No. 2 High School, Zhejiang, China. The repository includes procedural geometry, render recipes, camera registration, source data and offline WebGL tools. Large prebuilt models and images are distributed through [GitHub Releases](https://github.com/Loughshinny102/HZ2-Binjiang/releases). Dimensions inferred from photographs are approximate. See [licensing](LICENSES.md) for the separate terms covering code, original artwork and map data.
