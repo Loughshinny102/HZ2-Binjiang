@@ -32,6 +32,7 @@ __MARK__
     <span>杭州二中<span class="split">·</span>滨江校区<small>三维速览<span>BINJIANG CAMPUS</span></small></span>
   </button>
   <div class="actions">
+    <a class="repo glass" href="https://github.com/Loughshinny102/HZ2-Binjiang" target="_blank" rel="noopener noreferrer" title="GitHub 源码与下载">GitHub <span aria-hidden="true">↗</span></a>
     <div class="modes glass" aria-label="光照" role="group">
       <button type="button" id="day" aria-label="晴日" aria-pressed="true" title="晴日"><svg><use href="#sun"/></svg><span>晴日</span></button>
       <button type="button" id="gold" aria-label="夕照" aria-pressed="false" title="夕照"><svg><use href="#sunset"/></svg><span>夕照</span></button>
@@ -67,6 +68,7 @@ __MARK__
   <section class="legend glass" aria-live="polite">
     <span id="number">01</span>
     <div><h1 id="label">滨江校区</h1><p id="caption">西侧保留改造前的原校舍</p></div>
+    <a class="field" id="field" href="./field/" target="_blank" rel="noopener noreferrer" aria-label="场地对照" title="打开场地对照"><span>场地</span>对照<span aria-hidden="true"> ↗</span></a>
     <button type="button" id="reverse"><svg><use href="#swap"/></svg><span id="reverseTxt">俯视</span></button>
   </section>
   <nav class="glass" id="stops" aria-label="校园地标"></nav>
@@ -80,21 +82,33 @@ __MARK__
   <p>主看台与风雨球场分别建模。游泳馆旁旧影像中的临时棚已移除。西区按改造前的校舍表现。楼高、隐蔽立面与绿化含估算，实时光影为示意。模型不供测绘或施工使用。</p>
   <p id="statistics"></p>
   <h3>来源与授权</h3>
+  <p class="links"><a id="fieldMore" href="./field/" target="_blank" rel="noopener noreferrer">场地对照 ↗</a><a href="https://github.com/Loughshinny102/HZ2-Binjiang" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a><a href="https://github.com/Loughshinny102/HZ2-Binjiang/releases" target="_blank" rel="noopener noreferrer">模型与成片下载 ↗</a></p>
   <p class="notice">独立复原项目 HZ2-Binjiang。原创模型适用 CC BY 4.0，浏览器代码适用 GPL-3.0-or-later。地名、题字和标识用于辨识，相关权利归原权利人。</p>
   <p class="notice">OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · Overture Maps Foundation / ODbL 1.0。材质与天空来自 Poly Haven / CC0。南门参考照片由 Huandy618 摄于 2025 年 / CC0。</p>
-  <details><summary>Three.js · MIT 许可及数据出处</summary><pre id="thirdParty"></pre></details>
+  <details><summary>Three.js · MIT 许可及数据出处</summary><pre id="thirdParty">__NOTICE__
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://overturemaps.org/
+https://openfreemap.org/
+https://polyhaven.com/license
+https://commons.wikimedia.org/wiki/File:Hangzhou_No._2_High_School_03.jpg
+https://creativecommons.org/licenses/by/4.0/
+https://www.gnu.org/licenses/gpl-3.0.html</pre></details>
 </dialog>
 <dialog id="linkBox">
   <div class="top"><h2>分享当前视角</h2><button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
   <p>复制下方视角码发送给使用同一版本的人。对方在这里粘贴，点击「读取」即可定位。视角码仅含取景参数和图层状态。</p>
-  <input id="shareCode" spellcheck="false" autocomplete="off" aria-label="视角码" maxlength="160">
+  <input id="shareCode" spellcheck="false" autocomplete="off" aria-label="视角码" maxlength="224">
   <div class="foot"><output id="hint" role="status"></output><button id="go">读取</button><button id="copy">复制</button></div>
 </dialog>
 <div id="loadScreen" role="status">
   <svg class="seal"><use href="#mark"/></svg>
   <h2>杭州二中 · 滨江校区</h2>
-  <progress id="progress" max="100" value="3"></progress>
-  <p id="loading">正在读取校园模型</p>
+  <progress id="progress" max="100"></progress>
+  <p id="loading">正在读取三维模型，首次打开约需载入 __SIZE__ MB</p>
+  <span class="shortcuts">拖动旋转　滚轮或双指缩放　按 1 至 8 切换地标</span>
+  <p id="loadSupport" hidden>也可前往 GitHub 获取标准 GLB 文件。</p>
+  <a href="https://github.com/Loughshinny102/HZ2-Binjiang" target="_blank" rel="noopener noreferrer">GitHub 源码与下载 ↗</a>
   <noscript>请启用浏览器 JavaScript 和硬件加速后重新打开。</noscript>
 </div>
 <script type="application/json" id="locations">__LOCATIONS__</script>
