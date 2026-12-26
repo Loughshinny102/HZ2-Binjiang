@@ -15,7 +15,8 @@ NAMES+=['OPEN-FONTS.md','font-sources.json','preview/HZ2_Explore.html']
 from open_fonts import INPUTS as FONT_INPUTS
 NAMES.extend(FONT_INPUTS)
 NAMES+=['docs/index.html','docs/verification.json','docs/open-fonts.json','docs/field/index.html']
-from site_compare import ORDER,CLOUDS
+from site_angles import VIEWS as ORDER
+from cloud_light import frames as CLOUDS
 NAMES+=['docs/field/'+sub+'/'+k+ext for sub,keys,ext in [('site',ORDER,'.webp'),('outline',ORDER,'.png'),('overcast',CLOUDS,'.webp')] for k in keys]
 REFS=['gallery.json','sources.json','school_sources.json','gate2025.jpg','terrain/sources.json','terrain/skyline-sources.json']
 HEAD=['任务','相对路径','字节数','SHA-256']
@@ -38,7 +39,8 @@ def group(f):
     return {'assets':'几何与资源','evidence':'复原与检查','src':'源代码','model':'三维模型','drawings':'建筑线稿',
             'references':'取材索引与 CC0 实拍','output':'导览图册'}.get(kind,'入口与说明')
 def listing():
-    paths=NAMES+['references/'+f for f in REFS]+['output/pdf/滨江校区导览与图册.pdf',
+    from release_parts import hosted_files
+    paths=NAMES+hosted_files(ROOT)+['references/'+f for f in REFS]+['output/pdf/滨江校区导览与图册.pdf',
         'model/HZ2_Binjiang.blend','model/HZ2_Binjiang.glb','preview/HZ2_Architecture.html',
         'preview/HZ2_Binjiang.html','preview/HZ2_Panorama.html','preview/HZ2_Site.html','evidence/复原说明.html']
     for sub in ['assets','src','evidence','preview/detail']:
@@ -126,7 +128,7 @@ def build_zip(sums,replace=False,folder=None):
     with zipfile.ZipFile(part,'w',allowZip64=True)as z:
         for f in [MANIFEST,*sums]:
             ext=Path(f).suffix.lower()
-            packed=ext in {'.jpg','.png','.blend','.exr','.npz','.pdf'}
+            packed=ext in {'.webp','.jpg','.png','.blend','.exr','.npz','.pdf'}
             z.write(ROOT/f,TOP+'/'+f,compress_type=zipfile.ZIP_STORED if packed else zipfile.ZIP_DEFLATED,compresslevel=None if packed else 4)
     verify_zip(part,sums)
     part.replace(target)

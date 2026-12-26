@@ -10,6 +10,28 @@ from scene_copy import save_copy
 import bpy
 def digest(p):
     with p.open('rb')as file:return hashlib.file_digest(file,'sha256').hexdigest()
+def check_blocks(scene):
+    track=scene.objects['400 m · 八道塑胶跑道']
+    def heights(name):
+        ids={v for f in track.data.polygons if track.data.materials[f.material_index].name=='HZ · '+name for v in f.vertices}
+        return [(track.matrix_world@track.data.vertices[i].co).z for i in ids]
+    base=max(heights('run'))
+    paint=heights('trackPaint')+heights('yellow')
+    assert .001<min(paint)-base<=max(paint)-base<.00135
+    numbers=[o for o in scene.objects if o.type=='MESH' and o.name.startswith('字 · ') and o.data.materials.get('HZ · trackPaint')]
+    assert len(numbers)==16
+    for o in numbers:
+        levels=[(o.matrix_world@v.co).z-base for v in o.data.vertices]
+        assert .00098<min(levels)<=max(levels)<.0014,o.name
+    feet={}
+    for lane in (3,4,5,6):
+        obj=scene.objects['起跑器 '+str(lane)]
+        gap=min((obj.matrix_world@v.co).z for v in obj.data.vertices)-base
+        assert 0<=gap<.0001,(lane,gap)
+        feet[str(lane)]=round(1000*gap,5)
+    return dict(surface_m=round(base,6),paint_vertices=len(paint),lane_numbers=len(numbers),
+        paint_offset_mm=[round((v-base)*1000,4)for v in (min(paint),max(paint))],foot_clearance_mm=feet)
+
 def audit():
     table=catalog()
     check_paths=['renders/23_dorm.png','renders/03_ortho.png','renders/dusk/08_hero.png',
@@ -53,6 +75,7 @@ def audit():
                 result['site_px']=projection_error(bpy.context.scene,q['key'])
                 sign=bpy.context.scene.objects.get('看台屏幕 · 待机')
                 assert sign and sign.hide_render==(q['key']not in ('grandstand','canopy'))
+            if q['key']=='readyset':result['track_detail']=check_blocks(bpy.context.scene)
             if q['key']=='snowbridgeeve':
                 assert result['dof']==[True,19.5,2.2]
             reports[p]=result

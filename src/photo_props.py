@@ -358,23 +358,33 @@ def blocks(scene,s,config):
     """Staged training blocks aligned with the model's 0.30° track axis."""
     # A few millimetres of separation prevent z-fighting in the web
     # model. For a 25 cm high lens, lay the painted marks on the rubber.
-    track=next(obj for obj in scene.objects if '八道塑胶跑道' in obj.name and obj.type=='MESH')
+    track=next(obj for obj in scene.objects if obj.type=='MESH' and
+               '八道塑胶跑道' in obj.name and obj.data.materials.get('HZ · run'))
+    deck=set();paint=set()
+    for face in track.data.polygons:
+        name=track.data.materials[face.material_index].name
+        if name=='HZ · run':deck.update(face.vertices)
+        elif name in ('HZ · trackPaint','HZ · yellow'):paint.update(face.vertices)
+    assert deck and paint and deck.isdisjoint(paint)
     z0=track.location.z
-    for v in track.data.vertices:
-        z=v.co.z+z0
-        if .1505<z<.1605:
-            v.co.z=.14916+(z-.151)*.041-z0
+    surface=max(track.data.vertices[i].co.z for i in deck)+z0
+    lift=[track.data.vertices[i].co.z+z0-surface for i in paint]
+    assert .0001<min(lift) and max(lift)<.0041
+    for i in paint:
+        v=track.data.vertices[i]
+        v.co.z=surface-z0+.00110+(v.co.z+z0-surface)*.041
     track.data.update()
-    num=0
+    numbers=[]
     for obj in scene.objects:
-        if not (obj.name.startswith('字 · ') and obj.type=='MESH' and
-             abs(obj.location.z-.157)<1e-4 and 120.5<obj.location.x<131.0):continue
-        if abs(obj.location.y-62.92)>.22 and abs(obj.location.y-174.72)>.22:continue
-        obj.location.z=.14917
+        if not (obj.name.startswith('字 · ') and obj.type=='MESH'
+                and any(c.name.startswith('08  田径场')for c in obj.users_collection)
+                and obj.data.materials.get('HZ · trackPaint')):continue
+        assert abs(obj.location.z-surface)<.002 and abs(obj.rotation_euler.x)<.0001
+        obj.location.z=surface+.00117
         obj.scale.z*=.023
-        num+=1
-    print('STUDIO track paint',num,flush=True)
-    assert num==16,num
+        numbers.append(obj.name.removeprefix('字 · ')[0])
+    assert sorted(numbers)==sorted('12345678'*2),numbers
+    print('STUDIO track paint',len(numbers),'numbers',len(paint),'paint vertices, surface',round(surface,6),flush=True)
     metal=material('发丝铝',(.41,.47,.51),.316,.856)
     dark=material('固定销',(.075,.087,.093),.245,.729)
     shoe=material('防滑块',(.049,.055,.058),.693)
@@ -382,7 +392,7 @@ def blocks(scene,s,config):
     yellow=material('调整标记',(.927,.589,.082),.419)
     ink=material('刻度',(.037,.038,.054),.713)
     ms=[metal,dark,shoe,pad,yellow,ink]
-    theta=Matrix.Rotation(radians(.30),3,'Z');base=Vector((168.72,102.48,.1492))
+    theta=Matrix.Rotation(radians(.30),3,'Z');base=Vector((168.72,102.48,surface+.00008))
     for lane in config.get('lanes',[3,4,5]):
         anchor=base+theta@Vector((-.0-(120/math.pi-.30)-(lane-.5)*1.22,-40.56,0.))
         v=[];faces=[];k=[]
@@ -420,7 +430,7 @@ def blocks(scene,s,config):
             box(place(0,0,.011),(.13,.166,.01),3,angle)
             for j in range(16):box(place(0,(j-7.5)*.0098,.017),(.128,.0047,.0021),3,angle)
             for side in (-1,1):
-                box((x+side*.059,y-.065,.05),(.011,.17,.026),0,31.)
+                box((x+side*.059,y-.065,.0551),(.011,.17,.026),0,31.)
                 cyl((x+side*.064,y-.062,.055),.014,.018,1,90)
                 cyl((x+side*.074,y-.062,.055),.009,.004,4,90,7)
                 cyl((x+side*.065,y+.034,.032),.01,.02,1,90,8)

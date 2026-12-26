@@ -75,6 +75,18 @@ python -B src/rebuild.py geometry native glb
 
 完整渲染包含 120 张平面图和 26 处昼暮双时段 8K 全景，耗时和显存开销较大。可用 `--cpu` 禁用 GPU 渲染。校验页面使用浏览器，建议安装 Edge 或 Chrome。首次研究建筑时可以只执行 `geometry`，查看生成的 GeoJSON 和各项误差表。
 
+## 下载与校验
+
+可以直接下载表中的文件。也可以在仓库根目录使用 Python 3.11 或更高版本下载指定文件，脚本会与该版本发布的 SHA-256 清单逐一核对。离线查看无需 Python。
+
+```console
+python -B src/get_release.py --list
+python -B src/get_release.py viewer glb --to HZ2-1.0
+python -B src/get_release.py field --to HZ2-1.0 --unpack
+```
+
+v1.0.0 的近景包可直接打开，内附主要页面源码。若要复建该版的单文件预览，请用[同版本完整源码](https://github.com/Loughshinny102/HZ2-Binjiang/tree/v1.0.0)，把标准三维模型放到 `model/HZ2_Binjiang.glb`，按复建说明安装依赖后执行 `python -B src/rebuild.py webdeps` 和 `python -B src/quickview.py --check`。
+
 ## 离线与网页版本
 
 - 不用复建也可以下载仓库，双击 `docs/index.html` 旋转校园，或打开 `docs/field/index.html` 看多角度近景。

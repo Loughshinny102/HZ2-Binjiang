@@ -49,7 +49,7 @@ def build(dst):
               'cloud_light.py','publish_images.py','check_outputs.py','daylight.js','preview.html','osmdata.py',
               'rebuild.py','font_paths.py','produce.py','webdev/package.json','webdev/package-lock.json'):
         files['src/'+n]=ROOT/'src'/n
-    for n in ('context.osm','framing.json','places.json','panorama.json','cameras.json','editions.json','production.json',
+    for n in ('context.osm','arrival.jpg','pairs.json','framing.json','places.json','panorama.json','cameras.json','editions.json','production.json',
               'sky/azure.jpg','sky/blue.jpg','sky/embers.jpg','sky/gold.jpg','sky/sky.jpg','sky/wet.jpg'):
         files['assets/'+n]=ROOT/'assets'/n
     short='''# 杭州二中 · 近景对照
