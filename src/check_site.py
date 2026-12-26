@@ -4,8 +4,13 @@ import json,sys
 from playwright.sync_api import sync_playwright
 from site_compare import ORDER,TITLES,ROOT,dimensions,CLOUDS
 trial='test'in sys.argv
+web='--web'in sys.argv
+assert not(web and trial)
 url=(ROOT/'preview'/('场地试阅.html'if trial else'HZ2_Site.html')).as_uri()
 d=ROOT/'work'/('site-trial'if trial else'site-final')
+if web:
+    url=(ROOT/'docs/field/index.html').as_uri()
+    d=ROOT/'work/site-web-check'
 d.mkdir(exist_ok=True,parents=True)
 errors=[];requests=[];screens={};seen={}
 def exercise():
@@ -24,12 +29,12 @@ def exercise():
             assert page.locator('h1').inner_text()==TITLES[k].split(' · ')[0]
             assert page.locator('#roll button[aria-current=true]').count()==1
             w,h,img,link=page.evaluate("""()=>{const m=document.querySelector('#model');return [m.naturalWidth,m.naturalHeight,m.getAttribute('src'),document.querySelector('#full').getAttribute('href')]}""")
-            assert img==link and link.endswith('/'+k+'.png')
+            assert img==link and link.endswith('/'+k+('.webp' if web else '.png'))
             assert ('/overcast/' in link)==cloud
             assert page.locator('#weather').is_visible()==(k in available)
             assert page.locator('#sunny').get_attribute('aria-pressed')==str(not cloud).lower()
             assert page.locator('#overcast').get_attribute('aria-pressed')==str(cloud).lower()
-            assert page.locator('#orbit').get_attribute('href')=='HZ2_Binjiang.html#site-'+k
+            assert page.locator('#orbit').get_attribute('href')==('../index.html#site-' if web else 'HZ2_Binjiang.html#site-')+k
             if not trial:assert (w,h)==dimensions(k,3840)
             seen[k]=[w,h]
         def layout(tag,snap=True):
@@ -74,7 +79,7 @@ def exercise():
         assert page.locator('#strokes').is_hidden()
         assert page.locator('#original').get_attribute('src')is None
         # Generate an independent test "photo" using another rendered view. Never read a private image.
-        mock=ROOT/'renders/site/canopy.png'
+        mock=ROOT/('docs/field/site/canopy.webp'if web else 'renders/site/canopy.png')
         if trial and not mock.is_file():mock=ROOT/'work/site-preview/canopy.png'
         page.locator('#file').set_input_files(str(mock))
         page.locator('#original[src^="blob:"]').evaluate("e=>e.decode()")
@@ -133,7 +138,7 @@ def exercise():
             wait(k);layout(k,k=='westcourt')
             trace=page.locator('#trace')
             trace.evaluate("e=>e.decode()")
-            assert trace.get_attribute('src')=='../drawings/site/'+k+'.png'
+            assert trace.get_attribute('src')==('./outline/'if web else'../drawings/site/')+k+'.png'
             if not trial:assert trace.evaluate("e=>[e.naturalWidth,e.naturalHeight]")==seen[k]
             page.keyboard.press('w')
             if k in available:
@@ -191,7 +196,7 @@ def exercise():
         ctx.close();b.close()
     assert len(seen)==10 and not errors and not requests,(errors,requests)
     report=dict(views=seen,layouts=len(screens),overcast=available,touch=True,wipe=True,local_drop=True,edges=True,reset_on_reload=True,requests=requests,errors=errors)
-    out=d/'report.json'if trial else ROOT/'evidence/site-report.json'
+    out=d/'report.json'if trial or web else ROOT/'evidence/site-report.json'
     out.write_bytes(json.dumps(report,indent=1,ensure_ascii=False).encode('utf8'))
     print('Site desk checks',len(seen),'cameras',len(screens),'layouts, offline',flush=True)
 if __name__=='__main__':exercise()

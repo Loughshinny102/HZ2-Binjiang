@@ -1,0 +1,28 @@
+{
+  "source_revision": "94ccd8447adee234e07244c04ccfa05a19176296",
+  "source_files": 403,
+  "native": {
+    "sha256": "8207bf6d2e98122d147841a11d417e80b8f3d22adb07bbd6f33d132cb88a5f7c",
+    "size": 496222272,
+    "verified_switches": 61,
+    "packed_images_verified": 77,
+    "objects": 21892,
+    "plants": 10366,
+    "lights": 514,
+    "materials": 205,
+    "native_report_matches": true
+  },
+  "glTF": {
+    "sha256": "e685a1276967b36b2c4aed6cf17f337727a220d0166601a4b1d272e56f389cdd",
+    "size": 192265016,
+    "binary_sha256": "cbb5ba6c29cd80c23b2753fe77da17d00051dcbc2315e913a713048c0c1a0eb6",
+    "binary_matches": true,
+    "import_report_matches": true,
+    "errors": 0,
+    "warnings": 0,
+    "zones": 14,
+    "plants": 4219
+  },
+  "mesh_archive_sha256": "1e855b0fdd54916360fc07969cb5ed429290eab3a0fe509495d76a6f7e372339",
+  "notes": "Blender file identifiers may vary between builds. The public GLB attribution string is expanded. JSON scene data excluding attribution, binary geometry, text meshes, materials and embedded imagery match the production scene."
+}
