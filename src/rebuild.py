@@ -213,7 +213,7 @@ def tests():
     run('node','src/verify_orbit.mjs')
     blender('check_plants')
     blender('check_ground')
-    for n in ('check_tour','check_frames','check_ruler','check_360','check_drawing','check_plates','check_home','check_site','check_site_orbit','check_sources','check_roofs','check_north_story','check_sun','check_windows','check_capture','check_walk'):py(n)
+    for n in ('check_tour','check_frames','check_ruler','check_360','check_drawing','check_plates','check_home','check_site','check_site_pins','check_site_orbit','check_sources','check_roofs','check_north_story','check_sun','check_windows','check_capture','check_walk'):py(n)
     for shape in ([],['phone'],['dusk'],['phone','dusk']):py('check_locations',*shape)
     py('check_pdf')
     py('check_straight')

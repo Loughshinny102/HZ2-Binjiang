@@ -144,4 +144,40 @@ h2{margin-top:-6px;font-size:14px}#desc{margin:0;line-height:1.8}#import{margin:
     #seam:before{inset:0 -21px}
     #seam i{width:40px;height:40px}
 }
+#pinMode{width:auto;height:36px;gap:6px;border:0;border-radius:5px;padding:0 10px;font-size:13px;color:var(--dim)}
+#pinMode svg{width:17px}
+#pinMode kbd{margin-left:2px}
+#pinMode:hover{background:#edf1f2;color:var(--ink)}
+#pinMode[aria-pressed=true]{color:var(--orange);background:#f8eae6}
+#pinMode[aria-pressed=true] kbd{border-color:#b4402859;color:inherit}
+#model{display:block}
+#pinLayer{position:absolute;inset:0;transform-origin:0 0;pointer-events:none}
+#pinLayer span{position:absolute;width:20px;height:20px;margin:-10px;transform:scale(var(--inv));font:700 12px/1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:white}
+#pinLayer span::before,#pinLayer span::after{content:"";position:absolute;background:var(--orange);border-radius:50%;border:1.6px solid white;box-shadow:0 1px 4px #13293780}
+#pinLayer span::before{inset:6px}
+#pinLayer span::after{content:attr(data-number);inset:0;transform:translate(var(--dx),var(--dy));display:grid;place-items:center}
+#pinDock{display:flex;align-items:center;gap:5px;padding:5px 5px 5px 12px;flex:none;border:1px solid var(--line);border-radius:6px;background:#f1f4f4;white-space:nowrap;font-size:13px}
+#pinCount{color:var(--orange);font-weight:600;font-variant-numeric:tabular-nums;min-width:33px}
+#pinReadout{flex:1;min-width:0;margin-inline:4px;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+#pinText{display:block;width:100%;height:30px;outline-offset:-2px;border:none;background:transparent;color:var(--ink);padding:0;font:13px/1.5 Consolas,monospace;cursor:text}
+#pinText:not(:focus){text-overflow:ellipsis}
+#pinDock button{min-width:38px;min-height:34px;padding:0 8px;border-radius:4px}
+#pinDock button:hover{background:#dde6e9}
+#pinCopy{width:78px;color:white;background:var(--ink)}
+#pinDock #pinCopy:hover{background:#30556d}
+#pinDock button:disabled{opacity:.45;cursor:default;pointer-events:none}
+@media(max-width:828px){
+    body.marking:not(.big) #desk{height:calc(clamp(280px,min(68svh,86vw),640px) + var(--dock,50px) + var(--tap,0px))}
+    body.marking:not(.big)[data-portrait=yes] #desk{height:calc(clamp(355px,min(68svh,137vw),744px) + var(--dock,50px) + var(--tap,0px))}
+    #pinMode kbd{display:none}
+}
+@media(max-width:592px){body{--dock:81px}}
+@media(max-width:470px){#pinMode{padding:0;width:34px}#pinMode span{display:none}#pinMode svg{width:19px}}
+@media(pointer:coarse){body{--tap:6px}#pinDock button,#pinMode{min-height:40px}}
+@container(max-width:560px){
+    #pinDock{display:grid;grid-template-columns:1fr auto auto auto auto;row-gap:0;padding:2px 5px 4px 9px}
+    #pinReadout{grid-row:1;grid-column:1/-1;height:32px;line-height:32px;margin:0 4px;border-bottom:1px solid var(--line);font-size:12px}
+    #pinCount{margin-left:4px}
+    #pinDock button{margin-top:3px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

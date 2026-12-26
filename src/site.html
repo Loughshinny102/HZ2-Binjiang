@@ -29,6 +29,7 @@
                 <div id="slider" hidden><input id="split" aria-label="实拍占比" type="range" value="50" min="0" max="100" step=".1">
                     <span id="seam"><i><svg><use href="#i-left"/></svg><svg><use href="#i-right"/></svg></i></span>
                 </div>
+                <div id="pinLayer" aria-hidden="true" hidden></div>
             </div>
             <div id="drop" hidden>松开鼠标以对照本机照片</div>
         </div>
@@ -49,9 +50,25 @@
                 <button id="fill" aria-label="放大工作区" title="切换大图"><svg><use href="#i-expand"/></svg></button>
             </div>
         </div>
+        <div id="pinDock" role="group" aria-label="模型标记" hidden>
+            <span id="pinCount" aria-live="polite"></span>
+            <div id="pinReadout">
+                <span id="pinHint" role="status"></span>
+                <input id="pinText" readonly hidden autocomplete="off" spellcheck="false" aria-label="机位、原图尺寸、从左上角零点起算的像素坐标和复核锚点">
+            </div>
+            <button id="pinUndo">撤回</button>
+            <button id="pinClear" aria-label="清空本机位标记" title="只清空当前机位的标记">清空</button>
+            <button id="pinCopy" aria-live="polite" title="复制机位与坐标，可粘贴到 GitHub 问题单">复制坐标</button>
+            <button id="pinClose" aria-label="退出标记" title="退出标记，保留本次浏览的点位"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
     </section>
     <aside>
-        <div class="util"><b><strong id="num"></strong> / 10</b><div class="tools">
+        <div class="util"><b><strong id="num"></strong> / 10</b>
+            <button id="pinMode" aria-pressed="false" aria-controls="pinDock" aria-keyshortcuts="P" aria-label="标记位置" title="P · 标记模型位置，复制机位与坐标">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+                <span>标记位置</span><kbd>P</kbd>
+            </button>
+            <div class="tools">
             <button id="prev" title="上一张" aria-label="上一张"><svg><use href="#i-left"/></svg></button>
             <button id="next" title="下一张" aria-label="下一张"><svg><use href="#i-right"/></svg></button>
         </div></div>

@@ -8,6 +8,96 @@ let active=-1,serial=0,cursor=0,view,tool='wipe',drag=null;
 let preferCloud=false,renderTicket=0;
 const zero=()=>({s:1,u:0,v:0});
 const row=()=>shots[active],original=()=>photos.get(row().id);
+// Per-camera model pixels only. A copied fragment is an opt-in way to reopen
+// a set. Editing never puts local data in the browser history or in a URL.
+const pinSets=new Map(),pinLimit=6,pins=()=>pinSets.get(row().id)||[];
+let marking=false,pinTimer;
+function pinPayload(){
+    const {id,width,height}=row(),list=pins();
+    if(!list.length)return '';
+    return id+' · '+width+'×'+height+' px · '+list.map(pair=>'('+pair.join(',')+')').join(' ')+' · #'+id+'~'+list.flat().join(',');
+}
+function pinPose(){
+    if(!marking||!pins().length)return;
+    const layer=$('pinLayer'),d=row(),crop=paper.getBoundingClientRect(),model=$('model').getBoundingClientRect();
+    layer.style.transform=$('world').style.transform;
+    layer.style.setProperty('--inv',1/view.s);
+    // Keep number tags legible near the cropped edges without shifting their dots.
+    pins().forEach(([x,y],i)=>{
+        const p=layer.children[i],u=model.left-crop.left+model.width*(x+.5)/d.width;
+        const v=model.top-crop.top+model.height*(y+.5)/d.height;
+        p.hidden=u<0||u>=crop.width||v<0||v>=crop.height;
+        p.style.setProperty('--dx',restrict(u,12,crop.width-12)-u+'px');
+        p.style.setProperty('--dy',v<29?'18px':'-18px');
+    });
+}
+function pinNotice(message=''){
+    clearTimeout(pinTimer);
+    $('pinHint').hidden=!message&&!!pins().length;
+    $('pinHint').textContent=message||'点按模型标位置，仅复制机位和坐标。';
+    $('pinText').hidden=!$('pinHint').hidden;
+    if(message)pinTimer=setTimeout(()=>pinNotice(),2300);
+}
+function pinPanel(){
+    const list=pins(),d=row(),count=list.length;
+    $('pinDock').hidden=!marking;
+    $('pinMode').setAttribute('aria-pressed',String(marking));
+    $('pinLayer').hidden=!marking||!count;
+    document.body.classList.toggle('marking',marking);
+    $('pinCount').textContent=count+' / '+pinLimit;
+    $('pinUndo').disabled=$('pinClear').disabled=$('pinCopy').disabled=!count;
+    $('pinCopy').textContent='复制坐标';
+    $('pinText').title=$('pinText').value=marking?pinPayload():'';
+    pinNotice();
+    $('pinLayer').replaceChildren(...(marking?list:[]).map(([x,y],i)=>{
+        const p=document.createElement('span');
+        p.dataset.number=i+1;
+        p.style.left=(x+.5)*100/d.width+'%';
+        p.style.top=(y+.5)*100/d.height+'%';
+        return p;
+    }));
+    pinPose();
+}
+function pinMode(on){
+    marking=on;pinPanel();fit();
+}
+function editPins(list){
+    pinSets.set(row().id,list);pinPanel();
+    if(location.hash.includes('~'))location.replace('#'+row().id);
+}
+function addPin(e){
+    if(document.body.dataset.ready!=='yes')return;
+    const d=row(),r=$('model').getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    const u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height,pt=point(e);
+    if(u<0||u>=1||v<0||v>=1||pt.some(t=>t<0||t>=1))return;
+    if(original()&&tool==='wipe'&&pt[0]<+$('split').value/100)
+        return pinNotice('请点右侧模型，或拖动白线露出该处。');
+    if(original()&&tool!=='wipe'&&+$('strength').value===100)
+        return pinNotice('请调低实拍占比，露出模型。');
+    const x=Math.floor(d.width*u),y=Math.floor(d.height*v);
+    if(pins().some(([a,b])=>a===x&&b===y))return;
+    if(pins().length===pinLimit)return pinNotice('已标满 '+pinLimit+' 处，可撤回或清空。');
+    editPins([...pins(),[x,y]]);
+}
+$('pinMode').onclick=()=>pinMode(!marking);
+$('pinClose').onclick=()=>pinMode(false);
+$('pinUndo').onclick=()=>editPins(pins().slice(0,-1));
+$('pinClear').onclick=()=>editPins([]);
+$('pinText').onclick=e=>e.currentTarget.select();
+$('pinCopy').onclick=async()=>{
+    const text=pinPayload();
+    if(!text)return;
+    pinNotice();$('pinText').value=text;
+    try{
+        await navigator.clipboard.writeText(text);
+        if(marking&&text===pinPayload())$('pinCopy').textContent='已复制';
+    }catch{
+        if(!marking||text!==pinPayload())return;
+        $('pinText').focus({preventScroll:true});$('pinText').select();
+        $('pinCopy').textContent='手动复制';
+    }
+};
 function pose(){
     const {s,u,v}=view, w=paper.clientWidth,h=paper.clientHeight;
     $('world').style.transform='translate('+u*w+'px,'+v*h+'px) scale('+s+')';
@@ -15,7 +105,8 @@ function pose(){
     const ph=original();
     if(ph)$('sheet').style.transform='translate('+(u+s*ph.p.u)*w+'px,'+(v+s*ph.p.v)*h+'px) scale('+s*ph.p.s+')';
     $('zoom').textContent=Math.round(100*(tool==='align'&&ph?ph.p.s:s))+'%';
-    paper.style.cursor=drag?'grabbing':s>1||tool==='align'?'grab':'zoom-in';
+    pinPose();
+    paper.style.cursor=drag?'grabbing':marking?'crosshair':s>1||tool==='align'?'grab':'zoom-in';
 }
 function fit(){
     const d=row();
@@ -113,6 +204,7 @@ function pick(n,initial=false){
     $('dim').textContent=d.width+' × '+d.height;
     $('privacy').textContent='可拖入照片，仅在此页显示，关闭即清除。';
     for(const [i,el]of Array.from($('roll').children).entries())el.setAttribute('aria-current',String(i===n));
+    pinPanel();
     light();
     outline(!$('strokes').hidden);
     $('strength').value=50;
@@ -121,8 +213,17 @@ function pick(n,initial=false){
     document.title=d.title+' · 场地近景 | 杭州二中';
 }
 function deepLink(){
-    let i=shots.findIndex(d=>d.id===location.hash.slice(1));
+    const raw=location.hash.slice(1,98),id=raw.split('~',1)[0];
+    const i=shots.findIndex(d=>d.id===id);
     pick(i<0?0:i,true);
+    if(i<0){pinMode(false);return}
+    if(raw===id)return;
+    const parts=raw.length<=96?raw.slice(id.length+1).split(','):[];
+    const d=row(),valid=parts.length>=2&&parts.length<=2*pinLimit&&parts.length%2===0&&
+        parts.every((n,j)=>/^(0|[1-9]\d{0,3})$/.test(n)&&+n<(j%2?d.height:d.width));
+    if(!valid){pinMode(false);return}
+    pinSets.set(d.id,Array.from({length:parts.length/2},(_,j)=>[+parts[2*j],+parts[2*j+1]]));
+    view=zero();pinMode(true);
 }
 shots.forEach((d,i)=>{
     const b=document.createElement('button'),im=document.createElement('img'),caption=document.createElement('b');
@@ -183,6 +284,7 @@ function bound(t){
     pose();
 }
 function zoom(f,x=.5,y=.5){
+    if(drag)drag.tap=false;
     const t=target(),a=t===view;
     if(!a){x=(x-view.u)/view.s;y=(y-view.v)/view.s}
     const s=restrict(t.s*f,a?1:.35,a?9:4),r=s/t.s;
@@ -199,6 +301,7 @@ function span(){
 paper.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-restrict(e.deltaY,-200,200)*.0019),...point(e))},{passive:false});
 paper.ondblclick=e=>{
     if($('seam').contains(e.target)){liveSplit(50);return}
+    if(marking)return;
     const f=target().s;
     if(Math.abs(f-1)<.001)zoom(2.1,...point(e));else reset();
 };
@@ -211,7 +314,8 @@ paper.onpointerdown=e=>{
         drag={mode:'split'};$('split').focus({preventScroll:true});
     }else{
         const t=target();
-        drag={mode:'pan',pt,u:t.u,v:t.v,t};paper.focus({preventScroll:true});pose();
+        drag={mode:'pan',pt,u:t.u,v:t.v,t,tap:marking,x:e.clientX,y:e.clientY};
+        paper.focus({preventScroll:true});pose();
     }
 };
 paper.onpointermove=e=>{
@@ -224,12 +328,15 @@ paper.onpointermove=e=>{
         if(d>5&&drag.span>5)zoom(d/drag.span,(a[0]+b[0])/2,(a[1]+b[1])/2);
         drag.span=d;
     }else{
+        if(drag.tap&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
+        drag.tap=false;
         const {t}=drag,f=t===view?1:view.s;
         t.u=drag.u+(pt[0]-drag.pt[0])/f;t.v=drag.v+(pt[1]-drag.pt[1])/f;bound(t);
     }
 };
 paper.onlostpointercapture=paper.onpointercancel=paper.onpointerup=e=>{
     if(!pointers.delete(e.pointerId))return;
+    if(marking&&drag?.tap&&e.type==='pointerup'&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)addPin(e);
     if(!pointers.size)drag=null;
     else{const t=target();drag={mode:'pan',pt:[...pointers.values()][0],u:t.u,v:t.v,t}}
     pose();
@@ -244,6 +351,7 @@ $('fill').onclick=enlarge;
 $('prev').onclick=()=>pick(active-1);$('next').onclick=()=>pick(active+1);
 window.onkeydown=e=>{
     if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='Escape'&&marking){pinMode(false);return}
     if(e.key==='Escape'){if(document.body.classList.contains('big'))enlarge();else if(tool==='align')showMode('wipe');else reset();return}
     if(e.target.tagName==='INPUT'&&e.key.startsWith('Arrow'))return;
     if(e.key==='ArrowRight')pick(active+1);
@@ -251,6 +359,7 @@ window.onkeydown=e=>{
     else if(e.key==='+'||e.key==='=')zoom(1.25);
     else if(e.key==='-')zoom(.8);
     else if(e.key==='0')reset();
+    else if(e.code==='KeyP'&&!e.repeat)pinMode(!marking);
     else if(e.code==='KeyL'&&!e.repeat)outline($('strokes').hidden);
     else if(e.code==='KeyW'&&!e.repeat&&row().cloud)weather(!preferCloud);
     else return;

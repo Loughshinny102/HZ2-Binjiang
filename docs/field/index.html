@@ -152,6 +152,42 @@ h2{margin-top:-6px;font-size:14px}#desc{margin:0;line-height:1.8}#import{margin:
     #seam:before{inset:0 -21px}
     #seam i{width:40px;height:40px}
 }
+#pinMode{width:auto;height:36px;gap:6px;border:0;border-radius:5px;padding:0 10px;font-size:13px;color:var(--dim)}
+#pinMode svg{width:17px}
+#pinMode kbd{margin-left:2px}
+#pinMode:hover{background:#edf1f2;color:var(--ink)}
+#pinMode[aria-pressed=true]{color:var(--orange);background:#f8eae6}
+#pinMode[aria-pressed=true] kbd{border-color:#b4402859;color:inherit}
+#model{display:block}
+#pinLayer{position:absolute;inset:0;transform-origin:0 0;pointer-events:none}
+#pinLayer span{position:absolute;width:20px;height:20px;margin:-10px;transform:scale(var(--inv));font:700 12px/1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:white}
+#pinLayer span::before,#pinLayer span::after{content:"";position:absolute;background:var(--orange);border-radius:50%;border:1.6px solid white;box-shadow:0 1px 4px #13293780}
+#pinLayer span::before{inset:6px}
+#pinLayer span::after{content:attr(data-number);inset:0;transform:translate(var(--dx),var(--dy));display:grid;place-items:center}
+#pinDock{display:flex;align-items:center;gap:5px;padding:5px 5px 5px 12px;flex:none;border:1px solid var(--line);border-radius:6px;background:#f1f4f4;white-space:nowrap;font-size:13px}
+#pinCount{color:var(--orange);font-weight:600;font-variant-numeric:tabular-nums;min-width:33px}
+#pinReadout{flex:1;min-width:0;margin-inline:4px;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+#pinText{display:block;width:100%;height:30px;outline-offset:-2px;border:none;background:transparent;color:var(--ink);padding:0;font:13px/1.5 Consolas,monospace;cursor:text}
+#pinText:not(:focus){text-overflow:ellipsis}
+#pinDock button{min-width:38px;min-height:34px;padding:0 8px;border-radius:4px}
+#pinDock button:hover{background:#dde6e9}
+#pinCopy{width:78px;color:white;background:var(--ink)}
+#pinDock #pinCopy:hover{background:#30556d}
+#pinDock button:disabled{opacity:.45;cursor:default;pointer-events:none}
+@media(max-width:828px){
+    body.marking:not(.big) #desk{height:calc(clamp(280px,min(68svh,86vw),640px) + var(--dock,50px) + var(--tap,0px))}
+    body.marking:not(.big)[data-portrait=yes] #desk{height:calc(clamp(355px,min(68svh,137vw),744px) + var(--dock,50px) + var(--tap,0px))}
+    #pinMode kbd{display:none}
+}
+@media(max-width:592px){body{--dock:81px}}
+@media(max-width:470px){#pinMode{padding:0;width:34px}#pinMode span{display:none}#pinMode svg{width:19px}}
+@media(pointer:coarse){body{--tap:6px}#pinDock button,#pinMode{min-height:40px}}
+@container(max-width:560px){
+    #pinDock{display:grid;grid-template-columns:1fr auto auto auto auto;row-gap:0;padding:2px 5px 4px 9px}
+    #pinReadout{grid-row:1;grid-column:1/-1;height:32px;line-height:32px;margin:0 4px;border-bottom:1px solid var(--line);font-size:12px}
+    #pinCount{margin-left:4px}
+    #pinDock button{margin-top:3px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -176,6 +212,7 @@ h2{margin-top:-6px;font-size:14px}#desc{margin:0;line-height:1.8}#import{margin:
                 <div id="slider" hidden><input id="split" aria-label="实拍占比" type="range" value="50" min="0" max="100" step=".1">
                     <span id="seam"><i><svg><use href="#i-left"/></svg><svg><use href="#i-right"/></svg></i></span>
                 </div>
+                <div id="pinLayer" aria-hidden="true" hidden></div>
             </div>
             <div id="drop" hidden>松开鼠标以对照本机照片</div>
         </div>
@@ -196,9 +233,25 @@ h2{margin-top:-6px;font-size:14px}#desc{margin:0;line-height:1.8}#import{margin:
                 <button id="fill" aria-label="放大工作区" title="切换大图"><svg><use href="#i-expand"/></svg></button>
             </div>
         </div>
+        <div id="pinDock" role="group" aria-label="模型标记" hidden>
+            <span id="pinCount" aria-live="polite"></span>
+            <div id="pinReadout">
+                <span id="pinHint" role="status"></span>
+                <input id="pinText" readonly hidden autocomplete="off" spellcheck="false" aria-label="机位、原图尺寸、从左上角零点起算的像素坐标和复核锚点">
+            </div>
+            <button id="pinUndo">撤回</button>
+            <button id="pinClear" aria-label="清空本机位标记" title="只清空当前机位的标记">清空</button>
+            <button id="pinCopy" aria-live="polite" title="复制机位与坐标，可粘贴到 GitHub 问题单">复制坐标</button>
+            <button id="pinClose" aria-label="退出标记" title="退出标记，保留本次浏览的点位"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
     </section>
     <aside>
-        <div class="util"><b><strong id="num"></strong> / 10</b><div class="tools">
+        <div class="util"><b><strong id="num"></strong> / 10</b>
+            <button id="pinMode" aria-pressed="false" aria-controls="pinDock" aria-keyshortcuts="P" aria-label="标记位置" title="P · 标记模型位置，复制机位与坐标">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+                <span>标记位置</span><kbd>P</kbd>
+            </button>
+            <div class="tools">
             <button id="prev" title="上一张" aria-label="上一张"><svg><use href="#i-left"/></svg></button>
             <button id="next" title="下一张" aria-label="下一张"><svg><use href="#i-right"/></svg></button>
         </div></div>
@@ -239,6 +292,96 @@ let active=-1,serial=0,cursor=0,view,tool='wipe',drag=null;
 let preferCloud=false,renderTicket=0;
 const zero=()=>({s:1,u:0,v:0});
 const row=()=>shots[active],original=()=>photos.get(row().id);
+// Per-camera model pixels only. A copied fragment is an opt-in way to reopen
+// a set. Editing never puts local data in the browser history or in a URL.
+const pinSets=new Map(),pinLimit=6,pins=()=>pinSets.get(row().id)||[];
+let marking=false,pinTimer;
+function pinPayload(){
+    const {id,width,height}=row(),list=pins();
+    if(!list.length)return '';
+    return id+' · '+width+'×'+height+' px · '+list.map(pair=>'('+pair.join(',')+')').join(' ')+' · #'+id+'~'+list.flat().join(',');
+}
+function pinPose(){
+    if(!marking||!pins().length)return;
+    const layer=$('pinLayer'),d=row(),crop=paper.getBoundingClientRect(),model=$('model').getBoundingClientRect();
+    layer.style.transform=$('world').style.transform;
+    layer.style.setProperty('--inv',1/view.s);
+    // Keep number tags legible near the cropped edges without shifting their dots.
+    pins().forEach(([x,y],i)=>{
+        const p=layer.children[i],u=model.left-crop.left+model.width*(x+.5)/d.width;
+        const v=model.top-crop.top+model.height*(y+.5)/d.height;
+        p.hidden=u<0||u>=crop.width||v<0||v>=crop.height;
+        p.style.setProperty('--dx',restrict(u,12,crop.width-12)-u+'px');
+        p.style.setProperty('--dy',v<29?'18px':'-18px');
+    });
+}
+function pinNotice(message=''){
+    clearTimeout(pinTimer);
+    $('pinHint').hidden=!message&&!!pins().length;
+    $('pinHint').textContent=message||'点按模型标位置，仅复制机位和坐标。';
+    $('pinText').hidden=!$('pinHint').hidden;
+    if(message)pinTimer=setTimeout(()=>pinNotice(),2300);
+}
+function pinPanel(){
+    const list=pins(),d=row(),count=list.length;
+    $('pinDock').hidden=!marking;
+    $('pinMode').setAttribute('aria-pressed',String(marking));
+    $('pinLayer').hidden=!marking||!count;
+    document.body.classList.toggle('marking',marking);
+    $('pinCount').textContent=count+' / '+pinLimit;
+    $('pinUndo').disabled=$('pinClear').disabled=$('pinCopy').disabled=!count;
+    $('pinCopy').textContent='复制坐标';
+    $('pinText').title=$('pinText').value=marking?pinPayload():'';
+    pinNotice();
+    $('pinLayer').replaceChildren(...(marking?list:[]).map(([x,y],i)=>{
+        const p=document.createElement('span');
+        p.dataset.number=i+1;
+        p.style.left=(x+.5)*100/d.width+'%';
+        p.style.top=(y+.5)*100/d.height+'%';
+        return p;
+    }));
+    pinPose();
+}
+function pinMode(on){
+    marking=on;pinPanel();fit();
+}
+function editPins(list){
+    pinSets.set(row().id,list);pinPanel();
+    if(location.hash.includes('~'))location.replace('#'+row().id);
+}
+function addPin(e){
+    if(document.body.dataset.ready!=='yes')return;
+    const d=row(),r=$('model').getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    const u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height,pt=point(e);
+    if(u<0||u>=1||v<0||v>=1||pt.some(t=>t<0||t>=1))return;
+    if(original()&&tool==='wipe'&&pt[0]<+$('split').value/100)
+        return pinNotice('请点右侧模型，或拖动白线露出该处。');
+    if(original()&&tool!=='wipe'&&+$('strength').value===100)
+        return pinNotice('请调低实拍占比，露出模型。');
+    const x=Math.floor(d.width*u),y=Math.floor(d.height*v);
+    if(pins().some(([a,b])=>a===x&&b===y))return;
+    if(pins().length===pinLimit)return pinNotice('已标满 '+pinLimit+' 处，可撤回或清空。');
+    editPins([...pins(),[x,y]]);
+}
+$('pinMode').onclick=()=>pinMode(!marking);
+$('pinClose').onclick=()=>pinMode(false);
+$('pinUndo').onclick=()=>editPins(pins().slice(0,-1));
+$('pinClear').onclick=()=>editPins([]);
+$('pinText').onclick=e=>e.currentTarget.select();
+$('pinCopy').onclick=async()=>{
+    const text=pinPayload();
+    if(!text)return;
+    pinNotice();$('pinText').value=text;
+    try{
+        await navigator.clipboard.writeText(text);
+        if(marking&&text===pinPayload())$('pinCopy').textContent='已复制';
+    }catch{
+        if(!marking||text!==pinPayload())return;
+        $('pinText').focus({preventScroll:true});$('pinText').select();
+        $('pinCopy').textContent='手动复制';
+    }
+};
 function pose(){
     const {s,u,v}=view, w=paper.clientWidth,h=paper.clientHeight;
     $('world').style.transform='translate('+u*w+'px,'+v*h+'px) scale('+s+')';
@@ -246,7 +389,8 @@ function pose(){
     const ph=original();
     if(ph)$('sheet').style.transform='translate('+(u+s*ph.p.u)*w+'px,'+(v+s*ph.p.v)*h+'px) scale('+s*ph.p.s+')';
     $('zoom').textContent=Math.round(100*(tool==='align'&&ph?ph.p.s:s))+'%';
-    paper.style.cursor=drag?'grabbing':s>1||tool==='align'?'grab':'zoom-in';
+    pinPose();
+    paper.style.cursor=drag?'grabbing':marking?'crosshair':s>1||tool==='align'?'grab':'zoom-in';
 }
 function fit(){
     const d=row();
@@ -344,6 +488,7 @@ function pick(n,initial=false){
     $('dim').textContent=d.width+' × '+d.height;
     $('privacy').textContent='可拖入照片，仅在此页显示，关闭即清除。';
     for(const [i,el]of Array.from($('roll').children).entries())el.setAttribute('aria-current',String(i===n));
+    pinPanel();
     light();
     outline(!$('strokes').hidden);
     $('strength').value=50;
@@ -352,8 +497,17 @@ function pick(n,initial=false){
     document.title=d.title+' · 场地近景 | 杭州二中';
 }
 function deepLink(){
-    let i=shots.findIndex(d=>d.id===location.hash.slice(1));
+    const raw=location.hash.slice(1,98),id=raw.split('~',1)[0];
+    const i=shots.findIndex(d=>d.id===id);
     pick(i<0?0:i,true);
+    if(i<0){pinMode(false);return}
+    if(raw===id)return;
+    const parts=raw.length<=96?raw.slice(id.length+1).split(','):[];
+    const d=row(),valid=parts.length>=2&&parts.length<=2*pinLimit&&parts.length%2===0&&
+        parts.every((n,j)=>/^(0|[1-9]\d{0,3})$/.test(n)&&+n<(j%2?d.height:d.width));
+    if(!valid){pinMode(false);return}
+    pinSets.set(d.id,Array.from({length:parts.length/2},(_,j)=>[+parts[2*j],+parts[2*j+1]]));
+    view=zero();pinMode(true);
 }
 shots.forEach((d,i)=>{
     const b=document.createElement('button'),im=document.createElement('img'),caption=document.createElement('b');
@@ -414,6 +568,7 @@ function bound(t){
     pose();
 }
 function zoom(f,x=.5,y=.5){
+    if(drag)drag.tap=false;
     const t=target(),a=t===view;
     if(!a){x=(x-view.u)/view.s;y=(y-view.v)/view.s}
     const s=restrict(t.s*f,a?1:.35,a?9:4),r=s/t.s;
@@ -430,6 +585,7 @@ function span(){
 paper.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-restrict(e.deltaY,-200,200)*.0019),...point(e))},{passive:false});
 paper.ondblclick=e=>{
     if($('seam').contains(e.target)){liveSplit(50);return}
+    if(marking)return;
     const f=target().s;
     if(Math.abs(f-1)<.001)zoom(2.1,...point(e));else reset();
 };
@@ -442,7 +598,8 @@ paper.onpointerdown=e=>{
         drag={mode:'split'};$('split').focus({preventScroll:true});
     }else{
         const t=target();
-        drag={mode:'pan',pt,u:t.u,v:t.v,t};paper.focus({preventScroll:true});pose();
+        drag={mode:'pan',pt,u:t.u,v:t.v,t,tap:marking,x:e.clientX,y:e.clientY};
+        paper.focus({preventScroll:true});pose();
     }
 };
 paper.onpointermove=e=>{
@@ -455,12 +612,15 @@ paper.onpointermove=e=>{
         if(d>5&&drag.span>5)zoom(d/drag.span,(a[0]+b[0])/2,(a[1]+b[1])/2);
         drag.span=d;
     }else{
+        if(drag.tap&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
+        drag.tap=false;
         const {t}=drag,f=t===view?1:view.s;
         t.u=drag.u+(pt[0]-drag.pt[0])/f;t.v=drag.v+(pt[1]-drag.pt[1])/f;bound(t);
     }
 };
 paper.onlostpointercapture=paper.onpointercancel=paper.onpointerup=e=>{
     if(!pointers.delete(e.pointerId))return;
+    if(marking&&drag?.tap&&e.type==='pointerup'&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)addPin(e);
     if(!pointers.size)drag=null;
     else{const t=target();drag={mode:'pan',pt:[...pointers.values()][0],u:t.u,v:t.v,t}}
     pose();
@@ -475,6 +635,7 @@ $('fill').onclick=enlarge;
 $('prev').onclick=()=>pick(active-1);$('next').onclick=()=>pick(active+1);
 window.onkeydown=e=>{
     if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='Escape'&&marking){pinMode(false);return}
     if(e.key==='Escape'){if(document.body.classList.contains('big'))enlarge();else if(tool==='align')showMode('wipe');else reset();return}
     if(e.target.tagName==='INPUT'&&e.key.startsWith('Arrow'))return;
     if(e.key==='ArrowRight')pick(active+1);
@@ -482,6 +643,7 @@ window.onkeydown=e=>{
     else if(e.key==='+'||e.key==='=')zoom(1.25);
     else if(e.key==='-')zoom(.8);
     else if(e.key==='0')reset();
+    else if(e.code==='KeyP'&&!e.repeat)pinMode(!marking);
     else if(e.code==='KeyL'&&!e.repeat)outline($('strokes').hidden);
     else if(e.code==='KeyW'&&!e.repeat&&row().cloud)weather(!preferCloud);
     else return;
