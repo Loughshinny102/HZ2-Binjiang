@@ -558,9 +558,13 @@ def fields():
        '由两条直道与两段半圆反推内缘半径约 37.90 米。该结果依赖上述标线假设。'],d,3.61,7.14)
     rule(x,198.07,x+d,198.07)
     index_title(x,209.23,'03','东南角球场',d,'44 处场线与 62 处跑道参照')
-    lines(x,220.23,['球网、端线与角点来自同一张空中全景的透视截面。以跑道边线交叉检查位置，',
-        '四块排球场各按 9 × 18 米绘制。球场标记投影的中位偏差为 3.61 像素。',
-        '不同年份的场地构筑物有变化。主场景保留膜顶和看台，历史视角按影像调整。'],d,3.6,7.14)
+    lines(x,220.23,['用航拍中的球网、端线与角点对齐四片排球场。44 个标记的投影偏差中位数为 3.61 像素。',
+        '2021 年物业征求稿列四片，2027 年采购文件列六片。另两片尚无位置依据。',
+        '东南角按可见场线画四片。主场景保留膜顶和看台，早期对照镜位沿用旧貌。'],d,3.6,7.14)
+    for i,(label,link)in enumerate([('2021 年 · 征求稿','https://zfcg.czt.zj.gov.cn/site/detail?categoryCode=ZcyAnnouncement&parentId=600007&articleId=Uvxm0cSnzfGHcTDEhD70Aw=='),('2027 年 · 采购文件','https://zfcg.czt.zj.gov.cn/site/detail?categoryCode=ZcyAnnouncement&parentId=600007&articleId=v%2B/lCgYXF7OPYhdAU608Uw==')]):
+        ux=x+i*(d+4)*.5
+        tx(ux,245.55,label+'   ↗',3.43,'H',teal)
+        url(link,ux,239.92,(d-4)*.5,8.58)
     for i,(label,link)in enumerate([('跑道施工航拍',info('track-fit')['source']),('球场上空全景',info('court-fit')['source'])]):
         ux=x+i*(d+4)*.5
         tx(ux,255.39,label+'   ↗',3.56,'H',teal)

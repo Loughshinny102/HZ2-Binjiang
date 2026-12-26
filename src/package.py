@@ -10,7 +10,13 @@ ROOT=Path(__file__).resolve().parents[1]
 MANIFEST='文件清单.csv'
 TOP='HZ2_Binjiang'
 ARCHIVE=ROOT/'本地交付'/'杭州二中滨江校区_完整工程.zip'
-NAMES=['LICENSE','LICENSES.md','模型导览.md',*[q.relative_to(ROOT).as_posix() for q in sorted((ROOT/'LICENSES').glob('*.txt'))],*[q.relative_to(ROOT).as_posix() for q in sorted((ROOT/'docs/gallery').glob('*.jpg'))],'打开校园.html','README.md','来源与使用.md','复建说明.md','渲染我的机位.cmd','从成片还原布景.cmd','requirements.txt','THREE-LICENSE.txt']
+NAMES=['LICENSE','LICENSES.md','CONTRIBUTING.md','模型导览.md',*[q.relative_to(ROOT).as_posix() for q in sorted((ROOT/'LICENSES').glob('*.txt'))],*[q.relative_to(ROOT).as_posix() for q in sorted((ROOT/'docs/gallery').glob('*.jpg'))],'打开校园.html','README.md','来源与使用.md','复建说明.md','渲染我的机位.cmd','从成片还原布景.cmd','requirements.txt','THREE-LICENSE.txt']
+NAMES+=['OPEN-FONTS.md','font-sources.json','preview/HZ2_Explore.html']
+from open_fonts import INPUTS as FONT_INPUTS
+NAMES.extend(FONT_INPUTS)
+NAMES+=['docs/index.html','docs/verification.json','docs/open-fonts.json','docs/field/index.html']
+from site_compare import ORDER,CLOUDS
+NAMES+=['docs/field/'+sub+'/'+k+ext for sub,keys,ext in [('site',ORDER,'.webp'),('outline',ORDER,'.png'),('overcast',CLOUDS,'.webp')] for k in keys]
 REFS=['gallery.json','sources.json','school_sources.json','gate2025.jpg','terrain/sources.json','terrain/skyline-sources.json']
 HEAD=['任务','相对路径','字节数','SHA-256']
 def check(flag,thing):

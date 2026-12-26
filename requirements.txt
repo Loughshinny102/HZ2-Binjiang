@@ -9,6 +9,7 @@ fast-simplification==0.2.0
 reportlab==5.0.1
 PyMuPDF==1.27.2.3
 pypdf==6.18.0
+fonttools==4.65.0
 playwright==1.60.0
 # Optional source sampling and reconstruction
 scikit-image==0.26.0

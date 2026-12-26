@@ -25,7 +25,7 @@
 | [标准三维模型](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/HZ2_Binjiang.glb) | 183.4 MiB | 导入其他引擎 |
 | [4K 场地近景包](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/HZ2_Field_4K.zip) | 244.7 MiB | 14 张原尺寸 PNG、10 张线稿、离线对照和旋转模型 |
 
-[复建校验记录](docs/verification.json)　·　[下载文件校验值](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/SHA256SUMS.txt)
+[复建校验记录](docs/verification.json)　·　[开放字体校验](docs/open-fonts.json)　·　[下载文件校验值](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/SHA256SUMS.txt)
 
 - **Blender**　打开 `HZ2_Binjiang.blend`，从 61 台相机中选取机位。文件内嵌贴图，使用 Cycles。可以直接查看模型，无需开启脚本自动执行。
 - **其他引擎**　标准 `HZ2_Binjiang.glb` 按片区分组，采用轻量树木和简化材质，不包含 Cycles 的体积光、完整着色器和相机布景。
@@ -43,6 +43,10 @@
 
 ![碎心湖、桥和午后的红砖楼](docs/gallery/13_lakepath.jpg)
 
+[杭州网 8 月报道](https://ori.hangzhou.com.cn/ornews/content/2026-08/25/content_9289254.htm)提供了另一个跑道视角。相机只用鹤琴书院窗带上的 24 个点定位。用教师公寓楼顶的 6 个独立点检查，均方根误差约 7.3 像素，原图宽 809 像素。屋顶第三组设备中心在这个角度被书院挡住。[复算程序](src/check_august.py)和[测量读数](evidence/august-sightline.json)不需要原照。
+
+[健康活动中心修缮](https://zfcg.czt.zj.gov.cn/site/detail?categoryCode=ZcyAnnouncement&parentId=600007&articleId=pXv103JcExfiE5Www0fW%2BQ==)所附设计指向教学综合楼。[新一轮物业文件](https://zfcg.czt.zj.gov.cn/site/detail?categoryCode=ZcyAnnouncement&parentId=600007&articleId=v%2B/lCgYXF7OPYhdAU608Uw==)列了 6 片排球场。与[早期文件](https://zfcg.czt.zj.gov.cn/site/detail?categoryCode=ZcyAnnouncement&parentId=600007&articleId=Uvxm0cSnzfGHcTDEhD70Aw==)相符的 4 片有航拍位置依据，另两片仍待确认。欢迎提供带年代、方向和公开出处的室外纠错线索，参见[参与方式](CONTRIBUTING.md)。
+
 ## 从源码复建
 
 测试环境为 Windows x64、Python 3.13、Blender 5.3.1 和 Node.js 24。推荐使用一份新的可写目录。源码包含重建输入，成片和两个大型模型单独放在 Releases。无需抓取校方页面、提供私人照片或购买地图服务。
@@ -53,12 +57,14 @@ Set-Location HZ2-Binjiang
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+python -B src/open_fonts.py
+$env:HZ2_FONT_PROFILE='open'
 python -B src/rebuild.py environment
 python -B src/rebuild.py webdeps
 python -B src/rebuild.py geometry native glb
 ```
 
-如果 Blender 不在默认位置，使用 `--blender` 指定可执行文件。字体文件名见 [font_paths.py](src/font_paths.py)，可设置环境变量 `HZ2_FONT_DIR`。默认沿用随仓库提供的窗景 EXR。几何构建会从附带的 CC0 照片与石板四角标定重新生成南门石刻。重建会更新部分派生资源，已有模型受覆盖保护。
+如果 Blender 不在默认位置，使用 `--blender` 指定可执行文件。上述命令使用[随源码提供的开放字库](OPEN-FONTS.md)，无需系统中文字体。原版招牌、图册字形来自制作者已安装的 Windows 和 Office 字库。需要匹配原版时，请在独立目录使用 [4 个模型字体和 6 个图册字体文件](src/font_paths.py)，跳过开放字库两步，按需设置 `HZ2_FONT_DIR`。两种模式的字形、文字面数和文件摘要有差别。下载现成模型和预览均无需安装字体。默认沿用随仓库提供的窗景 EXR。几何构建会从附带的 CC0 照片与石板四角标定重新生成南门石刻。重建会更新部分派生资源，已有模型受覆盖保护。
 
 | 需要的结果 | 在前一步成功后执行 |
 | --- | --- |
@@ -73,7 +79,7 @@ python -B src/rebuild.py geometry native glb
 
 - 不用复建也可以下载仓库，双击 `docs/index.html` 旋转校园，或打开 `docs/field/index.html` 看多角度近景。
 - 如已安装网页依赖并备好 GLB，执行 `python -B src/quickview.py --check`，可从 GLB 重建单页预览并校验模型数据和机位。无需渲染 4K 图像。
-- 已生成场地视图和建筑线稿时，用 `python -B src/site_compare.py`、`python -B src/web_studies.py`、`python -B src/check_site.py --web` 生成并检查网页近景。用 `python -B src/field_pack.py` 打包原尺寸 PNG。
+- 在有 14 张原尺寸近景和 10 张线稿的目录中，用 `python -B src/site_compare.py`、`python -B src/web_studies.py`、`python -B src/check_site.py --web` 生成并检查网页近景。用 `python -B src/field_pack.py` 打包原尺寸 PNG。仅重建近景包时，先运行 `python -B src/quickview.py` 导出单文件版本。
 - `docs/` 是 GitHub Pages 的静态目录。需要更新线上三维模型时，将 `preview/HZ2_Explore.html` 复制为 `docs/index.html`，核对机位后再提交。
 - [模型导览](模型导览.md)和[复建步骤](复建说明.md)中的本地成片、图纸与全景链接对应完整构建目录。本文开头的链接可直接访问。
 

@@ -28,7 +28,8 @@
 - **远山地形**　[Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 与[数据提供方说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 data from NOAA. 地形采样和重投影见 `src/background_data.py` 与 `references/terrain/`。
 - **材质与植物**　[Poly Haven](https://polyhaven.com/license) 的天空、表面纹理和植物网格按 [CC0 1.0](LICENSES/CC0-1.0.txt) 提供。见 `assets/polyhaven.json`。工程对植株分布、树冠细节、着色和曝光作了调整。
 - **南门校名石**　摄影 Huandy618，2025-02-24，[Hangzhou No. 2 High School 03](https://commons.wikimedia.org/wiki/File:Hangzhou_No._2_High_School_03.jpg)，[CC0 1.0](LICENSES/CC0-1.0.txt)。`references/gate2025.jpg` 用于构图和校名石的几何复建。CC0 只说明摄影作品的许可。苏步青题字、印记、校徽及校园艺术品在模型中作为环境的一部分呈现，原作相关权利仍归相应权利人。这里没有授予将其提取为独立标识或字库使用的权利。
-- **运行库**　实时预览包含 Three.js r180，见 [MIT 许可](THREE-LICENSE.txt)。Blender、Python、Node.js、浏览器及其他外部工具和软件包各按其自身许可提供。仓库没有附带系统字体文件。重新生成文字和图册时请合法安装所需字体。
+- **运行库**　实时预览包含 Three.js r180，见 [MIT 许可](THREE-LICENSE.txt)。Blender、Python、Node.js、浏览器及其他外部工具和软件包各按其自身许可提供。Windows 系统字体未随仓库分发。
+- **开放字体**　[霞鹜文楷 TC](fonts/lxgwwenkaitc/OFL.txt)、[Ma Shan Zheng](fonts/mashanzheng/OFL.txt)和 [Noto Sans SC](fonts/notosanssc/OFL.txt)使用 SIL Open Font License 1.1。保留原作者与各自的许可文件。详见[字库来源和构建选项](OPEN-FONTS.md)。
 - **其他影像**　校方照片、新闻图片、历史全景和实拍近照仅用于判读和校核。除上列 CC0 照片，项目不分发这些原图或影像瓦片。外部链接不表示原站作品已开放授权。
 
 本项目独立制作，不代表学校或任何资料提供方，不构成其对修改稿或衍生产品的认可。建筑及周边布局仍有估算部分。请勿把模型用于施工、测量、应急疏散或实时导航。

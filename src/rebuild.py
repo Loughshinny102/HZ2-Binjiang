@@ -71,6 +71,7 @@ def base():
     py('verify_geometry')
     py('check_sports')
     py('check_pool_curve')
+    py('check_august')
     py('fit_timing')
     py('trackfit')
     py('fit_entry')
@@ -201,6 +202,7 @@ def drawings():
 def pages():
     py('publish_images')
     for n in ('pack_tour','guide','bundle','plates','sources','site_compare','home'):py(n)
+    py('quickview')
 
 def tests():
     blender('check_native',BLEND)
@@ -217,6 +219,7 @@ def tests():
     py('check_straight')
     py('check_sports','--verify')
     py('check_pool_curve','--verify')
+    py('check_august','--verify')
     py('fit_timing','--verify')
     py('check_early_baskets')
     py('pack_fountain','--check')

@@ -1,0 +1,76 @@
+{
+  "source": "Google Fonts",
+  "revision": "d50d12f162efc7bde4ce60f64b03949c56c9f317",
+  "files": [
+    {
+      "family": "LXGW WenKai TC",
+      "version": "Version 1.330",
+      "designer": "LXGW",
+      "font_designer_name": "LXGW / Fontworks Inc.",
+      "copyright": "Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC)",
+      "upstream": "https://github.com/googlefonts/LxgwWenkaiTC",
+      "license": "SIL Open Font License 1.1",
+      "ttf": {
+        "local": "fonts/lxgwwenkaitc/LXGWWenKaiTC-Regular.ttf",
+        "bytes": 13110528,
+        "sha256": "4fcc5aec11cbbf737b0cfab7b63796f7f280087a7a656b2f13342cd5e5318d95",
+        "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lxgwwenkaitc/LXGWWenKaiTC-Regular.ttf"
+      },
+      "license_file": {
+        "local": "fonts/lxgwwenkaitc/OFL.txt",
+        "bytes": 4390,
+        "sha256": "4fff27d35db0e22cd81d58da6f20e09f415cf354a3338e3cf1fc0eb9222c7174",
+        "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lxgwwenkaitc/OFL.txt"
+      },
+      "glyphs": 22467,
+      "fsType": 0
+    },
+    {
+      "family": "Ma Shan Zheng",
+      "version": "Version 2.003",
+      "designer": "Ma ShanZheng",
+      "font_designer_name": "ZhongQi",
+      "copyright": "Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)",
+      "upstream": "https://github.com/googlefonts/mashanzheng",
+      "license": "SIL Open Font License 1.1",
+      "ttf": {
+        "local": "fonts/mashanzheng/MaShanZheng-Regular.ttf",
+        "bytes": 5857936,
+        "sha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+        "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/mashanzheng/MaShanZheng-Regular.ttf"
+      },
+      "license_file": {
+        "local": "fonts/mashanzheng/OFL.txt",
+        "bytes": 4397,
+        "sha256": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08",
+        "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/mashanzheng/OFL.txt"
+      },
+      "glyphs": 7017,
+      "fsType": 0
+    },
+    {
+      "family": "Noto Sans SC",
+      "version": "Version 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "designer": "Google",
+      "font_designer_name": "Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+      "copyright": "Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'",
+      "upstream": "https://github.com/notofonts/noto-cjk",
+      "license": "SIL Open Font License 1.1",
+      "ttf": {
+        "local": "fonts/notosanssc/NotoSansSC[wght].ttf",
+        "bytes": 17772300,
+        "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+        "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf"
+      },
+      "license_file": {
+        "local": "fonts/notosanssc/OFL.txt",
+        "bytes": 4388,
+        "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+        "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanssc/OFL.txt"
+      },
+      "glyphs": 31036,
+      "fsType": 0
+    }
+  ],
+  "total_bytes": 36753939
+}

@@ -275,7 +275,11 @@ def check_pages():
     assert rep('viewer-report')['pictures']==36
     parts,ruler=rep('part-index'),rep('ruler-check')
     assert parts['components']==ruler['parts']==293 and parts['zones']==14
-    assert parts['faces']==ruler['faces']==2551401 and parts['corners']==parts['faces']*3
+    from font_paths import OPEN
+    expected=2571039 if OPEN else 2551401
+    assert parts['faces']==ruler['faces']==expected and parts['corners']==parts['faces']*3
+    survey=rep('august-sightline')
+    assert survey['fit']['count']==24 and survey['residence']['count']==6 and survey['third_roof_unit']['centre_occluded']
     ground=rep('ground-check')
     assert ground['campus_npz_sha256']==hash_file(root/'work/campus.npz')
     assert ground['blend_sha256']==hash_file(root/'model/HZ2_Binjiang.blend')

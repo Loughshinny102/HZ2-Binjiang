@@ -1,0 +1,50 @@
+{
+  "profile": "OFL",
+  "files_match": {
+    "work/campus.npz": "1e855b0fdd54916360fc07969cb5ed429290eab3a0fe509495d76a6f7e372339",
+    "work/campus.json": "11df651b9f0943f8c3a60d9c34f29737af2adc198fe6eb5db2cd190a14e8f902",
+    "work/plants.npz": "64080a130752bf6ed398eb55249dc8dd5e19ece9ef03cf47fb28ff8653207c7b",
+    "work/saplings.npz": "4e1ac60c54ef7b109a4186fdb1317cc466d7ce9d967563d1a0b0cea38daf4dcf",
+    "assets/gate_outlines.json": "49c99519fbaad1233455530d3a01811a8ce429778277e951b7ada771a164e178",
+    "assets/cameras.json": "472528a983d76178ffda80a83d3c8c56e9f5ca86d31c6a954c805996078e414c",
+    "evidence/sports-check.json": "0b2f2e6d5e8e28ab741051b512c3e56279d0964463142fbf6b3af22b29092aa5",
+    "evidence/august-sightline.json": "e5f08f18c64f9f68437b212d6a56038f729a38eed4049f0d75883145cece9857",
+    "evidence/footprints.csv": "9883c71c0dd8395b8332c35027a4bde38f09eba598dffdbee1705e93bcc2281c"
+  },
+  "objects": 21892,
+  "materials": 205,
+  "lights": 514,
+  "presets": 61,
+  "packed_images": 77,
+  "triangles": 2571039,
+  "zones": 14,
+  "components": 293,
+  "glb_validated": true,
+  "all_other_native_fields_equal": true,
+  "native_report_differences": [
+    "model_polygons"
+  ],
+  "site_camera_delta": 2.842170943040401e-14,
+  "screenshots": 11,
+  "inspected_bytes": 1152344375,
+  "verified_assets": {
+    "HZ2_Binjiang.blend": {
+      "sha256": "aa7596a02dc0772df86bcb9d183bde0978fb82777343ba59af54ee5b93b867d3",
+      "size": 502207316
+    },
+    "HZ2_Binjiang.glb": {
+      "sha256": "7ea7dcc91b6ec1ba413b79d1dfe0216856ca02414e38e34751a78632baecb6eb",
+      "size": 194148648
+    }
+  },
+  "render_plants": 10366,
+  "tested": "Blender 5.3.1, CPython 3.13, Windows x64, HZ2_FONT_PROFILE=open",
+  "explanation": "The two font profiles were built in separate directories. The campus mesh before typesetting, camera table, vegetation, inscription and sports geometry checks match the production build. Glyph contours account for the changed face count. The 77 packed image hashes agree.",
+  "proof_layout": {
+    "renderer": "Poppler",
+    "internal_links": 441,
+    "external_links": 60,
+    "span_conflicts": 0,
+    "proof_pages": 28
+  }
+}

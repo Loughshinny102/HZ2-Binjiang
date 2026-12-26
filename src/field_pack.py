@@ -12,6 +12,9 @@ from PIL import Image
 def sha(p):
     with p.open('rb')as fp:return hashlib.file_digest(fp,'sha256').hexdigest()
 def build(dst):
+    # A field-only build has no complete catalogue. Apply the same public
+    # stamps as publish_images.build without touching the image data.
+    from publish_images import publish
     top='HZ2_Field_4K/'
     src=ROOT/'docs'/'field'/'index.html'
     html=src.read_text('utf8')
@@ -29,6 +32,7 @@ def build(dst):
             if not d[t]:continue
             assert d[t]=='./'+sub+'/'+k+('.png'if t=='lines'else'.webp')
             path=ROOT/('drawings/site'if t=='lines'else 'renders/'+sub)/(k+'.png')
+            if t!='lines':publish(path,sub,k)
             with Image.open(path)as im:
                 assert im.size==dimensions(k,3840) and im.format=='PNG'
                 if t!='lines':assert im.text.get('File')=='model/HZ2_Binjiang.blend'
@@ -41,8 +45,13 @@ def build(dst):
               'LICENSES/CC-BY-4.0.txt','LICENSES/CC0-1.0.txt','LICENSES/ODbL-1.0.txt','LICENSES/AGPL-3.0-or-later.txt'):
         files[n]=ROOT/n
     for n in ('quickview.py','quickview.js','quickview.html','quickview.css','web_studies.py','field_pack.py','site_compare.py',
-              'site.html','site.js','site.css','site_angles.py','site_pose.py','site_edges.py','webicons.py','webdev/package.json','webdev/package-lock.json'):
+              'site.html','site.js','site.css','site_angles.py','site_pose.py','site_edges.py','webicons.py',
+              'cloud_light.py','publish_images.py','check_outputs.py','daylight.js','preview.html','osmdata.py',
+              'rebuild.py','font_paths.py','produce.py','webdev/package.json','webdev/package-lock.json'):
         files['src/'+n]=ROOT/'src'/n
+    for n in ('context.osm','framing.json','places.json','panorama.json','cameras.json','editions.json','production.json',
+              'sky/azure.jpg','sky/blue.jpg','sky/embers.jpg','sky/gold.jpg','sky/sky.jpg','sky/wet.jpg'):
+        files['assets/'+n]=ROOT/'assets'/n
     short='''# 杭州二中 · 近景对照
 
 - 打开 index.html 旋转浏览校园。打开 field/index.html 看 10 个近景，均可在离线状态下使用。
@@ -50,7 +59,8 @@ def build(dst):
 - 在对照页拖入自己拍的照片，移动分界线或调节透明度。照片只在浏览器内存中使用，刷新后清除。
 - 点击旋转模型可以从当前方向进入三维视图。浏览器会按窗口比例调整视场和地平线。
 - 这里的 PNG 全部由模型渲染，未附校内私人原照。各建筑年代不一，局部高度、植物和材质有估算。
-- 文件夹附主要页面的源文件。依赖、建模输入与完整复建程序见 https://github.com/Loughshinny102/HZ2-Binjiang 。许可见 LICENSES.md。
+- 包内附速览程序及所需的小型资源。需重建速览时，安装 requirements.txt 所列依赖，将单独发布的 GLB 放在 model/HZ2_Binjiang.glb，先执行 python src/rebuild.py webdeps，再运行 python src/quickview.py。
+- 近景和原始建模的完整源码、输入及说明见 https://github.com/Loughshinny102/HZ2-Binjiang 。按本包所在 Release 标签选择对应版本。许可见 LICENSES.md。
 '''
     generated={'field/index.html':html.encode(),'README.md':short.encode()}
     dst.parent.mkdir(exist_ok=True,parents=True)

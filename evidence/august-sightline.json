@@ -1,0 +1,562 @@
+{
+ "article": "https://ori.hangzhou.com.cn/ornews/content/2026-08/25/content_9289254.htm",
+ "image": "https://ori.hangzhou.com.cn/ornews/images/2026-08/25/22a23f5f-8a4d-4515-8ea7-b77a97608d73.png",
+ "published": "2026-08-25",
+ "size_px": [
+  809,
+  607
+ ],
+ "method": "Fixed intrinsics centre, square pixels. Elevation and roll priors 1.65 ± 0.55 m and 0 ± 1.52 degrees. Twelve bands on one elevation constrain the camera. The residence never enters the fit.",
+ "limits": "Date is the publication date. The pose is not unique in survey terms. People occlude the ground. This check cannot determine the presence of a shed or the number of roof housings.",
+ "pose": {
+  "east_m": 210.3752068,
+  "north_m": 149.5651948,
+  "height_m": 1.5333302,
+  "yaw_deg": -58.933956,
+  "pitch_deg": -2.4296562,
+  "roll_deg": 0.7980153,
+  "f_px": 767.3267141
+ },
+ "fit": {
+  "count": 24,
+  "rmse_px": 0.873,
+  "median_px": 0.725,
+  "max_px": 1.6,
+  "points": [
+   {
+    "key": "band-1-1-L",
+    "xyz_m": [
+     129.9462,
+     197.9724,
+     13.787
+    ],
+    "observed_px": [
+     406,
+     170
+    ],
+    "projected_px": [
+     406.037,
+     170.048
+    ],
+    "error_px": 0.06
+   },
+   {
+    "key": "band-1-1-R",
+    "xyz_m": [
+     135.7641,
+     197.9978,
+     13.787
+    ],
+    "observed_px": [
+     432,
+     165
+    ],
+    "projected_px": [
+     432.373,
+     164.74
+    ],
+    "error_px": 0.454
+   },
+   {
+    "key": "band-1-2-L",
+    "xyz_m": [
+     137.727,
+     198.0064,
+     13.787
+    ],
+    "observed_px": [
+     442,
+     163
+    ],
+    "projected_px": [
+     441.939,
+     162.812
+    ],
+    "error_px": 0.198
+   },
+   {
+    "key": "band-1-2-R",
+    "xyz_m": [
+     143.5449,
+     198.0318,
+     13.787
+    ],
+    "observed_px": [
+     473,
+     157
+    ],
+    "projected_px": [
+     472.599,
+     156.632
+    ],
+    "error_px": 0.544
+   },
+   {
+    "key": "band-1-3-L",
+    "xyz_m": [
+     145.5077,
+     198.0403,
+     13.787
+    ],
+    "observed_px": [
+     483,
+     154
+    ],
+    "projected_px": [
+     483.802,
+     154.374
+    ],
+    "error_px": 0.885
+   },
+   {
+    "key": "band-1-3-R",
+    "xyz_m": [
+     151.3257,
+     198.0657,
+     13.787
+    ],
+    "observed_px": [
+     520,
+     148
+    ],
+    "projected_px": [
+     519.949,
+     147.088
+    ],
+    "error_px": 0.913
+   },
+   {
+    "key": "band-1-4-L",
+    "xyz_m": [
+     153.2885,
+     198.0743,
+     13.787
+    ],
+    "observed_px": [
+     533,
+     144
+    ],
+    "projected_px": [
+     533.248,
+     144.407
+    ],
+    "error_px": 0.477
+   },
+   {
+    "key": "band-1-4-R",
+    "xyz_m": [
+     159.1064,
+     198.0997,
+     13.787
+    ],
+    "observed_px": [
+     576,
+     136
+    ],
+    "projected_px": [
+     576.495,
+     135.69
+    ],
+    "error_px": 0.584
+   },
+   {
+    "key": "band-1-5-L",
+    "xyz_m": [
+     161.0693,
+     198.1082,
+     13.787
+    ],
+    "observed_px": [
+     593,
+     131
+    ],
+    "projected_px": [
+     592.539,
+     132.457
+    ],
+    "error_px": 1.528
+   },
+   {
+    "key": "band-1-5-R",
+    "xyz_m": [
+     166.8872,
+     198.1336,
+     13.787
+    ],
+    "observed_px": [
+     645,
+     121
+    ],
+    "projected_px": [
+     645.208,
+     121.841
+    ],
+    "error_px": 0.866
+   },
+   {
+    "key": "band-2-1-L",
+    "xyz_m": [
+     129.9462,
+     197.9724,
+     21.257
+    ],
+    "observed_px": [
+     407,
+     108
+    ],
+    "projected_px": [
+     406.9,
+     107.989
+    ],
+    "error_px": 0.1
+   },
+   {
+    "key": "band-2-1-R",
+    "xyz_m": [
+     135.7641,
+     197.9978,
+     21.257
+    ],
+    "observed_px": [
+     433,
+     100
+    ],
+    "projected_px": [
+     433.379,
+     99.159
+    ],
+    "error_px": 0.922
+   },
+   {
+    "key": "band-2-2-L",
+    "xyz_m": [
+     137.727,
+     198.0064,
+     21.257
+    ],
+    "observed_px": [
+     443,
+     95
+    ],
+    "projected_px": [
+     443.0,
+     95.951
+    ],
+    "error_px": 0.951
+   },
+   {
+    "key": "band-2-2-R",
+    "xyz_m": [
+     143.5449,
+     198.0318,
+     21.257
+    ],
+    "observed_px": [
+     474,
+     87
+    ],
+    "projected_px": [
+     473.845,
+     85.666
+    ],
+    "error_px": 1.343
+   },
+   {
+    "key": "band-2-3-L",
+    "xyz_m": [
+     145.5077,
+     198.0403,
+     21.257
+    ],
+    "observed_px": [
+     485,
+     81
+    ],
+    "projected_px": [
+     485.119,
+     81.906
+    ],
+    "error_px": 0.914
+   },
+   {
+    "key": "band-2-3-R",
+    "xyz_m": [
+     151.3257,
+     198.0657,
+     21.257
+    ],
+    "observed_px": [
+     522,
+     71
+    ],
+    "projected_px": [
+     521.506,
+     69.772
+    ],
+    "error_px": 1.323
+   },
+   {
+    "key": "band-2-4-L",
+    "xyz_m": [
+     153.2885,
+     198.0743,
+     21.257
+    ],
+    "observed_px": [
+     535,
+     65
+    ],
+    "projected_px": [
+     534.898,
+     65.307
+    ],
+    "error_px": 0.323
+   },
+   {
+    "key": "band-2-4-R",
+    "xyz_m": [
+     159.1064,
+     198.0997,
+     21.257
+    ],
+    "observed_px": [
+     578,
+     52
+    ],
+    "projected_px": [
+     578.467,
+     50.778
+    ],
+    "error_px": 1.309
+   },
+   {
+    "key": "band-2-5-L",
+    "xyz_m": [
+     161.0693,
+     198.1082,
+     21.257
+    ],
+    "observed_px": [
+     595,
+     45
+    ],
+    "projected_px": [
+     594.637,
+     45.386
+    ],
+    "error_px": 0.53
+   },
+   {
+    "key": "band-2-5-R",
+    "xyz_m": [
+     166.8872,
+     198.1336,
+     21.257
+    ],
+    "observed_px": [
+     648,
+     28
+    ],
+    "projected_px": [
+     647.747,
+     27.675
+    ],
+    "error_px": 0.411
+   },
+   {
+    "key": "band-3-1-L",
+    "xyz_m": [
+     129.9462,
+     197.9724,
+     28.727
+    ],
+    "observed_px": [
+     408,
+     45
+    ],
+    "projected_px": [
+     407.769,
+     45.506
+    ],
+    "error_px": 0.556
+   },
+   {
+    "key": "band-3-1-R",
+    "xyz_m": [
+     135.7641,
+     197.9978,
+     28.727
+    ],
+    "observed_px": [
+     435,
+     34
+    ],
+    "projected_px": [
+     434.393,
+     33.105
+    ],
+    "error_px": 1.081
+   },
+   {
+    "key": "band-3-2-L",
+    "xyz_m": [
+     137.727,
+     198.0064,
+     28.727
+    ],
+    "observed_px": [
+     444,
+     27
+    ],
+    "projected_px": [
+     444.069,
+     28.598
+    ],
+    "error_px": 1.6
+   },
+   {
+    "key": "band-3-2-R",
+    "xyz_m": [
+     143.5449,
+     198.0318,
+     28.727
+    ],
+    "observed_px": [
+     475,
+     14
+    ],
+    "projected_px": [
+     475.1,
+     14.145
+    ],
+    "error_px": 0.176
+   }
+  ]
+ },
+ "residence": {
+  "count": 6,
+  "rmse_px": 7.263,
+  "median_px": 6.242,
+  "max_px": 12.461,
+  "points": [
+   {
+    "key": "parapet-SE",
+    "xyz_m": [
+     106.75,
+     178.2,
+     18.65
+    ],
+    "observed_px": [
+     195,
+     138
+    ],
+    "projected_px": [
+     190.532,
+     139.968
+    ],
+    "error_px": 4.882
+   },
+   {
+    "key": "stair-SE",
+    "xyz_m": [
+     99.305,
+     178.326,
+     21.477
+    ],
+    "observed_px": [
+     183,
+     126.5
+    ],
+    "projected_px": [
+     176.957,
+     127.279
+    ],
+    "error_px": 6.093
+   },
+   {
+    "key": "stair-SW",
+    "xyz_m": [
+     93.597,
+     178.326,
+     21.477
+    ],
+    "observed_px": [
+     173.8,
+     131.5
+    ],
+    "projected_px": [
+     166.896,
+     133.163
+    ],
+    "error_px": 7.102
+   },
+   {
+    "key": "stair-NE",
+    "xyz_m": [
+     99.305,
+     182.928,
+     21.477
+    ],
+    "observed_px": [
+     206.5,
+     129
+    ],
+    "projected_px": [
+     208.96,
+     130.717
+    ],
+    "error_px": 3.0
+   },
+   {
+    "key": "plant-1",
+    "xyz_m": [
+     102.0,
+     185.28,
+     20.072
+    ],
+    "observed_px": [
+     236,
+     136
+    ],
+    "projected_px": [
+     230.659,
+     139.508
+    ],
+    "error_px": 6.39
+   },
+   {
+    "key": "plant-2",
+    "xyz_m": [
+     102.0,
+     198.12,
+     20.072
+    ],
+    "observed_px": [
+     325,
+     146.3
+    ],
+    "projected_px": [
+     312.648,
+     147.95
+    ],
+    "error_px": 12.461
+   }
+  ]
+ },
+ "omit_one_band_range_px": [
+  6.855,
+  7.735
+ ],
+ "third_roof_unit": {
+  "centre_px": [
+   389.41,
+   155.85
+  ],
+  "heqin_local_hit_m": [
+   -25.205,
+   0.0,
+   16.445
+  ],
+  "centre_occluded": true
+ }
+}

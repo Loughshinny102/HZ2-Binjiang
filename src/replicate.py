@@ -7,7 +7,7 @@ import os,sys,argparse,shutil,subprocess,json,hashlib,re
 ROOT=Path(__file__).resolve().parents[1]
 def inventory(folder):
     files={}
-    for pattern in ('src/**/*','assets/**/*','requirements.txt','references/gate2025.jpg'):
+    for pattern in ('src/**/*','assets/**/*','requirements.txt','references/gate2025.jpg','fonts/**/*','font-sources.json'):
         for f in sorted(folder.glob(pattern)):
             if not f.is_file() or f.suffix=='.pyc' or '__pycache__' in f.parts:continue
             with f.open('rb')as fp:
@@ -19,6 +19,8 @@ def prepare(dst):
     if shutil.disk_usage(dst).free<3*1024**3:raise OSError('Allow 3 GiB for the second local copy')
     shutil.copytree(ROOT/'src',dst/'src',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     shutil.copytree(ROOT/'assets',dst/'assets')
+    shutil.copytree(ROOT/'fonts',dst/'fonts')
+    shutil.copy2(ROOT/'font-sources.json',dst/'font-sources.json')
     (dst/'references').mkdir()
     shutil.copy2(ROOT/'references/gate2025.jpg',dst/'references/gate2025.jpg')
     shutil.copy2(ROOT/'requirements.txt',dst/'requirements.txt')
@@ -35,6 +37,8 @@ def execute(other):
     env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1')
     if (other/'work/geo_deps').is_dir():
         env['PYTHONPATH']=str(other/'work/geo_deps')
+    if env.get('HZ2_FONT_PROFILE','').strip().lower()=='open':
+        subprocess.run([sys.executable,'-B','src/open_fonts.py'],cwd=other,env=env,check=True)
     subprocess.run([sys.executable,'-B','src/rebuild.py','geometry','native','glb'],cwd=other,env=env,check=True)
     subprocess.run([sys.executable,'-B','src/compare_builds.py',str(other)],cwd=ROOT,env=env,check=True)
     checks=json.loads((ROOT/'evidence/rebuild.json').read_text('utf8'))

@@ -8,6 +8,7 @@
 /output/
 /evidence/*
 !/evidence/open-model.json
+!/evidence/august-sightline.json
 /assets/gate_outlines.json
 /assets/atlas-samples.json
 /打开校园.html

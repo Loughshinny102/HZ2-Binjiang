@@ -16,31 +16,33 @@ def center(z):
 def geo(i,j,z):
     lon=i/(2**z)*360-180;lat=math.degrees(math.atan(math.sinh(math.pi*(1-2*j/2**z))))
     return xy(lon,lat)
+def tile_set(manifest, kind='', *,download=False):
+    """Use the precise dated tile URLs. Never overwrite the packaged map
+    with an empty scene when original tiles are absent from a fresh clone."""
+    import re
+    records=[]
+    for name,url in json.loads(manifest.read_bytes()).items():
+        if not name.startswith(kind):continue
+        if not re.fullmatch(r'(?:OFM|Basin)_\d+_\d+\.pbf|Terrain_\d+_\d+\.png',name):
+            raise ValueError(name)
+        records.append((src/name,url))
+    if not records:raise ValueError('Empty tile set '+kind)
+    if download:pool(records,3)
+    missing=[path.name for path,url in records if not path.is_file() or not path.stat().st_size]
+    if missing:
+        raise FileNotFoundError(f'{len(missing)} optional tiles absent. Use the download argument in a separate copy if re-sampling. The included processed assets need no network connection.')
+    return [path for path,url in records]
 def prep():
-    records=[];x,y=center(14)
-    tpl=json.load(open(root/'work/ofm.json'))['tiles'][0]
-    for i in range(x-1,x+2):
-        for j in range(y-1,y+2):
-            records.append((src/f'OFM_{i}_{j}.pbf',tpl.format(z=14,x=i,y=j)))
-    x,y=center(12)
-    for i in range(x-1,x+2):
-        for j in range(y-1,y+2):
-            records.append((src/f'Basin_{i}_{j}.pbf',tpl.format(z=12,x=i,y=j)))
-    x,y=center(11)
-    for i in range(x-1,x+2):
-        for j in range(y-1,y+2):
-            records.append((src/f'Terrain_{i}_{j}.png',f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/{i}/{j}.png'))
-    pool(records,4)
-    (src/'sources.json').write_text(json.dumps({k.name:v for k,v in records},indent=1),'utf8')
+    tile_set(src/'sources.json',download=True)
 def convert():
+    dem_files=tile_set(src/'sources.json','Terrain_')
     region=rect=box(-1900,-1800,1960,2060)
     bld=[];rw=[];waters=[];woods=[]
     def polywalk(g):
         if g.geom_type=='Polygon':yield g
         elif hasattr(g,'geoms'):
             for p in g.geoms:yield from polywalk(p)
-    for p in sorted(src.glob('OFM*.pbf')):
-        if p.name not in json.loads((src/'sources.json').read_text('utf8')):continue
+    for p in sorted(tile_set(src/'sources.json','OFM_')):
         _,X,Y=p.stem.split('_');X=int(X);Y=int(Y)
         extent=box(*geo(X,Y,14),*geo(X+1,Y+1,14))
         d=mapbox_vector_tile.decode(p.read_bytes(),default_options={'y_coord_down':True})
@@ -75,7 +77,7 @@ def convert():
     (root/'assets/environment.json').write_text(json.dumps({'buildings':bld,'roads':rw,'water':mapping(water),'wood':mapping(wood)},separators=(',',':')),'utf8')
     x,y=center(11)
     tiles=[]
-    for p in src.glob('Terrain_*.png'):
+    for p in dem_files:
         _,X,Y=p.stem.split('_');X=int(X);Y=int(Y)
         data=np.asarray(Image.open(p),dtype=float)
         h=data[:,:,0]*256+data[:,:,1]+data[:,:,2]/256-32768
@@ -92,7 +94,7 @@ def convert():
     np.savez_compressed(root/'assets/terrain.npz',x=xs,y=ys,z=z)
 def broader():
     waters=[];woods=[];roads=[]
-    for p in sorted(src.glob('Basin*.pbf')):
+    for p in sorted(tile_set(src/'sources.json','Basin_')):
         _,X,Y=p.stem.split('_');X=int(X);Y=int(Y)
         region=box(*geo(X,Y,12),*geo(X+1,Y+1,12)).intersection(box(-10200,-10200,10200,10200))
         d=mapbox_vector_tile.decode(p.read_bytes(),default_options={'y_coord_down':True})

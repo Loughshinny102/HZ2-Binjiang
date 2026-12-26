@@ -15,7 +15,7 @@ for path in ('work/campus.npz','work/campus.json','work/plants.npz','work/saplin
              'evidence/campus-flight.json','evidence/west-flight.json','evidence/西区屋面投影.csv','evidence/foliage.json','work/canopy.gz','work/instanced.glb','work/plants.json',
              'work/saplings.json','work/glyphs.json','work/tree-probes.json','work/tree_validation.json',
              'work/window-field.gz','work/interiors.webp','evidence/window-field.json','work/part-index.json','evidence/part-index.json',
-             'evidence/sports-check.json','evidence/pool-curve.json','evidence/timing-fit.json','evidence/site-cameras.json','evidence/north-silhouette.json','evidence/roof-grid.json','evidence/sky-lights.json','evidence/reading.json','evidence/屋面高度对照.csv','evidence/instancing.json'):
+             'evidence/sports-check.json','evidence/pool-curve.json','evidence/timing-fit.json','evidence/august-sightline.json','evidence/site-cameras.json','evidence/north-silhouette.json','evidence/roof-grid.json','evidence/sky-lights.json','evidence/reading.json','evidence/屋面高度对照.csv','evidence/instancing.json'):
     x,y=digest(root/path),digest(other/path)
     same[path]={'sha256':x,'equal':x==y}
     print(path,x==y)
