@@ -39,7 +39,7 @@
 ```powershell
 git clone https://github.com/Loughshinny102/HZ2-Binjiang.git
 Set-Location HZ2-Binjiang
-py -3.13 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -B src/rebuild.py environment
@@ -47,7 +47,7 @@ python -B src/rebuild.py webdeps
 python -B src/rebuild.py geometry native glb
 ```
 
-如果 Blender 不在默认位置，使用 `--blender` 指定可执行文件。字体文件名见 [font_paths.py](src/font_paths.py)，可设置环境变量 `HZ2_FONT_DIR`。默认沿用随仓库提供的窗景 EXR。重建会更新部分派生资源，已有模型受覆盖保护。
+如果 Blender 不在默认位置，使用 `--blender` 指定可执行文件。字体文件名见 [font_paths.py](src/font_paths.py)，可设置环境变量 `HZ2_FONT_DIR`。默认沿用随仓库提供的窗景 EXR。几何构建会从附带的 CC0 照片与石板四角标定重新生成南门石刻，不需要额外的照片或书法文件。重建会更新部分派生资源，已有模型受覆盖保护。
 
 | 需要的结果 | 在前一步成功后执行 |
 | --- | --- |

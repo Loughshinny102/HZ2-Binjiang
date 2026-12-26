@@ -61,7 +61,7 @@ def blender(name,*args):
 
 def base():
     # Reconstruct the gate in context from the CC0 photograph.
-    if not (ROOT/'assets/gate_outlines.json').is_file():py('lettering')
+    py('lettering')
     py('build')
     d=json.loads((W/'campus.json').read_text('utf8'))
     table=[q for q in d['cameras'] if q['key'] in PROD['keep']]

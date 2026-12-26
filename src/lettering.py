@@ -4,12 +4,13 @@ from geom import *
 H=2.84;W=4.34;RAKE=.116;COURSE=.778
 def recover():
     import cv2
-    from fit_entry import views,aligned,projection,points,adopted
-    q=points(adopted)
-    v=views[0]
-    keys=['topl','topr','liner','linel']
-    cam=aligned()[0]
-    src=projection(cam,v,[q[k] for k in keys])
+    # Frozen calibration for this CC0 photo, on its 1280 x 960 review plane.
+    # These are the two top corners of the stone and the two ends of its
+    # second horizontal joint, clockwise from the upper left. The reference
+    # quadrilateral was recovered from the original panel registration.
+    # Keep it independent of subsequent multi-view camera refinements.
+    src=[[327.821777,509.982422],[1027.820923,523.396057],
+         [1039.260010,647.344910],[318.823303,646.469177]]
     M=cv2.getPerspectiveTransform(np.float32(src),np.float32([[-W,H],[W,H],[W,H-2*COURSE],[-W,H-2*COURSE]]))
     im=cv2.imdecode(np.fromfile(ROOT/'references/gate2025.jpg',dtype=np.uint8),1)
     s=im.shape[1]/1280.
