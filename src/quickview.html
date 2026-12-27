@@ -8,11 +8,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>杭州二中 · 滨江校区 ｜ 三维速览</title>
-<style>__STYLE__</style>
+<style>__STROLL__
+__STYLE__</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
 __MARK__
+__FOOT_SYMBOLS__
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m7 1-1.5 1.5M22 12h-2m-1 7-1.5-1.5M12 22v-2m-7-1 1.5-1.5M2 12h2m1-7 1.5 1.5"/></symbol>
 <symbol id="sunset" viewBox="0 0 24 24"><path d="M2 17h20M8 21h8M7 14a5 5 0 1 1 10 0M12 3v2m8.1 1-1.5 1.5M22 13h-2M2 13h2M4 6l1.5 1.5"/></symbol>
 <symbol id="note" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11.8 7.8h.4M12 11.5V17"/></symbol>
@@ -29,10 +31,14 @@ __MARK__
 <header class="bar">
   <button id="home" class="brand glass" title="回到全校鸟瞰（R）">
     <svg class="seal"><use href="#mark"/></svg>
-    <span>杭州二中<span class="split">·</span>滨江校区<small>三维速览<span>BINJIANG CAMPUS</span></small></span>
+    <span>杭州二中<span class="split">·</span><span class="school">滨江校区</span><small>三维速览<span>BINJIANG CAMPUS</span></small></span>
   </button>
   <div class="actions">
     <a class="repo glass" href="https://github.com/Loughshinny102/HZ2-Binjiang" target="_blank" rel="noopener noreferrer" title="GitHub 源码与下载">GitHub <span aria-hidden="true">↗</span></a>
+    <a id="walk" class="glass" href="https://loughshinny102.github.io/HZ2-Binjiang/walk/#skywalk" data-walk-local="" target="_blank" rel="noopener noreferrer" aria-label="360° 全景（在线，在新标签页打开）" title="在线查看 360° 全景">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7V4q6 2.7 12 0v3M6 15v4q6-2.7 12 0v-4"/><path d="M3.8 9.1C.6 11.8 3.2 14 12 14s11.4-2.2 8.2-4.9M12.5 11.7l2.3 2.2-2.3 2.4"/></svg>
+      <span>360° 全景</span>
+    </a>
     <div class="modes glass" aria-label="光照" role="group">
       <button type="button" id="day" aria-label="晴日" aria-pressed="true" title="晴日"><svg><use href="#sun"/></svg><span>晴日</span></button>
       <button type="button" id="gold" aria-label="夕照" aria-pressed="false" title="夕照"><svg><use href="#sunset"/></svg><span>夕照</span></button>
@@ -44,7 +50,7 @@ __MARK__
   </div>
 </header>
 <aside id="rail">
-  <button id="compass" class="glass" title="正北俯视（N）" aria-label="正北俯视">
+  <button id="compass" class="glass" title="正射总图（N）" aria-label="正射总图">
     <svg id="needle" viewBox="0 0 42 42" aria-hidden="true">
       <path fill="currentColor" stroke="none" d="M18 10V3h1.5l3.1 4.6V3H24v7h-1.4L19.4 5.4V10z"/>
       <path fill="var(--brick)" stroke="none" d="M21 12 14.7 26.6 21 24l6.3 2.6z"/>
@@ -64,6 +70,8 @@ __MARK__
     <label><input type="checkbox" checked id="shade">日照阴影</label>
   </div>
 </aside>
+__FOOT_HUD__
+<div id="footToast" class="glass" role="status" hidden></div>
 <div id="dock">
   <section class="legend glass" aria-live="polite">
     <span id="number">01</span>
@@ -73,16 +81,18 @@ __MARK__
   </section>
   <nav class="glass" id="stops" aria-label="校园地标"></nav>
 </div>
-<div id="footer"><span>WASD 移动　Shift 加速　拖动旋转　双击聚焦</span><span>© OpenStreetMap contributors · ODbL</span></div>
+<div id="footer"><span>WASD 移动　F 步行　Shift 加速　拖动旋转</span><span>© OpenStreetMap contributors · ODbL</span></div>
 <dialog id="about">
   <div class="top"><h2>三维速览</h2><button class="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
   <p>这是杭州二中滨江校区的独立室外复原。按地标切换视角，再点取景栏右侧的按钮，从另一侧观察同一区域。</p>
-  <p>按 W 沿视野前方移动，S 后退，A 向左、D 向右平移。按住 Shift 加速。拖动旋转，滚轮缩放，右键拖动平移。手机上双指缩放或平移。双击建筑聚焦，按数字键 1 至 8 选地标，按 R 回全校，按 N 朝北俯视。</p>
+  <p>按 W 沿视野前方移动，S 后退，A 向左、D 向右平移。按住 Shift 加速。在正射总图中，W 向画面上方平移。拖动旋转，滚轮缩放，右键拖动平移。手机上双指缩放或平移。双击建筑聚焦，按数字键 1 至 8 选地标，按 R 回全校，按 N 看正北总图。总图中拖动和缩放都保持平行投影，选择地标即可回到透视视角。</p>
+  <p>按 F 落到附近地面，再按 F 或 Esc 返回之前的取景。在步行模式下，拖动环顾，W 沿面朝方向行走，A、D 侧移，S 后退。也可以用方向键或屏幕摇杆。点小地图可选 25 个起点。步行范围由模型估算。</p>
+  <p id="walkNote">点击「360° 全景」在新标签页查看对应地点，支持日间和暮色。单文件版的全景需要联网。</p>
   <h3>范围与精度</h3>
   <p>主看台与风雨球场分别建模。游泳馆旁旧影像中的临时棚已移除。西区按改造前的校舍表现。楼高、隐蔽立面与绿化含估算，实时光影为示意。模型不供测绘或施工使用。</p>
   <p id="statistics"></p>
   <h3>来源与授权</h3>
-  <p class="links"><a id="fieldMore" href="./field/" target="_blank" rel="noopener noreferrer">场地对照 ↗</a><a href="https://github.com/Loughshinny102/HZ2-Binjiang" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a><a href="https://github.com/Loughshinny102/HZ2-Binjiang/releases" target="_blank" rel="noopener noreferrer">模型与成片下载 ↗</a></p>
+  <p class="links"><a id="albumMore" href="https://loughshinny102.github.io/HZ2-Binjiang/album/" target="_blank" rel="noopener noreferrer">渲染图册 ↗</a><a id="fieldMore" href="./field/" target="_blank" rel="noopener noreferrer">场地对照 ↗</a><a href="https://github.com/Loughshinny102/HZ2-Binjiang" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a><a href="https://github.com/Loughshinny102/HZ2-Binjiang/releases" target="_blank" rel="noopener noreferrer">模型与成片下载 ↗</a></p>
   <p class="notice">独立复原项目 HZ2-Binjiang。原创模型适用 CC BY 4.0，浏览器代码适用 GPL-3.0-or-later。地名、题字和标识用于辨识，相关权利归原权利人。</p>
   <p class="notice">OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · Overture Maps Foundation / ODbL 1.0。材质与天空来自 Poly Haven / CC0。南门参考照片由 Huandy618 摄于 2025 年 / CC0。</p>
   <details><summary>Three.js · MIT 许可及数据出处</summary><pre id="thirdParty">__NOTICE__
@@ -102,15 +112,21 @@ https://www.gnu.org/licenses/gpl-3.0.html</pre></details>
   <div class="foot"><output id="hint" role="status"></output><button id="go">读取</button><button id="copy">复制</button></div>
 </dialog>
 <div id="loadScreen" role="status">
-  <svg class="seal"><use href="#mark"/></svg>
-  <h2>杭州二中 · 滨江校区</h2>
-  <progress id="progress" max="100"></progress>
-  <p id="loading">正在读取三维模型，首次打开约需载入 __SIZE__ MB</p>
-  <span class="shortcuts">WASD 移动　拖动旋转　滚轮或双指缩放</span>
-  <p id="loadSupport" hidden>也可前往 GitHub 获取标准 GLB 文件。</p>
-  <a href="https://github.com/Loughshinny102/HZ2-Binjiang" target="_blank" rel="noopener noreferrer">GitHub 源码与下载 ↗</a>
-  <noscript>请启用浏览器 JavaScript 和硬件加速后重新打开。</noscript>
+  <img class="arrival" width="1680" height="945" alt="" src="data:image/jpeg;base64,__ARRIVAL__" fetchpriority="high">
+  <div class="welcome">
+    <div class="openingName"><svg class="seal"><use href="#mark"/></svg><h2>杭州二中 · 滨江校区</h2></div>
+    <progress id="progress" aria-label="三维模型读取进度" value="0" max="100"></progress>
+    <p id="loading">正在读取三维模型，首次打开约需载入 __SIZE__ MB</p>
+    <span class="shortcuts">WASD 移动　拖动旋转　滚轮或双指缩放</span>
+    <p id="loadSupport" hidden>也可直接查看图册，或从 GitHub 下载 GLB。</p>
+    <nav aria-label="浏览其他版本"><a id="arrivalAlbum" href="https://loughshinny102.github.io/HZ2-Binjiang/album/" target="_blank" rel="noopener noreferrer">渲染图册 ↗</a>
+    <a href="https://loughshinny102.github.io/HZ2-Binjiang/walk/#skywalk" target="_blank" rel="noopener noreferrer">360° 全景 ↗</a>
+    <a href="https://github.com/Loughshinny102/HZ2-Binjiang" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+    <noscript>请启用浏览器 JavaScript 和硬件加速后重新打开。</noscript>
+  </div>
 </div>
+<script type="application/json" id="groundData">__GROUND_DATA__</script>
+<script type="application/octet-stream" id="walkBinary">__GROUND_GRID__</script>
 <script type="application/json" id="locations">__LOCATIONS__</script>
 __BINARY__
 <script>__CODE__</script>

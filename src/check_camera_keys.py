@@ -25,6 +25,14 @@ def dot(a,b):
     return sum(x*y for x,y in zip(a,b))
 
 
+def centre_ray(m):
+    # The centre pixel lies on the intersection of the two zero clip
+    # planes, including any lens shift or UI framing offset.
+    a=[m[i] for i in (1,5,9)]
+    b=[m[i] for i in (0,4,8)]
+    return unit([a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]])
+
+
 def run(args):
     base='HZ2_Binjiang.html' if args.full else 'HZ2_Explore.html'
     file=args.viewer or ROOT/'preview'/base
@@ -81,7 +89,8 @@ def run(args):
             line=unit(diff(before[1],before[0]))
             right=unit([-line[2],0,line[0]])
             a,d={'w':(1,0),'s':(-1,0),'d':(0,1),'a':(0,-1),'wd':(1,1)}[key]
-            expected=desired or unit([u*a+v*d for u,v in zip(line,right)])
+            front=line if args.full else centre_ray(json.loads(world.get_attribute('data-clip')))
+            expected=desired or unit([u*a+v*d for u,v in zip(front,right)])
             if len(key)==1:
                 p.keyboard.press(key)
             else:
@@ -100,13 +109,27 @@ def run(args):
             print(name,key,examined[-1],flush=True)
         print('Camera ready',base,flush=True)
         for key in ('w','s','a','d','wd'):press('initial',key)
+        p.locator('#layerBtn' if args.full else '#layersBtn').evaluate('e=>e.click()')
+        p.locator('#trees').evaluate('e=>{e.click();e.focus()}')
+        assert p.evaluate('document.activeElement.id')=='trees'
+        press('after-layer-toggle','w')
         if not args.full:
+            pose('all')
+            press('overview','w')
+            pose('site-grandstand')
+            press('trackside','w')
             pose('v=14,67,16,14,40,16,51,0')
             press('south','w')
             pose('v=14,67,22,2,82,7,51,0')
             press('downhill','w')
             pose('v=14,67,2,14,81,9,49,0')
             press('uphill','w')
+            # Looking almost straight up in a perspective view must follow
+            # the ray. Only an actual plan moves across the map instead.
+            pose('v=14,67,2,14.00817,67.02671,9.99995,67,0')
+            press('zenith','w')
+            pose('v=14,67,28,14.00817,67.02671,20.00005,67,0')
+            press('nadir','w')
             # Key events in the view-code field must never move the scene.
             prior=read()
             p.locator('#share').evaluate('e=>e.click()')
@@ -159,4 +182,5 @@ if __name__=='__main__':
     ap.add_argument('--live',action='store_true')
     args=ap.parse_args()
     if args.full and (args.live or args.plan):ap.error('Plan and live tests use the quick viewer.')
+    if args.live and args.viewer:ap.error('Choose either --live or --viewer.')
     run(args)

@@ -1,19 +1,18 @@
 // First-person view on the sampled ground of the display model.
 // The collision mask is local to the artwork. It is not a public access map.
-import {gunzip} from './context.js';
 import * as T from 'three';
 const $=id=>document.getElementById(id);
 const RAD=Math.PI/180;
 const clamp=(x,l,h)=>Math.min(Math.max(l,x),h);
 const format=t=>String(Math.round(t)).padStart(3,'0');
-export async function makeWalker(meta,camera,canvas,request,jumpTarget,toast,collapse,returnOrbit){
-  const grid=new Uint8Array(await gunzip('walkBinary'));
+export async function makeWalker(meta,camera,canvas,request,jumpTarget,toast,collapse,returnOrbit,surface){
+  const grid=new Uint8Array(surface);
   const {x0,y0,w,h,dx,stops}=meta;
   if(grid.length!==w*h)throw Error('步行图层不完整');
-  let active=false;
+  let active=false,firstStep=false;
   let x=0,y=0,z=0,yaw=0,pitch=0,mileage=0,nearest=null,fov=64;
   let drag=null,pad=null,stickX=0,stickY=0,lastFeedback=0;
-  const keys=new Set(),picture=$('walkMap'),scope=$('mapPane'),position=$('walkDot');
+  const keys=new Set(), taps=new Set(),picture=$('walkMap'),scope=$('mapPane'),position=$('walkDot');
   const area=[-138,-16,284,240];
   function toPixel(x,y){
     return [(x-area[0])*100/(area[2]-area[0]),(area[3]-y)*100/(area[3]-area[1])];
@@ -104,14 +103,17 @@ export async function makeWalker(meta,camera,canvas,request,jumpTarget,toast,col
       lastFeedback=performance.now();
     }
   }
-  function flag(...codes){return codes.some(k=>keys.has(k))?1:0}
+  function flag(...codes){return codes.some(k=>keys.has(k)||taps.has(k))?1:0}
   function step(dt){
-    const d=clamp(dt,.0001,.136);
+    // Ignore the preceding idle interval on the first motion frame.
+    const d=firstStep?1/60:clamp(dt,taps.size?1/60:.0001,.136);
+    firstStep=false;
     const side=flag('KeyD')-flag('KeyA')+stickX;
     const front=flag('KeyW','ArrowUp')-flag('KeyS','ArrowDown')+stickY;
     const turn=flag('ArrowRight','KeyE')-flag('ArrowLeft','KeyQ');
     yaw+=turn*d*1.25;
     const speed=(flag('ShiftLeft','ShiftRight')?5.8:pad?3.6:2.72)*d/Math.max(1,Math.hypot(side,front));
+    taps.clear();
     walk((front*Math.sin(yaw)+side*Math.cos(yaw))*speed,(front*Math.cos(yaw)-side*Math.sin(yaw))*speed);
     const ground=sample(x,y);
     const height=1.63+ground*.01-.25;
@@ -132,12 +134,19 @@ export async function makeWalker(meta,camera,canvas,request,jumpTarget,toast,col
   function clearPad(){
     stickX=0;stickY=0;pad=null;$('thumb').style.transform='';
   }
-  function clearKeys(){keys.clear();clearPad();drag=null}
+  function clearKeys(){firstStep=false;keys.clear();taps.clear();clearPad();drag=null}
   function key(e){
-    if(!active)return false;
+    if(!active||e.isComposing||e.defaultPrevented||e.target.closest?.('textarea,select,dialog,input:not([type=checkbox]),[contenteditable=true]'))return false;
     if(!['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'].includes(e.code))return false;
-    if(scope.classList.contains('large'))mapShow(false);
-    e.preventDefault();keys.add(e.code);request();return true;
+    e.preventDefault();
+    if(e.repeat||keys.has(e.code))return true;
+    if(!e.code.startsWith('Shift')){
+      if(scope.classList.contains('large'))mapShow(false);
+      if(!pad&&![...keys].some(key=>!key.startsWith('Shift')))firstStep=true;
+      taps.add(e.code);
+    }
+    keys.add(e.code);
+    request();return true;
   }
   addEventListener('keyup',e=>{keys.delete(e.code)});
   addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);
@@ -176,7 +185,7 @@ export async function makeWalker(meta,camera,canvas,request,jumpTarget,toast,col
   }
   joystick.addEventListener('pointerdown',e=>{
     if(!active)return;
-    e.preventDefault();collapse();mapShow(false);pad=e.pointerId;joystick.setPointerCapture(pad);touch(e);
+    e.preventDefault();collapse();mapShow(false);firstStep=true;pad=e.pointerId;joystick.setPointerCapture(pad);touch(e);
   });
   joystick.addEventListener('pointermove',touch);
   for(const ev of ['lostpointercapture','pointercancel','pointerup'])joystick.addEventListener(ev,e=>{if(e.pointerId===pad)clearPad()});
@@ -211,7 +220,7 @@ export async function makeWalker(meta,camera,canvas,request,jumpTarget,toast,col
     readyAt(px,py){return !!sample(px,py)},
     recall(eye,heading,tilt,lens){
       if(!active||!push(eye,heading,tilt,''))return false;
-      if(Math.abs(z-eye[2])<.33)z=eye[2];
+      if(Number.isFinite(eye[2])&&Math.abs(z-eye[2])<.33)z=eye[2];
       setLens(lens);return true;
     },
     step,key,clearKeys,jump,hideMap:()=>mapShow(false),

@@ -16,7 +16,13 @@
 
 ## 看模型
 
-在线三维模型支持 **WASD**。拖动改变视角，**W** 沿当前视线前进，**S** 后退，**A** 和 **D** 向左、向右平移。按住 **Shift** 加速，按 **R** 回到全校。需要离线使用这一版，可[下载当前网页](https://github.com/Loughshinny102/HZ2-Binjiang/raw/refs/heads/main/docs/index.html)后用浏览器打开。下表的 v1.0.0 文件保留发布时的操作方式。
+[在跑道上步行](https://loughshinny102.github.io/HZ2-Binjiang/#walk-trackside)　·　[来到游泳馆旁](https://loughshinny102.github.io/HZ2-Binjiang/#walk-natatorium)　·　[正射总图](https://loughshinny102.github.io/HZ2-Binjiang/#north)　·　[参与建模和纠错](CONTRIBUTING.md)
+
+在线三维模型支持 **WASD**。拖动改变视角，**W** 沿当前视线前进，**S** 后退，**A** 和 **D** 向左、向右平移。按住 **Shift** 加速，按 **R** 回到全校，按 **N** 打开正射总图。
+
+按 **F** 切到地面步行，边拖动环顾边用 **WASD** 行走。手机上用左下角摇杆。展开小地图可选 25 个起点，分享按钮可复制当前步行位置和朝向。按 **Esc** 或再按 **F** 回到原视角。步行范围由模型估算。
+
+需要离线使用这一版，可[下载当前网页](https://github.com/Loughshinny102/HZ2-Binjiang/raw/refs/heads/main/docs/index.html)后用浏览器打开。下表的 v1.0.0 文件保留发布时的操作方式。
 
 滚轮或双指缩放。下方可跳到 8 个地标，切换晴日和夕照。进入独立的「场地对照」页后，可以在 10 个近景之间切换。按 **L** 叠加建筑线稿，按 **W** 对照相同机位的晴天与阴天。按 **P** 可在模型上标出最多 6 个点，再[复制坐标反馈](CONTRIBUTING.md)。选入的照片只在当前页面使用，关闭后清除。
 

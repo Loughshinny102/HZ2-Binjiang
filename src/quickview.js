@@ -1,20 +1,27 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import * as T from 'three';
 import {cameraKeys} from './camera_keys.js';
+import {makeWalker} from './stroll.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 const $ = id => document.getElementById(id);
 const spec = JSON.parse($('spec').textContent);
-const {stops,bases,fields} = JSON.parse($('locations').textContent);
+const {stops,bases,fields,walk,stations,planEye} = JSON.parse($('locations').textContent);
 const root = $('world');
 const nextPaint = () => new Promise(resolve => requestAnimationFrame(resolve));
 const progress = (percent, text) => { $('progress').value = percent; $('loading').textContent = text };
 const V = (e,n,u) => new T.Vector3(e,u,-n);
+const pivotFloor=V(-259,278,.06),pivotCeiling=V(306,-29,86);
 const rad = Math.PI/180;
+let parallel=false, planCam=null, visibleCam=null, opticalCam=null;
+let lensRotation=null;
+function useLens(xyz){
+  lensRotation=xyz?.length===3
+    ? new T.Quaternion(...xyz,Math.sqrt(1-xyz.reduce((s,a)=>s+a*a,0))) : null;
+}
 const objects=[], targets=[], options=['trees','roof','west','shade'];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const verify = new URLSearchParams(location.search).has('verify');
-const pivotFloor=V(-259,278,.06),pivotCeiling=V(306,-29,86);
 let keys;
 let renderer, cam, scene, control, sky, sun, plane, lights=[], materials=[], busy=true, frame=0;
 let chosen=0, other=false, site='', gold=false, free=false, flying=null, shadow=true, stopped=false, refresh=0;
@@ -140,9 +147,12 @@ async function readMaterials() {
 }
 
 // Decode one batch at a time. Never inflate the whole GLB into a second buffer.
-async function geometry(node, fields, expected) {
+async function inflate(node) {
   const stream=new Blob([bytes(node)]).stream().pipeThrough(new DecompressionStream('gzip'));
-  const raw=new Uint8Array(await new Response(stream).arrayBuffer());
+  return await new Response(stream).arrayBuffer();
+}
+async function geometry(node, fields, expected) {
+  const raw=new Uint8Array(await inflate(node));
   const geo=new T.BufferGeometry();
   let cursor=0;
   const check=[];
@@ -215,7 +225,7 @@ async function campus() {
       scene.add(ob);
     }
     if(performance.now()-last>68){
-      progress(9+Math.floor(76*(i+1)/chunks.length),'正在展开建筑、树木与场地');
+      progress(54+Math.floor(36*(i+1)/chunks.length),'正在展开建筑、树木与场地');
       await nextPaint();
       last=performance.now();
     }
@@ -235,6 +245,9 @@ function start(){
   root.append(renderer.domElement);
   scene=new T.Scene(); scene.fog=new T.Fog(0xd5e4ec,480,1520);
   cam=new T.PerspectiveCamera(36,innerWidth/innerHeight,.1,3400);
+  opticalCam=new T.PerspectiveCamera();
+  planCam=new T.OrthographicCamera(-1,1,1,-1,.01,3300);
+  visibleCam=cam;
   cam.position.copy(V(70,-245,295));
   control=new OrbitControls(cam,renderer.domElement);
   control.target.copy(V(33,118,9));
@@ -244,7 +257,7 @@ function start(){
   control.enableDamping=!reduced;control.dampingFactor=.185;
   control.enabled=false;control.update();
   keys=cameraKeys({camera:cam,controls:control,lower:pivotFloor,upper:pivotCeiling,
-    plan:()=>false,
+    plan:()=>parallel,
     allowed:()=>control.enabled&&!busy&&!stopped&&!document.querySelector('dialog[open]'),
     begin:()=>{manual();closeOptions()},request,finish:()=>{shadow=true}});
 
@@ -269,7 +282,7 @@ function start(){
   });
   renderer.domElement.addEventListener('dblclick',e=>focus(e.clientX,e.clientY));
   renderer.domElement.addEventListener('webglcontextlost',e=>{
-    e.preventDefault(); stopped=true; $('loadScreen').hidden=false;
+    e.preventDefault(); stopped=true; keys?.clear();walker?.clearKeys();$('loadScreen').hidden=false;
     progress(0,'图形资源暂时不足。请等待浏览器恢复或重新打开。');
   });
   renderer.domElement.addEventListener('webglcontextrestored',()=>{
@@ -279,8 +292,155 @@ function start(){
   resize();addEventListener('resize',resize);
 }
 
+// The same sampled ground, station picker and touch joystick as in the
+// full offline viewer. Preserve the orbit across a temporary walk.
+let walker=null, orbitPose=null, groundStation='', stepStart=0, toastTimer=0;
+const ground=JSON.parse($('groundData').textContent);
+const groundNames=new Set(ground.stops.map(row=>row.key));
+function walking(){return walker?.active===true}
+function footHint(text,duration=2400){
+  const el=$('footToast');clearTimeout(toastTimer);
+  el.textContent=text;el.hidden=!text;
+  if(text)toastTimer=setTimeout(()=>el.hidden=true,duration);
+}
+function groundAngles(){
+  const look=cam.getWorldDirection(new T.Vector3());
+  return [Math.atan2(look.x,-look.z)/rad,Math.atan2(look.y,Math.hypot(look.x,look.z))/rad,cam.fov];
+}
+function groundPick(key){
+  groundStation=key;
+  // The ground mask represents the visible old west campus.
+  if(key==='westpond'&&!$('west').checked){$('west').checked=true;layers()}
+}
+function stepOnGround(now){
+  const dt=stepStart?Math.max(0,(now-stepStart)*.001):1/60;
+  stepStart=now;
+  const moving=walker.step(dt);
+  if(!moving)stepStart=0;
+  cam.getWorldDirection(control.target).multiplyScalar(8).add(cam.position);
+  if(sun.target.position.distanceTo(cam.position)>12)shadow=true;
+  return moving;
+}
+function enterGround(key='',pose=null,announce=true){
+  if(!root.dataset.key)go(0,false,false,false);
+  keys.clear();closeOptions();
+  if(!walking()){
+    if(flying){
+      flying=null;
+      manual();
+    }
+    untween();
+    const current=site?'site-'+site:stops[chosen][other?5:0];
+    const eye=cam.position;
+    const [az,el,fov]=groundAngles();
+    if(!key&&!pose&&free&&!parallel&&eye.y<6&&walker.readyAt(eye.x,-eye.z)){
+      // Preserve the viewing direction when stepping out of a 360° photo.
+      pose=[eye.x,-eye.z,az,T.MathUtils.clamp(el,-82,82),T.MathUtils.clamp(fov,32,86)];
+    }
+    if(!key)key=!free&&site==='westcourt'?'westpond':free?
+      walker.startAt(eye.y<12?eye.x:control.target.x,eye.y<12?-eye.z:-control.target.z):walk[current];
+    if(!groundNames.has(key))key='hero';
+    orbitPose={eye:cam.position.clone(),aim:control.target.clone(),lensRotation,
+      parallel,sharedView,fov:cam.fov,key:root.dataset.key};
+    control.enabled=false;
+    sharedView=true;parallel=false;useLens(null);
+    document.body.classList.add('walking');
+    $('foot').setAttribute('aria-pressed','true');
+    root.dataset.key='walking';
+    offsetView();
+    walker.enter(key);
+  }else if(key)walker.jump(key,false);
+  if(pose){
+    const [x,y,az,el,fov]=pose;
+    walker.recall([x,y],az,el,fov);
+  }
+  stepStart=0;shadow=true;
+  stepOnGround(performance.now());updateWalk();request();
+  if(announce){
+    mark(encode().slice(1));
+    footHint(matchMedia('(pointer:coarse)').matches?'左下摇杆移动，拖动画面环顾':'WASD 行走　拖动环顾　Shift 快走　Esc 返回');
+  }
+}
+function leaveGround(update=true){
+  if(!walking())return;
+  walker.leave();
+  footHint('');closeOptions();
+  document.body.classList.remove('walking');
+  $('foot').setAttribute('aria-pressed','false');
+  const pose=orbitPose;orbitPose=null;stepStart=0;
+  parallel=pose.parallel;lensRotation=pose.lensRotation;sharedView=pose.sharedView;
+  root.dataset.key=pose.key;
+  cam.position.copy(pose.eye);cam.fov=pose.fov;
+  control.target.copy(pose.aim);
+  control.enabled=true;
+  offsetView();
+  if(!free){
+    go(chosen,other,false,update,site);
+  }else{
+    control.update();shadow=true;updateWalk();request();
+    if(update)mark(encode().slice(1));
+  }
+}
+function footToggle(){if(!busy&&walker){if(walking())leaveGround();else enterGround()}}
+function readGround(key){
+  if(key.startsWith('walk-')){
+    const slug=key.slice(5).replace(/-gold$/,'');
+    if(!groundNames.has(slug))return false;
+    updateLight(key.endsWith('-gold'));
+    enterGround(slug,null,false);return true;
+  }
+  if(key.length>138||!/^f=-?\d+(?:\.\d+)?(?:,-?\d+(?:\.\d+)?){5}$/.test(key))return false;
+  const [x,y,az,el,fov,bits]=key.slice(2).split(',').map(Number);
+  if(![x,y,az,el,fov,bits].every(Number.isFinite)||!Number.isInteger(bits)||bits<0||bits>31||
+    Math.abs(az)>180||Math.abs(el)>85||fov<32||fov>86||!walker.readyAt(x,y))return false;
+  options.forEach((k,i)=>$(k).checked=!!(bits&(1<<i)));
+  layers();updateLight(!!(bits&16));
+  enterGround('',[x,y,az,el,fov],false);
+  return true;
+}
+
+const stationList=Object.entries(stations);
+const walkLink=$('walk');
+const bundled=walkLink?.dataset.walkLocal;
+const walkBase=bundled||(location.protocol==='file:'
+  ?'https://loughshinny102.github.io/HZ2-Binjiang/walk/':'./walk/');
+if(bundled)$('walkNote').textContent='点击「360° 全景」在新标签页打开同包全景，支持日间和暮色。';
+function nearStation(eye){
+  // Three.js uses east, up, south. Camera tables store east, north, up.
+  let key='skywalk',best=Infinity;
+  if(eye.y>49)return key;
+  for(const [name,[,e,n,u]] of stationList){
+    const distance=(eye.x-e)**2+(-eye.z-n)**2+(eye.y-u)**2;
+    if(distance<best){best=distance;key=name}
+  }
+  return key;
+}
+function returnLook(key){
+  if(walking())return '@'+groundAngles().map(v=>Number(v.toFixed(3))).join(',');
+  if(parallel||lensRotation||!free||!sharedView||cam.fov<25||cam.fov>102||Math.abs(control.getDistance()-8)>.01)return '';
+  const [,e,n,u]=stations[key],a=cam.position,t=control.target;
+  if(Math.hypot(a.x-e,-a.z-n,a.y-u)>1)return '';
+  // A slight orbit can move the eye a few centimetres. Keep its orientation.
+  const x=t.x-a.x,y=a.z-t.z,z=t.y-a.y;
+  return '@'+[Math.atan2(x,y)/rad,Math.atan2(z,Math.hypot(x,y))/rad,cam.fov]
+    .map(v=>Number(v.toFixed(3))).join(',');
+}
+function updateWalk(){
+  if(!walkLink)return;
+  const current=site?'site-'+site:stops[chosen][other?5:0];
+  const key=walking()?groundStation:free?nearStation(cam.position):walk[current];
+  const slug=key+(gold?'-dusk':'');
+  const href=walkBase+'#'+slug+returnLook(key);
+  if(walkLink.getAttribute('href')!==href)walkLink.setAttribute('href',href);
+  if(walkLink.dataset.station===slug)return;
+  walkLink.dataset.station=slug;
+  const label='360° 全景 · '+stations[key][0]+(gold?' · 暮色':' · 日间')+(bundled?'（同包':'（在线')+'，在新标签页打开）';
+  walkLink.title=label;
+  walkLink.setAttribute('aria-label',label);
+}
 function updateLight(value){
   gold=value;glazeDay.value=Number(gold);
+  updateWalk();
   document.body.classList.toggle('gold',gold);
   $('day').setAttribute('aria-pressed',!gold);
   $('gold').setAttribute('aria-pressed',gold);
@@ -303,9 +463,11 @@ function layers(){
   shadow=true;request();
 }
 
+// Imported cameras should keep their centre ray on the optical axis.
+let sharedView=false;
 function offsetView(){
   cam.aspect=innerWidth/innerHeight;
-  if(site){cam.clearViewOffset();return}
+  if(site||sharedView||parallel){cam.clearViewOffset();return}
   const footer=innerHeight-$('dock').getBoundingClientRect().top;
   const header=document.querySelector('.bar').getBoundingClientRect().bottom;
   const offset=Math.max(0,(footer-header)*.5);
@@ -315,10 +477,54 @@ function resize(){
   renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.45),2,3120/innerWidth,2304/innerHeight));
   renderer.setSize(innerWidth,innerHeight);
   offsetView();
-  if(!busy&&!free)go(chosen,other,false,false,site);
+  if(!busy&&!free&&!walking())go(chosen,other,false,false,site);
   shadow=true;request();
 }
 function request(){ if(!frame&&!busy&&!stopped)frame=requestAnimationFrame(paint) }
+// The perspective control rig defines rotation, zoom and pan at its pivot.
+// Use a true orthographic projection in plan mode. Parallel rays preserve
+// the horizontal scale of roofs, ground footprints and tower tops alike.
+function cameraForFrame(dist){
+  if(!parallel){
+    if(!lensRotation)return cam;
+    // The controller points at the pixel centre. Restore the native optical
+    // frame and translate the principal point, including off-axis lenses.
+    const lens=opticalCam.copy(cam,false);
+    lens.quaternion.multiply(lensRotation);
+    const r=new T.Vector3(0,0,-1).applyQuaternion(lensRotation.clone().invert());
+    const m=lens.projectionMatrix.elements;
+    m[8]-=r.x/r.z*m[0]; m[9]-=r.y/r.z*m[5];
+    lens.projectionMatrixInverse.copy(lens.projectionMatrix).invert();
+    lens.updateMatrixWorld();
+    return lens;
+  }
+  const half=dist*Math.tan(cam.fov*rad/2);
+  const o=planCam;
+  o.top=half;o.bottom=-half;
+  o.right=half*cam.aspect;o.left=-o.right;o.far=dist+2400;
+  if(control.getPolarAngle()<=.000301){
+    // OrbitControls keeps a tiny inclination at the pole. Render the
+    // vertical view exactly, while retaining the user's chosen azimuth.
+    o.position.copy(control.target);o.position.y+=dist;
+    o.rotation.set(-Math.PI/2,control.getAzimuthalAngle(),0,'YXZ');
+  }else{
+    o.position.copy(cam.position);o.quaternion.copy(cam.quaternion);
+  }
+  o.updateProjectionMatrix();o.updateMatrixWorld();
+  if(verify&&!free&&!flying){
+    const [x,y]=planEye,[,,,,,w,h]=stops[0][8];
+    const worldH=Math.max(h,w/cam.aspect),worldW=worldH*cam.aspect;
+    let error=0;
+    for(const k of [0,56])for(const u of [-.33,0,.33])for(const v of [-.27,0,.27]){
+      const point=V(x+u*w,y+v*h,k).project(o);
+      error=Math.max(error,Math.hypot((point.x-u*2*w/worldW)*innerWidth/2,
+        (point.y-v*2*h/worldH)*innerHeight/2));
+    }
+    root.dataset.north=JSON.stringify({eye:[o.position.x,-o.position.z,o.position.y],
+      span:[o.right-o.left,o.top-o.bottom],error,screen:[innerWidth,innerHeight]});
+  }
+  return o;
+}
 function paint(now){
   frame=0;
   if(stopped||busy)return;
@@ -334,19 +540,27 @@ function paint(now){
     cam.fov=T.MathUtils.lerp(fov,newFov,t);
     if(value>=1){flying=null;shadow=true}
   }
-  const moving=control.update();
-  const driving=keys.step(now);
-  if(driving&&control.getDistance()<249&&sun.target.position.distanceTo(control.target)>14)shadow=true;
-  const old=control.target.clone();
-  control.target.clamp(pivotFloor,pivotCeiling);
-  cam.position.add(control.target).sub(old);
-  if(cam.position.y<.45){cam.position.y=.45;cam.lookAt(control.target)}
+  const onFoot=walking();
+  let moving=false,driving=false;
+  if(onFoot){
+    moving=stepOnGround(now);
+  }else{
+    moving=control.update();
+    driving=keys.step(now);
+    if(driving&&control.getDistance()<249&&sun.target.position.distanceTo(control.target)>14)shadow=true;
+    const old=control.target.clone();
+    control.target.clamp(pivotFloor,pivotCeiling);
+    cam.position.add(control.target).sub(old);
+    const floor=sharedView ? .4 : .45;
+    if(cam.position.y<floor){cam.position.y=floor;cam.lookAt(control.target)}
+  }
+  if(free||onFoot)updateWalk();
   const dist=control.getDistance();
-  cam.near=T.MathUtils.clamp(dist*.017,.068,45);cam.far=dist+1220;
+  cam.near=onFoot?.085:T.MathUtils.clamp(dist*.017,.068,45);cam.far=dist+1220;
   cam.updateProjectionMatrix(); scene.fog.near=dist+207;scene.fog.far=dist+1005;
   if(shadow){
     const narrow=dist<249, radius=narrow?Math.min(256,Math.max(47,dist*1.22)):347;
-    const center=narrow?control.target.clone():V(21,115,5);
+    const center=onFoot?cam.position.clone():narrow?control.target.clone():V(21,115,5);
     sun.position.add(center).sub(sun.target.position);
     sun.target.position.copy(center);
     const c=sun.shadow.camera;
@@ -356,8 +570,15 @@ function paint(now){
     sun.shadow.needsUpdate=renderer.shadowMap.needsUpdate=true;
     shadow=false;
   }
-  renderer.render(scene,cam);
-  $('needle').style.transform='rotate('+control.getAzimuthalAngle()+'rad)';
+  visibleCam=cameraForFrame(dist);
+  renderer.render(scene,visibleCam);
+  root.dataset.projection=parallel?'orthographic':'perspective';
+  if(verify){
+    const m=new T.Matrix4().multiplyMatrices(visibleCam.projectionMatrix,visibleCam.matrixWorldInverse);
+    root.dataset.clip=JSON.stringify(m.elements);
+    root.dataset.clipKey=root.dataset.key;
+  }
+  $('needle').style.transform='rotate('+(onFoot?-walker.yaw:control.getAzimuthalAngle())+'rad)';
   if(verify)root.dataset.rig=JSON.stringify([cam.position.toArray(),control.target.toArray(),keys.active]);
   root.dataset.frames=String(++refresh);
   if(flying||moving||driving)request();
@@ -370,14 +591,20 @@ function untween(){
 function manual(){
   if(busy)return;
   free=true;flying=null;
-  $('number').textContent='·';$('label').textContent='自由视角';
+  $('number').textContent='·';$('label').textContent=parallel?'平行投影':'自由视角';
   $('caption').textContent='双击建筑聚焦，或选择下方地标';
   $('reverseTxt').textContent='复位';
   for(const btn of $('stops').children)btn.removeAttribute('aria-current');
   root.dataset.key='free';
 }
-function transition(finish,eye,newFov,animate){
+function transition(finish,eye,newFov,animate,imported=false){
   untween();
+  // Only shared custom views may pivot outside the normal orbit bounds,
+  // and only as far as that specific view needs. Presets reset all limits.
+  pivotFloor.y=imported?Math.min(.06,finish.y):.06;
+  pivotCeiling.y=imported?Math.max(86,finish.y):86;
+  const polar=Math.acos(T.MathUtils.clamp((eye.y-finish.y)/eye.distanceTo(finish),-1,1));
+  control.maxPolarAngle=imported?Math.max(2.48,Math.min(Math.PI-.0003,polar+.0003)):2.48;
   const initial=control.target.clone();
   if(!animate||reduced||busy){
     control.target.copy(finish);cam.position.copy(eye);cam.fov=newFov;
@@ -406,7 +633,12 @@ function frameFor(view,id){
     return [anchor,eye,fov];
   }
   let [x,y,z,az,el,width,height]=view;
-  const overview=id==='all'||id==='north';
+  if(id==='north'){
+    const t=V(x,y,Math.max(.06,z)),e=V(...planEye);
+    const d=e.distanceTo(t);
+    return [t,e,2*Math.atan(Math.max(width/cam.aspect,height)/(2*d))/rad];
+  }
+  const overview=id==='all';
   if(id==='all'&&tall){
     [x,y,z,az,el,width,height]=[39,127,8,85,64,349,760];
   }else if(id==='gate'&&tall){
@@ -433,28 +665,34 @@ function mark(key){
   catch{ /* Some local file browsers disable History. The copy command still works. */ }
 }
 function fieldLinks(id){
-  const useRemote=location.protocol==='file:'&&location.pathname.endsWith('/HZ2_Explore.html');
-  const base=useRemote?'https://loughshinny102.github.io/HZ2-Binjiang/field/':
+  const useRemote=location.protocol==='file:'&&!location.pathname.endsWith('/index.html');
+  const base=bundled?'HZ2_Site.html':useRemote?'https://loughshinny102.github.io/HZ2-Binjiang/field/':
     location.protocol==='file:'?'./field/index.html':'./field/';
   const routes={track:'redbrick',courts:'courts',basket:'courts',pool:'poolvault','gym-roof':'gym','heqin-roof':'heqin'};
   const target=site||routes[id]||(Object.hasOwn(fields,id)?id:'');
   for(const link of [$('field'),$('fieldMore')])link.setAttribute('href',base+(target?'#'+target:''));
 }
 function go(index,alternate=false,smooth=true,update=true,field=''){
+  if(walking())leaveGround(false);
   chosen=index; other=alternate; free=false; site=field;
   const row=stops[index],key=site?'site-'+site:row[alternate?5:0];
   const title=site?fields[site].title:row[alternate?6:2];
   const note=site?'场地机位 · 拖动旋转或双击建筑聚焦':row[alternate?7:3];
   if(site==='westcourt'&&!$('west').checked){$('west').checked=true;layers()}
-  fieldLinks(key);
+  fieldLinks(key);updateWalk();
   $('number').textContent=String(index+1).padStart(2,'0');
   $('label').textContent=title;
   $('caption').textContent=index===0&&!alternate&&!site&&!$('west').checked?'西区旧貌已隐藏':note;
   $('reverseTxt').textContent=index===0?(alternate?'鸟瞰':'俯视'):(Array.isArray(row[alternate?8:4])?'到地面':'到空中');
   [...$('stops').children].forEach((btn,i)=>i===index?btn.setAttribute('aria-current','location'):btn.removeAttribute('aria-current'));
   root.dataset.key=key;
+  parallel=key==='north';
+  sharedView=false;
+  delete root.dataset.north;
   offsetView();
-  transition(...frameFor(site?fields[site].view:row[alternate?8:4],key),smooth);
+  const view=site?fields[site].view:row[alternate?8:4];
+  useLens(view.lens_rotation);
+  transition(...frameFor(view,key),smooth);
   if(verify&&site){
     const [eye,aim]=[cam.position,control.target];
     root.dataset.eye=JSON.stringify([eye.x,-eye.z,eye.y]);
@@ -467,14 +705,15 @@ function go(index,alternate=false,smooth=true,update=true,field=''){
   closeOptions();
 }
 function zoom(factor){
+  if(walking()){walker.zoom(factor);return}
   manual();
   cam.position.sub(control.target).multiplyScalar(factor).add(control.target);
   control.update();shadow=true;request();
 }
 function focus(x,y){
-  if(busy)return;
+  if(busy||walking())return;
   const ray=new T.Raycaster();
-  ray.setFromCamera(new T.Vector2(2*x/innerWidth-1,1-2*y/innerHeight),cam);
+  ray.setFromCamera(new T.Vector2(2*x/innerWidth-1,1-2*y/innerHeight),visibleCam);
   const hit=ray.intersectObjects(targets.filter(ob=>ob.visible),false)[0];
   if(!hit)return;
   manual();
@@ -489,20 +728,31 @@ function focus(x,y){
 function encode(){
   const a=cam.position,b=control.target;
   const bits=options.reduce((s,k,j)=>s+($(k).checked?(1<<j):0),gold?16:0);
-  return '#v='+[a.x,-a.z,a.y,b.x,-b.z,b.y,cam.fov].map(x=>Number(x.toFixed(5))).concat(bits).join(',');
+  if(walking())return '#f='+[a.x,-a.z,...groundAngles()].map(x=>Number(x.toFixed(9))).concat(bits).join(',');
+  const params=[a.x,-a.z,a.y,b.x,-b.z,b.y,cam.fov].map(x=>Number(x.toFixed(6))).concat(bits);
+  if(lensRotation)params.push(...lensRotation.toArray().slice(0,3).map(x=>x.toFixed(9).replace(/\.?0+$/,'')));
+  return (parallel?'#o=':'#v=')+params.join(',');
 }
 function read(input,animate=false){
   const key=input.replace(/^#/,'').trim();
   if(!key&&input!=='')return false;
-  if(key.startsWith('v=')){
-    if(!/^v=-?\d+(?:\.\d+)?(?:,-?\d+(?:\.\d+)?){7}$/.test(key))return false;
-    const [x,y,z,u,v,w,f,bits]=key.slice(2).split(',').map(Number);
+  if(key.startsWith('walk-')||key.startsWith('f='))return readGround(key);
+  if(key.startsWith('v=')||key.startsWith('o=')){
+    if(key.length>190||!/^[vo]=-?\d+(?:\.\d+)?(?:,-?\d+(?:\.\d+)?){7,10}$/.test(key))return false;
+    const [x,y,z,u,v,w,f,bits,...twist]=key.slice(2).split(',').map(Number);
+    if(twist.length&&(twist.length!==3||key[0]!=='v'||Math.hypot(...twist)>=.5))return false;
     const eye=V(x,y,z), aim=V(u,v,w);
     if(![x,y,z,u,v,w,f,bits].every(Number.isFinite)||!Number.isInteger(bits)||bits<0||bits>31||
-       f<15||f>98||u<-260||u>307||v<-30||v>279||w<.05||w>87||z<.43||
+       f<8||f>(key.startsWith('o=')?170:105)||u<-260||u>307||v<-30||v>279||w< -20||w>250||z<.4||
        eye.distanceTo(aim)<2.99||eye.distanceTo(aim)>2401)return false;
+    if(walking())leaveGround(false);
     options.forEach((k,i)=>$(k).checked=!!(bits&(1<<i)));
-    layers();updateLight(!!(bits&16));manual();transition(aim,eye,f,animate);
+    parallel=key.startsWith('o=');
+    useLens(twist);
+    layers();updateLight(!!(bits&16));manual();
+    sharedView=true;offsetView();
+    transition(aim,eye,f,animate,true);
+    updateWalk();
     return true;
   }
   const id=(key||'all').replace(/-gold$/,'');
@@ -535,6 +785,7 @@ function bind(){
     b.addEventListener('click',()=>go(i));
     $('stops').append(b);
   });
+  $('foot').onclick=footToggle;
   $('compass').onclick=()=>go(0,true);
   $('home').onclick=()=>go(0);
   $('resetView').onclick=()=>go(chosen,other,true,true,site);
@@ -547,14 +798,14 @@ function bind(){
   };
   options.forEach(k=>$(k).onchange=()=>{
     layers();
-    if(k==='west'&&!free&&chosen===0)go(0,other);
-    if(free)mark(encode().slice(1));
+    if(k==='west'&&!free&&!walking()&&chosen===0)go(0,other);
+    if(free||walking())mark(encode().slice(1));
   });
   for(const id of ['day','gold'])$(id).onclick=()=>{
     updateLight(id==='gold');
-    mark(free?encode().slice(1):(site?'site-'+site:stops[chosen][other?5:0])+(gold?'-gold':''));
+    mark((walking()||free)?encode().slice(1):(site?'site-'+site:stops[chosen][other?5:0])+(gold?'-gold':''));
   };
-  $('help').onclick=()=>{keys.clear();closeOptions();$('about').showModal()};
+  $('help').onclick=()=>{keys.clear();walker.clearKeys();closeOptions();$('about').showModal()};
   for(const dialog of document.querySelectorAll('dialog')){
     dialog.querySelector('.close').onclick=()=>dialog.close();
     dialog.addEventListener('click',e=>{
@@ -566,7 +817,7 @@ function bind(){
   const online=location.origin==='https://loughshinny102.github.io';
   const url=online?location.origin+location.pathname:'';
   $('share').onclick=()=>{
-    keys.clear();closeOptions();
+    keys.clear();walker.clearKeys();closeOptions();
     code.value=url+encode();$('hint').textContent='';
     $('linkBox').showModal();code.focus();code.select();
   };
@@ -588,8 +839,15 @@ function bind(){
   addEventListener('hashchange',()=>{if(!busy&&!read(location.hash,true))go(0)});
   addEventListener('keydown',e=>{
     if(busy||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]'))return;
-    if(e.key==='Escape'){keys?.clear();closeOptions();return}
-    if(keys?.key(e))return;
+    if(e.key==='Escape'){
+      if(!$('options').hidden)closeOptions();
+      else if(walker?.expanded)walker.hideMap();
+      else if(walking())leaveGround();
+      keys?.clear();return;
+    }
+    if(e.isComposing||e.target.closest?.('input:not([type=checkbox]),select,textarea,[contenteditable=true]'))return;
+    if(e.code==='KeyF'&&!e.repeat){e.preventDefault();footToggle();return}
+    if(walker?.key(e)||keys?.key(e))return;
     if(/^[1-8]$/.test(e.key))go(Number(e.key)-1);
     if(e.code==='KeyR')go(0);
     if(e.code==='KeyN')go(0,true);
@@ -603,21 +861,22 @@ function bind(){
 
 async function run(){
   try{
-    progress(5,'正在准备三维画面');
+    progress(49,'正在准备三维画面');
     await nextPaint();
     bind();start();
-    progress(8,'正在还原天空与材质');
+    progress(52,'正在还原天空与材质');
     lights=await Promise.all([...document.querySelectorAll('script.sky')].map((n,i)=>skyMap(n,i===1)));
     materials=await readMaterials();
     await campus();
+    walker=await makeWalker(ground,cam,renderer.domElement,request,groundPick,footHint,closeOptions,()=>leaveGround(),await inflate($('walkBinary')));
     layers();busy=false;
     if(!read(location.hash))read('#all');
-    progress(88,'正在计算光照与阴影');
+    progress(92,'正在计算光照与阴影');
     if(frame){cancelAnimationFrame(frame);frame=0}
     if(renderer.extensions.has('KHR_parallel_shader_compile'))await renderer.compileAsync(scene,cam);
     paint(performance.now());
     progress(100,'已就绪');
-    control.enabled=true;
+    control.enabled=!walking();
     await nextPaint();
     $('loadScreen').hidden=true;
     root.dataset.ready='yes';

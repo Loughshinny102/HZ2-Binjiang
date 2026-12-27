@@ -10,6 +10,28 @@ NEAREST={'heqin':'trackside','westcourt':'skywalk','grandstand':'trackside','can
          'gym':'gum','redbrick':'trackside'}
 DIST={'heqin':59,'westcourt':22,'grandstand':34,'canopy':33,'courts':37,'forecourt':20,
       'poolvault':83,'timing':11,'gym':25,'redbrick':56}
+def lens_rotation(basis, centre):
+    """Quaternion xyz from the centre-ray control rig to the optical frame.
+
+    Both bases use camera-local X right, Y up and Z backwards. The resulting
+    relative rotation also works after converting the world from Z-up to Y-up.
+    The positive scalar component is recoverable from the unit norm.
+    """
+    forward=np.asarray(centre,dtype=float)
+    forward=forward/np.linalg.norm(forward)
+    right=np.cross(forward,[0.,0.,1.])
+    assert np.linalg.norm(right)>.0001
+    right/=np.linalg.norm(right)
+    rig=np.column_stack((right,np.cross(right,forward),-forward))
+    model=np.asarray(basis,dtype=float)
+    assert model.shape==(3,3) and np.max(np.abs(model.T@model-np.eye(3)))<1e-4
+    d=rig.T@model
+    s=2*math.sqrt(1+np.trace(d))
+    q=np.array([d[2,1]-d[1,2],d[0,2]-d[2,0],d[1,0]-d[0,1]])/s
+    assert float(q@q)<.25
+    return [round(float(c),9)for c in q] if np.linalg.norm(q)>1e-7 else []
+
+
 def pose(key):
     (w,h),world,ev,values=VIEWS[key]
     *xyz,az,el,roll,f,sx,sy=values

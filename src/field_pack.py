@@ -15,6 +15,7 @@ def build(dst):
     # A field-only build has no complete catalogue. Apply the same public
     # stamps as publish_images.build without touching the image data.
     from publish_images import publish
+    from quickview import standalone_explorer
     top='HZ2_Field_4K/'
     src=ROOT/'docs'/'field'/'index.html'
     html=src.read_text('utf8')
@@ -44,17 +45,17 @@ def build(dst):
     for n in ('LICENSE','LICENSES.md','THREE-LICENSE.txt','requirements.txt',
               'LICENSES/CC-BY-4.0.txt','LICENSES/CC0-1.0.txt','LICENSES/ODbL-1.0.txt','LICENSES/AGPL-3.0-or-later.txt'):
         files[n]=ROOT/n
-    for n in ('quickview.py','quickview.js','camera_keys.js','quickview.html','quickview.css','web_studies.py','field_pack.py','site_compare.py',
+    for n in ('quickview.py','quickview.js','camera_keys.js','stroll.js','stroll.css','quickview.html','quickview.css','web_studies.py','field_pack.py','site_compare.py',
               'site.html','site.js','site.css','site_angles.py','site_pose.py','site_edges.py','webicons.py',
               'cloud_light.py','publish_images.py','check_outputs.py','daylight.js','preview.html','osmdata.py',
               'rebuild.py','font_paths.py','produce.py','webdev/package.json','webdev/package-lock.json'):
         files['src/'+n]=ROOT/'src'/n
-    for n in ('context.osm','arrival.jpg','pairs.json','framing.json','places.json','panorama.json','cameras.json','editions.json','production.json',
+    for n in ('context.osm','walk-surface.json','arrival.jpg','pairs.json','framing.json','places.json','panorama.json','cameras.json','editions.json','production.json',
               'sky/azure.jpg','sky/blue.jpg','sky/embers.jpg','sky/gold.jpg','sky/sky.jpg','sky/wet.jpg'):
         files['assets/'+n]=ROOT/'assets'/n
     short='''# 杭州二中 · 近景对照
 
-- 打开 index.html 旋转浏览校园。打开 field/index.html 看 10 个近景，均可在离线状态下使用。
+- 打开 index.html 浏览校园。拖动旋转，W 沿视线前进，S 后退，A、D 左右平移，按住 Shift 加速。按 F 在步行与旋转视角之间切换，可拖动环顾、用摇杆移动或从小地图选择起点。按 N 看正射总图，按 R 回到全校。打开 field/index.html 可对照 10 个近景。两页均可离线使用。
 - 在主看台、看台北端、鹤琴书院和西区石阶按 W 对比晴天和阴天，按 L 显示建筑线条。
 - 按 P 标记模型上的位置，最多 6 处。复制后可用 #机位~x,y 格式在另一台设备复核。坐标原点在原尺寸模型图左上角，第一像素为 (0,0)。
 - 在对照页拖入自己拍的照片，移动分界线或调节透明度。照片只在浏览器内存中使用，刷新后清除。
@@ -67,15 +68,22 @@ def build(dst):
     dst.parent.mkdir(exist_ok=True,parents=True)
     tmp=dst.with_suffix('.partial')
     sums={}
-    with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=5)as writer:
+    with zipfile.ZipFile(tmp,'w',allowZip64=False)as writer:
+        def put(name,raw):
+            info=zipfile.ZipInfo(top+name,date_time=(2026,12,26,12,0,0))
+            info.create_system=3
+            info.external_attr=0o100644 << 16
+            mode=zipfile.ZIP_STORED if name.endswith('.png') else zipfile.ZIP_DEFLATED
+            writer.writestr(info,raw,compress_type=mode,compresslevel=5)
+            if name!='SHA256SUMS.txt':sums[name]=hashlib.sha256(raw).hexdigest()
         for name,p in files.items():
             assert not p.is_symlink()and p.is_file()and p.resolve().is_relative_to(ROOT)
-            sums[name]=sha(p)
-            writer.write(p,top+name,compress_type=zipfile.ZIP_STORED if p.suffix=='.png'else zipfile.ZIP_DEFLATED)
-        for n,raw in generated.items():
-            sums[n]=hashlib.sha256(raw).hexdigest()
-            writer.writestr(top+n,raw)
-        writer.writestr(top+'SHA256SUMS.txt',''.join(h+'  '+n+'\n'for n,h in sorted(sums.items())).encode())
+            raw=p.read_bytes()
+            if name=='index.html':raw=standalone_explorer(raw)
+            put(name,raw)
+            del raw
+        for n,raw in generated.items():put(n,raw)
+        put('SHA256SUMS.txt',''.join(h+'  '+n+'\n'for n,h in sorted(sums.items())).encode())
     with zipfile.ZipFile(tmp)as check:
         assert len(check.namelist())==len(sums)+1
         for n,h in sums.items():

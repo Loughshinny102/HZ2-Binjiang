@@ -3,11 +3,11 @@
 
 Run python -B src/rebuild.py webdeps once for Three.js and esbuild, place
 the release GLB in model/, and call python -B src/quickview.py.
-No Cycles images, Blender installation, browser cache or source photos required.
+The included arrival JPEG avoids needing a local Cycles image set, Blender or photos.
 Use --check for optional Chromium software-rendering and offline interaction tests.
 """
 from pathlib import Path
-import argparse, base64, gzip, hashlib, json, os, re, shutil, struct, subprocess, sys, zlib
+import argparse, base64, gzip, hashlib, json, os, re, struct, subprocess, sys, zlib
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -176,7 +176,7 @@ def make_data(packed, digest):
 def landmarks():
     """Combine existing calibrated site rays with elevated orbit frames, in ENU metres."""
     from site_angles import VIEWS, TITLES
-    from site_pose import pose
+    from site_pose import pose, lens_rotation
     from osmdata import campus, ways
     framing = json.loads((ROOT / 'assets/framing.json').read_bytes())
     labels = json.loads((ROOT / 'assets/places.json').read_bytes())
@@ -187,7 +187,9 @@ def landmarks():
     def close(key):
         (w, h), _, _, args = VIEWS[key]
         data = pose(key)
-        return dict(eye=args[:3], aim=data['aim'], film=data['film'], vertical=w/data['film']/args[6])
+        rotation = lens_rotation(np.array(data['view'])[:3,:3].T, data['centre_ray'])
+        return dict(eye=args[:3], aim=data['aim'], film=data['film'], vertical=w/data['film']/args[6],
+                    lens_rotation=rotation)
 
     def shape(area):
         return [[round(x, 5), round(y, 5)] for x, y in area.exterior.coords[:-1]]
@@ -196,7 +198,7 @@ def landmarks():
     # and angular framing. Screen-space framing adapts to the browser window.
     stops = [
         ['all', '全校', '滨江校区', '西侧保留改造前的原校舍', [24, 107, 6.4, 13, 47, 644, 396],
-         'north', '正北俯视', '上北下南，田径场在东侧', [23, 118, 2, 0, 89.95, 622, 323]],
+         'north', '正射总图', '上北下南 · 拖动旋转，保持平行投影', None],
         ['gate', '南门', '南门校名石', '从东信大道向北看仲云楼', frame('南门'),
          'plaza', '涌泉广场', '从校名石沿中轴走向涌泉池', [-6.5, 43, 6, 19, 41, 112, 86]],
         ['lake', '碎心湖', '碎心湖', '沿湖岸看淳佑桥和竺可桢长廊', [-59.77, 106, 2.5, -25, 47, 65, 53],
@@ -219,7 +221,29 @@ def landmarks():
                    poolvault=(6, False), timing=(4, False), gym=(3, False), redbrick=(4, False))
     assert set(mapping) == set(TITLES) == set(VIEWS)
     fields = {k: dict(title=TITLES[k], nav=mapping[k], view=close(k)) for k in VIEWS}
-    return dict(stops=stops, fields=fields, bases=[shape(campus), shape(ways[392184894][0])])
+    # Use the scene being observed for the presets. A free orbit instead
+    # compares the current eye position against the actual panorama cameras.
+    walk = dict(all='skywalk', north='skywalk', gate='gate', plaza='hero', lake='lakepath',
+                bridge='wisteria', gym='gum', grandstand='trackside', track='trackside',
+                courts='layup', basket='layup', pool='natatorium', forecourt='faculty', heqin='northstar')
+    walk.update({'gym-roof': 'gum', 'heqin-roof': 'northstar'})
+    sites = dict(heqin='northstar', westcourt='skywalk', grandstand='trackside',
+                 canopy='trackside', courts='layup', forecourt='faculty', poolvault='natatorium',
+                 timing='trackside', gym='gum', redbrick='trackside')
+    walk.update({'site-'+key: station for key, station in sites.items()})
+    shots = json.loads((ROOT/'assets/panorama.json').read_bytes())
+    cameras = json.loads((ROOT/'assets/cameras.json').read_bytes())['cameras']
+    ortho = next(c for c in cameras if c['key']=='ortho')
+    assert ortho['pos'][:2]==ortho['look'][:2] and ortho['shift']==0 and ortho['ortho']>0
+    x,y,z = ortho['look']
+    width = ortho['ortho']
+    stops[0][8] = [x,y,z,0,90,width,width*9/16]
+    eyes = {c['key']: c['pos'] for c in cameras}
+    stations = {s['key']: [s['title'], *eyes[s['key']]] for s in shots}
+    assert set(sites) == set(fields) and {r[j] for r in stops for j in (0, 5)} <= set(walk)
+    assert len(stations) == len(shots) == 26 and set(walk.values()) <= set(stations)
+    return dict(stops=stops, fields=fields, walk=walk, stations=stations, planEye=ortho['pos'],
+                bases=[shape(campus), shape(ways[392184894][0])])
 
 
 def bundle():
@@ -243,7 +267,117 @@ def bundle():
     return '/*! Three.js\n' + notice + '*/\n' + code
 
 
-def build():
+def refresh_cover():
+    """Regenerate the loading screen from the project's first Cycles render."""
+    from PIL import Image
+    source = ROOT / 'renders/01_cover.png'
+    with Image.open(source) as im:
+        assert im.size == (3840,2160) and im.text.get('Camera')=='CAM_cover'
+        rgb = im.convert('RGB').resize((1680,945), Image.Resampling.LANCZOS)
+    rgb.info.clear()
+    dest = ROOT / 'assets/arrival.jpg'
+    temp = dest.with_suffix('.part')
+    rgb.save(temp, 'JPEG', quality=87, optimize=True, progressive=True)
+    with Image.open(temp) as check:
+        assert not check.getexif() and check.size == (1680,945)
+        check.verify()
+    temp.replace(dest)
+    print(dest.name, dest.stat().st_size, sha(dest))
+
+
+# The full offline publication and the field-only ZIP share the same viewer.
+# Use a single routing table to preserve the embedded mesh and tiny preview.
+VIEW_LINKS = (
+    ('data-walk-local=""', 'data-walk-local="HZ2_Panorama.html"'),
+    ('href="./field/"', 'href="HZ2_Site.html"'),
+    ('href="https://loughshinny102.github.io/HZ2-Binjiang/walk/#skywalk"', 'href="HZ2_Panorama.html#skywalk"'),
+    ('href="https://loughshinny102.github.io/HZ2-Binjiang/album/"', 'href="../打开校园.html#gallery"'),
+)
+
+
+def field_links(html):
+    """The public site hosts the 3D model and field studies. Full releases also have local tours."""
+    html = re.sub(r'<a id="walk" .*?</a>', '', html, flags=re.S)
+    html = re.sub(r'<p id="walkNote">.*?</p>', '', html)
+    html = re.sub(r'<a id="(?:albumMore|arrivalAlbum)" .*?</a>', '', html)
+    html = re.sub(r'<a href="https://loughshinny102.github.io/HZ2-Binjiang/walk/#skywalk".*?</a>', '', html)
+    html = re.sub(r'(?m)^ +$', '', html)
+    return html.replace('也可直接查看图册，或从 GitHub 下载 GLB。', '也可以从 GitHub 下载 GLB 模型。')
+
+
+def standalone_explorer(data):
+    if VIEW_LINKS[0][1].encode() in data:
+        for single, local in VIEW_LINKS:
+            if local.encode() not in data:
+                raise ValueError('Incomplete offline viewer route ' + local)
+            data = data.replace(local.encode(), single.encode())
+        data = field_links(data.decode()).encode()
+    return data
+
+
+# This compact input is shared with the offline collision model. It is an
+# approximation for navigating the rendering, not a route survey.
+SURFACE = ROOT / 'assets/walk-surface.json'
+
+
+def refresh_ground():
+    """Regenerate the portable walking input after geometry and orthographic renders."""
+    from PIL import Image
+    from webicons import b64, down
+    grid = (ROOT/'work/walk.bin.gz').read_bytes()
+    meta = json.loads((ROOT/'evidence/walk-grid.json').read_bytes())
+    if hashlib.sha256(grid).hexdigest() != meta['sha256']:
+        raise ValueError('Regenerate the ground using src/walk_grid.py first.')
+    data = {k: meta[k] for k in ['x0','y0','w','h','dx','stops','sha256']}
+    data['grid'] = b64(grid)
+    with Image.open(ROOT/'renders/03_ortho.png') as im:
+        assert im.size == (3840,2160) and im.text.get('Camera') == 'CAM_ortho'
+        x = lambda e: round(im.width*(.5+(e-27.1)/563))
+        y = lambda n: round(im.height*.5+im.width*(117-n)/563)
+        pic = im.crop((x(-138),y(240),x(284),y(-16))).convert('RGB')
+        pic.info.clear()
+        data['overview'] = down(pic,(1270,771))
+    temp = SURFACE.with_suffix('.pending')
+    temp.write_bytes((compact(data)+'\n').encode())
+    ground_data(temp)
+    temp.replace(SURFACE)
+
+
+def ground_data(path=SURFACE):
+    data = json.loads(path.read_bytes())
+    packed = base64.b64decode(data.pop('grid'),validate=True)
+    overview = data.pop('overview')
+    assert overview.startswith('data:image/webp;base64,UklGR')
+    assert hashlib.sha256(packed).hexdigest() == data['sha256']
+    grid = gzip.decompress(packed)
+    assert len(grid) == data['w']*data['h'] and len(data['stops'])==25
+    for row in data['stops']:
+        x,y = row['point']
+        i = int((x-data['x0'])/data['dx'])
+        j = int((y-data['y0'])/data['dx'])
+        h = grid[j*data['w']+i]
+        assert h and abs(h*.01-.25-row['ground']) < 1e-6
+    return data, packed, overview
+
+
+def walking_ui(template, native):
+    from webicons import icons, b64
+    data, packed, overview = ground_data()
+    a = native.index('<button class="card" id="walk"')
+    b = native.index('<div id="legend">',a)
+    hud = native[a:b].replace('id="walk"', 'id="foot"').replace('card', 'glass')
+    # The 360° shortcut already uses the ID "walk" in this viewer.
+    css = re.sub(r'#walk\b','#foot',(SRC/'stroll.css').read_text('utf8'))
+    syms = ''.join('<symbol id="i-'+k+'" viewBox="0 0 24 24">'+icons[k]+'</symbol>'
+                   for k in ('expand','orbit'))
+    return (template.replace('__STROLL__', css)
+            .replace('__FOOT_SYMBOLS__', syms)
+            .replace('__FOOT_HUD__', hud.replace('__OVERVIEW__',overview))
+            .replace('__GROUND_DATA__', compact(data))
+            .replace('__GROUND_GRID__', b64(packed)))
+
+
+def build(beside=False):
     if not MODEL.is_file():
         raise FileNotFoundError('Download the public standard GLB to model/HZ2_Binjiang.glb or rebuild it first.')
     TMP.mkdir(exist_ok=True, parents=True)
@@ -264,7 +398,18 @@ def build():
     from html import escape
     template = (SRC/'quickview.html').read_text('utf8').replace(
         '__NOTICE__', escape((MODULES/'three/LICENSE').read_text('utf8')))
-    approx = packed.stat().st_size + len(code.encode()) + sum((ROOT/'assets/sky'/f'{k}.jpg').stat().st_size*4/3
+    template = walking_ui(template, (SRC/'preview.html').read_text('utf8'))
+    cover = (ROOT / 'assets/arrival.jpg').read_bytes()
+    template = template.replace('__ARRIVAL__', base64.b64encode(cover).decode())
+    if beside:
+        for name in ('HZ2_Panorama.html','HZ2_Site.html'):
+            if not (PAGE.parent/name).is_file():raise FileNotFoundError('Generate '+name+' before using --beside')
+        for single, local in VIEW_LINKS:
+            if single not in template:raise ValueError('Missing link ' + single)
+            template = template.replace(single, local)
+    else:
+        template = field_links(template)
+    approx = packed.stat().st_size + len(code.encode()) + len(template.encode()) + sum((ROOT/'assets/sky'/f'{k}.jpg').stat().st_size*4/3
                                                            for k in ('sky', 'gold'))
     template = template.replace('__SIZE__', str(round(approx / 1e6)))
     head, tail = template.replace('__STYLE__', (SRC/'quickview.css').read_text('utf8')).replace(
@@ -275,14 +420,26 @@ def build():
         for k in ('sky', 'gold'):
             section(out, 'class="sky"', (ROOT/'assets/sky'/f'{k}.jpg').read_bytes())
         with packed.open('rb') as data:
-            shutil.copyfileobj(data, out, 1048576)
+            # Browser parsers can signal receipt before the final module executes.
+            # Each chunk is a complete, self-delimiting inert script element.
+            total, previous, received = packed.stat().st_size, 0, 0
+            for row in data:
+                out.write(row)
+                received += len(row)
+                portion = 48 * received // total
+                if portion >= previous + 2:
+                    assert row.rstrip().endswith(b'</script>')
+                    message = f'<script>document.getElementById("progress").value={portion}</script>\n'
+                    out.write(message.encode())
+                    previous = portion
+            assert received == total
         out.write(tail.encode('utf8'))
     assert temporary.stat().st_size < 95 * 2**20
     temporary.replace(PAGE)
     print(PAGE.name, PAGE.stat().st_size, sha(PAGE))
 
 
-def verify():
+def verify(beside=False):
     """Optional end-to-end verification through a real offline browser and SwiftShader."""
     from playwright.sync_api import sync_playwright
     from PIL import Image, ImageStat
@@ -300,6 +457,7 @@ def verify():
         binary = next((str(p) for p in browsers if p.is_file()), None)
         browser = pw.chromium.launch(executable_path=binary, headless=True, args=[
             '--disable-extensions', '--disable-background-networking', '--enable-webgl',
+            '--renderer-process-limit=1', '--num-raster-threads=1',
             '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         ctx = browser.new_context(offline=True, viewport={'width': 1240, 'height': 776},
                                   device_scale_factor=1, reduced_motion='reduce', has_touch=True)
@@ -308,6 +466,16 @@ def verify():
         p.on('request', lambda req: network.append(req.url) if req.url.startswith('http') else None)
         p.on('pageerror', lambda e: errors.append(str(e)[:240]))
         p.on('console', record)
+        routes = landmarks()['walk']
+        def check_walk(key, dusk=False):
+            link = p.locator('#walk')
+            if not beside:
+                assert not link.count() and not p.locator('#albumMore').count()
+                return
+            target = routes[key] + ('-dusk' if dusk else '')
+            assert link.is_visible() and link.get_attribute('href') == (
+                ('HZ2_Panorama.html#' if beside else 'https://loughshinny102.github.io/HZ2-Binjiang/walk/#') + target), key
+            assert '360°' in link.get_attribute('aria-label')
         p.goto(PAGE.as_uri()+'?verify=1#site-grandstand', wait_until='load')
         p.locator('#world[data-ready]').wait_for(state='attached')
         world = p.locator('#world')
@@ -324,6 +492,7 @@ def verify():
             bad = p.locator('#stops button,.actions,.brand,#rail,#dock').evaluate_all(
                 'els=>els.filter(e=>{const r=e.getBoundingClientRect();return r.left<-.1||r.right>innerWidth+.1||r.top<0||r.bottom>innerHeight}).map(e=>e.id||e.className)')
             assert not bad, (key, p.viewport_size, bad)
+            check_walk(key)
             target = TMP / (prefix+key+'.jpg')
             p.screenshot(path=str(target), type='jpeg', quality=92)
             with Image.open(target) as im:
@@ -333,14 +502,33 @@ def verify():
                 screenshots[target.name] = (w, h, round(stats.stddev[0], 2))
             print('Checked', target.name, flush=True)
 
+        plans = []
+        def check_plan(prefix=''):
+            p.locator('#compass').click()
+            p.wait_for_function("""()=>{const d=document.getElementById('world').dataset;
+                if(d.key!=='north'||!d.north||d.projection!=='orthographic')return false;
+                const info=JSON.parse(d.north);
+                return info.screen[0]===innerWidth&&info.screen[1]===innerHeight}""")
+            data = json.loads(world.get_attribute('data-north'))
+            w,h = data['screen']
+            frame = landmarks()
+            sw,sh = frame['stops'][0][8][-2:]
+            assert data['error']<.0001 and np.linalg.norm(np.asarray(data['eye'])-frame['planEye'])<1.e-5, data
+            assert np.linalg.norm(np.asarray(data['span'])-[max(sw,sh*w/h),max(sw*h/w,sh)])<1.e-5,data
+            plans.append(data)
+            snap('north', prefix)
+            print('Verified north plan centre and 18 projected points', data['error'], flush=True)
+
         from site_pose import VIEWS, pose
         from math import atan, degrees
         poses = {}
+        reprojections = {}
         for name in ['grandstand', *[k for k in VIEWS if k != 'grandstand']]:
             key = 'site-' + name
             if name != 'grandstand':
                 p.evaluate('key=>location.hash=key', key)
             p.locator('#world[data-key="'+key+'"]').wait_for(state='attached')
+            p.wait_for_function("k=>document.getElementById('world').dataset.clipKey===k",arg=key)
             values = world.evaluate('node=>({...node.dataset})')
             expected = pose(name)
             (width, height), _, _, params = VIEWS[name]
@@ -349,11 +537,40 @@ def verify():
             scale = max(1., min(1.45, expected['film']/(1240/776)))
             fov = degrees(2*atan(.5*width/expected['film']/params[6]*scale))
             assert error < 1e-6 and abs(float(values['fov']) - fov) < 1e-6, (name, error, values)
-            assert p.locator('#field').get_attribute('href') == 'https://loughshinny102.github.io/HZ2-Binjiang/field/#'+name
+            assert p.locator('#field').get_attribute('href') == ('HZ2_Site.html#' if beside else 'https://loughshinny102.github.io/HZ2-Binjiang/field/#')+name
+            check_walk(key)
             poses[name] = error
-            if name in ('grandstand', 'poolvault', 'canopy', 'timing', 'westcourt', 'redbrick'):
+            # Test 49 rays including off-centre points. The rendered projection
+            # must reproduce the calibrated camera across the whole film gate.
+            enu = np.array([[1,0,0,0],[0,0,1,0],[0,-1,0,0],[0,0,0,1]],float)
+            clip = np.asarray(json.loads(values['clip'])).reshape(4,4).T @ enu
+            inv = np.linalg.inv(expected['clip_from_world'])
+            frame = np.array([expected['film']/(1240/776),1])/scale
+            deltas = []
+            for i in np.linspace(-.95,.95,7):
+                for j in np.linspace(-.95,.95,7):
+                    projected = clip @ inv @ np.array([i,j,.996,1.])
+                    deltas.append(float(np.linalg.norm((projected[:2]/projected[3]-[i,j]*frame)*[620,388])))
+            reprojections[name] = max(deltas)
+            assert reprojections[name]<.0001,(name,reprojections[name])
+            if name in ('grandstand', 'poolvault', 'canopy', 'timing', 'westcourt', 'redbrick', 'courts'):
                 snap(key)
-        print('Checked site angles', len(poses), 'maximum delta', max(poses.values()), flush=True)
+            if name=='courts':
+                # A principal point well above the middle of this frame
+                # makes it an effective test of the copy-and-reopen path.
+                p.locator('#share').click()
+                shared = p.locator('#shareCode')
+                code = shared.input_value()
+                assert code.startswith('#v=') and len(code.split(','))==11
+                shared.fill(code.rsplit(',',3)[0]+',1,0,0')
+                p.locator('#go').click()
+                assert p.locator('#hint').inner_text()=='请检查视角码'
+                shared.fill(code)
+                p.locator('#go').click()
+                p.wait_for_function("()=>document.getElementById('world').dataset.clipKey==='free'")
+                again = np.asarray(json.loads(world.get_attribute('data-clip'))).reshape(4,4).T @ enu
+                assert np.max(np.abs(again-clip))<.0001
+        print('Checked site angles', len(poses), 'maximum delta', max(poses.values()), 'reprojection_px', max(reprojections.values()), flush=True)
         p.locator('#p-pool').click()
         snap('pool')
         p.locator('#share').click()
@@ -374,8 +591,19 @@ def verify():
         p.locator('#roof').check()
         p.keyboard.press('r')
         snap('all')
+        check_plan()
+        p.locator('#more').click()
+        p.locator('#share').click()
+        plan_code = share.input_value()
+        assert plan_code.startswith('#o=') and '/' not in plan_code
+        p.locator('#go').click()
+        assert world.get_attribute('data-key')=='free' and not p.locator('#linkBox').is_visible()
+        assert world.get_attribute('data-projection')=='orthographic'
+        p.keyboard.press('r')
+        p.locator('#world[data-projection="perspective"]').wait_for(state='attached')
         p.locator('#gold').click()
         assert p.locator('#gold').get_attribute('aria-pressed') == 'true'
+        check_walk('all', True)
         p.locator('#day').click()
         p.mouse.move(600, 345)
         p.mouse.down()
@@ -385,6 +613,7 @@ def verify():
         p.set_viewport_size({'width': 390, 'height': 844})
         p.locator('#p-all').tap()
         snap('all', 'mobile-')
+        check_plan('mobile-')
         p.locator('#p-grandstand').tap()
         snap('grandstand', 'mobile-')
         p.locator('#help').tap()
@@ -398,7 +627,7 @@ def verify():
         browser.close()
     assert not network and not errors, (network, errors)
     report = dict(page_sha256=sha(PAGE), model_sha256=sha(MODEL), browser=state, screenshots=screenshots, site_poses=poses,
-                  errors=errors, http=network)
+                  errors=errors, http=network, north=plans, site_reprojection_px=reprojections)
     (TMP/'checked.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), 'utf8')
     print('Verified', PAGE.name, len(screenshots), 'views, no external requests')
 
@@ -406,8 +635,14 @@ def verify():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--beside', action='store_true', help='Link to offline HZ2_Site and HZ2_Panorama beside this file.')
+    parser.add_argument('--refresh-cover', action='store_true', help='Regenerate assets/arrival.jpg from renders/01_cover.png.')
+    parser.add_argument('--refresh-ground', action='store_true', help='Regenerate the ground grid and north-up walking map from a source build.')
     args = parser.parse_args()
-    build()
+    if args.refresh_ground:
+        refresh_ground()
+    if args.refresh_cover:
+        refresh_cover()
+    build(args.beside)
     if args.check:
-        verify()
-
+        verify(args.beside)

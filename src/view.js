@@ -11,7 +11,7 @@ import {makeWalker} from './stroll.js';
 import {cameraKeys} from './camera_keys.js';
 let keys=null;
 const verifyKeys=new URLSearchParams(location.search).has('verify');
-import {contextScene} from './context.js';
+import {contextScene,gunzip} from './context.js';
 import {decodeOrbit} from './orbit_decode.mjs';
 import {position as solarPosition,lightStyle,glow,reflectionProbes,prepare,reflections,prepareVolume,prepareMetals} from './daylight.js';
 import {balance} from './photo_balance.js';
@@ -510,7 +510,7 @@ function bind(){
       }
       return;
     }
-    if(!inputsReady||e.target.closest?.('input,select,textarea'))return;
+    if(!inputsReady||e.isComposing||e.defaultPrevented||e.target.closest?.('input:not([type=checkbox]),select,textarea,[contenteditable=true]'))return;
     if(e.code==='KeyM'&&!e.repeat&&!walking()){e.preventDefault();ruler?.toggle();return}
     if(ruler?.active&&e.code==='Backspace'){e.preventDefault();ruler.undo();return}
     if(e.code==='KeyB'&&!e.repeat){e.preventDefault();capture?.open();return}
@@ -615,7 +615,7 @@ async function boot(){
     installFountain(root,glow);
     reflect=makeReflector(renderer,scene,camera,root);
     foliage=await prepareCanopy(scene,allTrees,sun);
-    walker=await makeWalker(__WALK_META__,camera,renderer.domElement,request,walkPosition,toast,hideCards,leaveWalk);
+    walker=await makeWalker(__WALK_META__,camera,renderer.domElement,request,walkPosition,toast,hideCards,leaveWalk,await gunzip('walkBinary'));
     try{
       ruler=makeRuler({db:__RULER_DATA__,camera,canvas:renderer.domElement,pickables,stop,hideCards,toast,request,visibility,walking,snapshot});
     }catch(err){console.error(err);$('meter').hidden=true}

@@ -66,12 +66,38 @@ dialog pre{white-space:pre-wrap;font:11px/1.58 ui-monospace,monospace;overflow-w
 .foot button{padding:9px 16px;border-radius:10px;background:#e9f0f5}
 .foot #copy{color:white;background:var(--brick)}
 #hint{margin-right:auto;font-size:13px}
-#loadScreen{background:radial-gradient(ellipse at 50% 40%,#f8fbfc,#dce8f0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-#loadScreen .seal{height:67px;width:54px}
-#progress{width:204px;height:4px;appearance:none;border:none;border-radius:5px;background:#d5e0e8;overflow:hidden;accent-color:var(--brick)}
-#progress::-webkit-progress-bar{background:#d5e0e8}
-#progress::-webkit-progress-value{background:var(--brick);transition:width .2s ease}
-#loading{font-size:13px;color:var(--muted);max-width:min(450px,85%);text-align:center}
+#loadScreen{display:grid;align-items:end;isolation:isolate;background:#27333a;color:#fff;overflow:auto;padding:clamp(24px,5.3vw,112px);padding-bottom:max(env(safe-area-inset-bottom),clamp(20px,6vh,88px))}
+#loadScreen .arrival,#loadScreen:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#loadScreen:after{content:"";z-index:-1;background:linear-gradient(to top,rgba(7,17,25,.89),rgba(7,17,25,.71) max(142px,21%),rgba(7,17,25,.08) max(320px,56%),transparent)}
+.welcome{display:flex;flex-direction:column;gap:11px;align-items:flex-start;max-width:min(545px,100%)}
+.openingName{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+#loadScreen .seal{height:43px;width:33px;fill:currentColor}
+#loadScreen h2{margin:0;line-height:1.36;font:600 clamp(22px,2.8vw,54px)/1.3 "Songti SC",STSong,SimSun,serif;letter-spacing:.085em;text-shadow:0 2px 15px #03091077}
+#progress{width:min(412px,100%);height:3px;appearance:none;border:none;border-radius:0;background:#fff5;overflow:hidden;accent-color:#ffbc85}
+#progress::-webkit-progress-bar{background:transparent}
+#progress::-webkit-progress-value{background:#ffbc85;transition:width .16s linear}
+#progress::-moz-progress-bar{background:#ffbc85}
+#loadScreen #loading,#loadSupport{font-size:14px;color:#fff;margin:1px 0;letter-spacing:.02em}
+#loadScreen .shortcuts{color:#f0f2f4;padding:0;text-align:left}
+#loadScreen nav{display:flex;gap:clamp(15px,2.2vw,38px);align-items:center}
+#loadScreen nav a{display:inline-block;padding:10px 0;color:white;font-size:13px;text-decoration:none;white-space:nowrap}
+#loadScreen nav a:hover{color:#ffbc85;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){
+  #loadScreen:after{background:linear-gradient(to top,rgba(6,16,25,.93),rgba(6,16,25,.66) 210px,transparent 66%)}
+  #loadScreen .arrival{object-position:52% center}
+  #loadScreen .seal{height:33px;width:25px}
+  .openingName{gap:10px}.welcome{gap:8px}
+  #loadScreen .shortcuts{display:none}#loadScreen nav a,#loadScreen #loading{font-size:12px}
+}
+@media(max-height:430px){
+  #loadScreen:after{background:linear-gradient(to top,rgba(6,16,25,.93),rgba(6,16,25,.59) 38%,rgba(6,16,25,.03) 89%,transparent)}
+  #loadScreen{padding-top:8px;padding-bottom:max(env(safe-area-inset-bottom),8px)}
+  .openingName{margin:0;gap:10px}
+  #loadScreen .seal{height:30px;width:22px}
+  #loadScreen .shortcuts{display:none}
+  .welcome{gap:6px}
+  #loadScreen h2{font-size:21px}
+}
 @media(hover:hover){button:hover,.tools button:hover,.items button:hover{color:var(--brick)}.glass:hover:is(button){background:white}#stops button:not([aria-current]):hover,.tools button:hover,.items button:hover,.close:hover{background:#1d31490c}}
 @media(max-width:1170px){
   #stops button{padding-inline:clamp(9px,1.03vw,13px);font-size:13px}
@@ -143,7 +169,7 @@ dialog pre{white-space:pre-wrap;font:11px/1.58 ui-monospace,monospace;overflow-w
 .links a{text-underline-offset:4px;margin-right:17px}
 .shortcut,.shortcuts,#loadScreen a{font-size:12px}
 .shortcuts{color:var(--muted);text-align:center;padding:0 12px}
-@media(max-width:736px),(max-height:570px){.repo{display:none}}
+@media(max-width:805px),(max-height:570px){.repo{display:none}}
 @media(max-height:390px){#loadScreen{gap:8px}}
 
 #footer span{background:#f7fafcb5;border-radius:5px;padding:0 4px;text-shadow:none;font-weight:500}
@@ -161,3 +187,58 @@ dialog pre{white-space:pre-wrap;font:11px/1.58 ui-monospace,monospace;overflow-w
 @media(max-height:570px) and (orientation:landscape){.field{line-height:30px;padding-inline:5px}}
 @media(max-height:570px) and (max-width:540px) and (orientation:landscape){.field{display:none}}
 
+#walk{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:0 14px;height:46px;border-color:#ffffff69;color:#fff;background:var(--brick);font-size:14px;font-weight:620;text-decoration:none}
+#walk svg{width:22px;height:22px}
+#walk:hover{background:#813321}
+#walk:focus-visible{outline:3px solid #1975ac;outline-offset:3px}
+@media(max-width:710px){.modes span{display:none}}
+@media(max-height:570px) and (orientation:landscape){#walk{height:40px}}
+@media(max-width:620px){#walk{height:44px;font-size:13px;padding:0 10px;gap:4px}#walk svg{width:19px}}
+@media(max-width:493px){
+  .brand{line-height:1.18;font-size:13px;padding:4px 8px}
+  .brand .split{display:none}
+  .brand .school{display:block;font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.17em}
+}
+@media(max-width:410px){#walk{padding:0 9px}#walk svg{display:none}}
+@media(max-width:358px){#walk{padding:0 6px;font-size:12px}.actions{gap:3px}.brand{padding-inline:6px}}
+@media(max-width:319px){.bar{left:4px;right:4px;gap:2px}.items button,.modes button{width:28px}.modes,.items{padding:1px}}
+
+/* Ground view uses the map, marker, controls and joystick from the detailed scene. */
+:root{--accent:var(--brick);--faint:var(--muted);--inset:max(env(safe-area-inset-left),var(--gap))}
+#foot{left:var(--inset);top:calc(max(env(safe-area-inset-top),var(--gap)) + 78px);gap:7px}
+#foot svg{color:var(--brick)}
+#footToast{position:absolute;bottom:105px;left:50%;transform:translateX(-50%);font-size:13px;line-height:1.55;padding:7px 15px;pointer-events:none;text-align:center;max-width:90vw}
+#walkHUD .walkControls,#walkHUD #mapDismiss{pointer-events:auto}
+#walkHUD .walkControls button{gap:7px}
+.walking #rail #resetView,.walking #footer span:first-child,.walking #dock{display:none}
+.walking #footer{justify-content:flex-end}
+#walkHUD #mapPane button{padding:0}
+#walkHUD #walkSelect{width:100%}
+#walkHUD .readings{gap:5px}
+#walkHUD #navigator{overflow:hidden}
+#walkHUD.expanded #navigator{background:#f9fcff}
+#walkHUD.expanded #mapDismiss{border-radius:0}
+#walkHUD #walkExit{background:var(--brick);color:white}
+#walkHUD #walkExit:hover{background:#823525}
+@media(pointer:coarse),(max-width:760px),(max-height:525px){
+  #walkHUD:not(.expanded) #navigator{right:max(env(safe-area-inset-right),var(--gap))}
+  #walkHUD .walkControls{top:calc(max(env(safe-area-inset-top),var(--gap)) + 76px)}
+  #footToast{bottom:auto;top:28%;width:max-content;max-width:68vw;font-size:12px}
+  .walking #rail{top:40%}
+  .walking #options{z-index:2}
+}
+@media(max-width:620px),(max-height:570px) and (orientation:landscape){
+  #foot,#walkHUD .walkControls{top:calc(max(env(safe-area-inset-top),var(--gap)) + 54px)}
+  #foot{height:36px}
+}
+@media(max-height:699px) and (max-width:760px),(max-height:570px){
+  .walking #rail{display:none}
+  #walkHUD:not(.expanded) #navigator{bottom:25px}
+}
+@media(max-height:480px){
+  #walkHUD #joystick{left:var(--inset)}
+  #walkHUD.expanded #navigator{width:min(92vw,calc((100dvh - 85px)*1.648))}
+  #walkHUD.expanded #navigator p{display:none}
+  #footToast{top:calc(var(--gap) + 55px);left:55%;max-width:46vw}
+}
+@media(max-height:370px) and (max-width:520px){#footToast{display:none}}

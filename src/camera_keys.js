@@ -14,7 +14,7 @@ export function cameraKeys({camera,controls,lower,upper,plan,allowed,begin,reque
   }
   function key(e){
     if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return false;
-    if(e.target.closest?.('textarea,select,input,[contenteditable=true],dialog'))return false;
+    if(e.target.closest?.('textarea,select,input:not([type=checkbox]),[contenteditable=true],dialog'))return false;
     const code=e.code;
     if(code==='ShiftLeft'||code==='ShiftRight'){
       if(run)boost=true;
@@ -27,7 +27,7 @@ export function cameraKeys({camera,controls,lower,upper,plan,allowed,begin,reque
       begin();run=true;
       // A short tap still moves on slow hardware, even when the two key
       // events arrive before the first scheduled animation frame.
-      last=performance.now()-1000/60;
+      last=0;
     }
     held.add(code);taps.add(code);boost=e.shiftKey;request();
     return true;
@@ -43,7 +43,7 @@ export function cameraKeys({camera,controls,lower,upper,plan,allowed,begin,reque
     if(!allowed()){clear();return false}
     const on=k=>Number(held.has(k)||taps.has(k));
     const ahead=on('KeyW')-on('KeyS'), side=on('KeyD')-on('KeyA');
-    const dt=clamp((time-last)*.001,taps.size?1/60:0,.095);
+    const dt=last?clamp((time-last)*.001,taps.size?1/60:0,.095):1/60;
     last=time;taps.clear();
     const norm=Math.hypot(ahead,side);
     if(norm>0&&dt>0){
@@ -52,7 +52,7 @@ export function cameraKeys({camera,controls,lower,upper,plan,allowed,begin,reque
       axis.multiplyScalar(1/Math.max(r,.0001));
       const yaw=controls.getAzimuthalAngle();
       right.set(Math.cos(yaw),0,-Math.sin(yaw));
-      const map=plan()||Math.abs(axis.y)>.9999;
+      const map=plan();
       if(map){
         // Zoom is a separate action on the orthographic plan.
         front.set(-Math.sin(yaw),0,-Math.cos(yaw));
@@ -92,7 +92,7 @@ export function cameraKeys({camera,controls,lower,upper,plan,allowed,begin,reque
   addEventListener('pagehide',clear);
   document.addEventListener('visibilitychange',clear);
   document.addEventListener('focusin',e=>{
-    if(e.target.closest?.('textarea,select,input,[contenteditable=true],dialog'))clear();
+    if(e.target.closest?.('textarea,select,input:not([type=checkbox]),[contenteditable=true],dialog'))clear();
   });
   return {key,step,clear,get active(){return run}};
 }
