@@ -2,6 +2,12 @@
 
 欢迎指出建筑、植被和场地的变化，也欢迎修正代码、图纸与许可说明。公开讨论请聚焦建筑外观，避免发布可辨识的学生、人名、证件、车牌或出入记录。
 
+## 怎样参与
+
+发现偏差可以直接[提问题](https://github.com/Loughshinny102/HZ2-Binjiang/issues/new/choose)。想动手修改，可以 [Fork 项目](https://github.com/Loughshinny102/HZ2-Binjiang/fork)，在自己的分支上修改，再向本仓库的 `main` 提交 [Pull Request](https://github.com/Loughshinny102/HZ2-Binjiang/compare)。这两种方式都不需要仓库写入权限。
+
+建议一个改动聚焦一栋楼、一个场地或一个功能。代码改动写清测试过的浏览器和操作，建模改动附上相同视角的前后对照。优先提交可复建的源文件，避免把整套渲染图和模型压进提交历史。
+
 ## 报告一处偏差
 
 1. 从[旋转校园](https://loughshinny102.github.io/HZ2-Binjiang/)选择地标。用分享按钮复制视角链接。看台、球棚、泳馆等位置也有[固定机位对照](https://loughshinny102.github.io/HZ2-Binjiang/field/)。
