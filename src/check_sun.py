@@ -80,7 +80,7 @@ def check():
         assert p.locator('#solarBtn').get_attribute('aria-pressed')=='true'
         p.keyboard.press('2');screen('gate-evening')
         p.keyboard.press('3');screen('entry-evening')
-        p.keyboard.press('s');one(1170);p.keyboard.press('Escape')
+        p.keyboard.press('l');one(1170);p.keyboard.press('Escape')
         p.keyboard.press('4');screen('studies-night')
         export('model-capture')
         p.locator('#sun').click()

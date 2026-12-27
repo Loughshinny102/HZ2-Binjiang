@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import * as T from 'three';
+import {cameraKeys} from './camera_keys.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 const $ = id => document.getElementById(id);
@@ -13,6 +14,8 @@ const rad = Math.PI/180;
 const objects=[], targets=[], options=['trees','roof','west','shade'];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const verify = new URLSearchParams(location.search).has('verify');
+const pivotFloor=V(-259,278,.06),pivotCeiling=V(306,-29,86);
+let keys;
 let renderer, cam, scene, control, sky, sun, plane, lights=[], materials=[], busy=true, frame=0;
 let chosen=0, other=false, site='', gold=false, free=false, flying=null, shadow=true, stopped=false, refresh=0;
 const bytes = node => {
@@ -240,6 +243,11 @@ function start(){
   control.rotateSpeed=.54;control.zoomSpeed=1.22;control.panSpeed=.8;
   control.enableDamping=!reduced;control.dampingFactor=.185;
   control.enabled=false;control.update();
+  keys=cameraKeys({camera:cam,controls:control,lower:pivotFloor,upper:pivotCeiling,
+    plan:()=>false,
+    allowed:()=>control.enabled&&!busy&&!stopped&&!document.querySelector('dialog[open]'),
+    begin:()=>{manual();closeOptions()},request,finish:()=>{shadow=true}});
+
   control.addEventListener('change',request);
   control.addEventListener('start',()=>{manual();closeOptions()});
   control.addEventListener('end',()=>{shadow=true;request()});
@@ -327,8 +335,10 @@ function paint(now){
     if(value>=1){flying=null;shadow=true}
   }
   const moving=control.update();
+  const driving=keys.step(now);
+  if(driving&&control.getDistance()<249&&sun.target.position.distanceTo(control.target)>14)shadow=true;
   const old=control.target.clone();
-  control.target.clamp(V(-259,278,.06),V(306,-29,86));
+  control.target.clamp(pivotFloor,pivotCeiling);
   cam.position.add(control.target).sub(old);
   if(cam.position.y<.45){cam.position.y=.45;cam.lookAt(control.target)}
   const dist=control.getDistance();
@@ -348,12 +358,13 @@ function paint(now){
   }
   renderer.render(scene,cam);
   $('needle').style.transform='rotate('+control.getAzimuthalAngle()+'rad)';
+  if(verify)root.dataset.rig=JSON.stringify([cam.position.toArray(),control.target.toArray(),keys.active]);
   root.dataset.frames=String(++refresh);
-  if(flying||moving)request();
+  if(flying||moving||driving)request();
 }
 
 function untween(){
-  flying=null;
+  keys?.clear();flying=null;
   control.enableDamping=false;control.update();control.enableDamping=!reduced;
 }
 function manual(){
@@ -543,7 +554,7 @@ function bind(){
     updateLight(id==='gold');
     mark(free?encode().slice(1):(site?'site-'+site:stops[chosen][other?5:0])+(gold?'-gold':''));
   };
-  $('help').onclick=()=>{closeOptions();$('about').showModal()};
+  $('help').onclick=()=>{keys.clear();closeOptions();$('about').showModal()};
   for(const dialog of document.querySelectorAll('dialog')){
     dialog.querySelector('.close').onclick=()=>dialog.close();
     dialog.addEventListener('click',e=>{
@@ -555,7 +566,7 @@ function bind(){
   const online=location.origin==='https://loughshinny102.github.io';
   const url=online?location.origin+location.pathname:'';
   $('share').onclick=()=>{
-    closeOptions();
+    keys.clear();closeOptions();
     code.value=url+encode();$('hint').textContent='';
     $('linkBox').showModal();code.focus();code.select();
   };
@@ -577,7 +588,8 @@ function bind(){
   addEventListener('hashchange',()=>{if(!busy&&!read(location.hash,true))go(0)});
   addEventListener('keydown',e=>{
     if(busy||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]'))return;
-    if(e.key==='Escape'){closeOptions();return}
+    if(e.key==='Escape'){keys?.clear();closeOptions();return}
+    if(keys?.key(e))return;
     if(/^[1-8]$/.test(e.key))go(Number(e.key)-1);
     if(e.code==='KeyR')go(0);
     if(e.code==='KeyN')go(0,true);

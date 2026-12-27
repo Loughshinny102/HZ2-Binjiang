@@ -78,7 +78,7 @@ skies=json.loads((root/'evidence/sky-lights.json').read_bytes())
 for key,spec in skies.items():
     spec['url']='data:image/jpeg;base64,'+b64((root/'assets/sky'/(key+'.jpg')).read_bytes())
 tpl=tpl.replace('__ORIGINAL_SKY__',json.dumps(skies,ensure_ascii=False,separators=(',',':')))
-for name in ('frame_compare.js','ruler.js','daylight.js','stroll.js','context.js','mirror.js','photo_balance.js','canopy.js','glints.js','window_lights.js','capture.js'):shutil.copyfile(s/name,dev/name)
+for name in ('camera_keys.js','frame_compare.js','ruler.js','daylight.js','stroll.js','context.js','mirror.js','photo_balance.js','canopy.js','glints.js','window_lights.js','capture.js'):shutil.copyfile(s/name,dev/name)
 shutil.copyfile(s/'orbit_decode.mjs',dev/'orbit_decode.mjs')
 shutil.copyfile(s/'fountain.js',dev/'fountain.js')
 (dev/'view.js').write_text(view,'utf8')

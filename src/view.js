@@ -8,6 +8,9 @@ import {prepareCanopy} from './canopy.js';
 import {bindWindows,facadeMirror} from './window_lights.js';
 let reflect=null,foliage=null,facade=null;
 import {makeWalker} from './stroll.js';
+import {cameraKeys} from './camera_keys.js';
+let keys=null;
+const verifyKeys=new URLSearchParams(location.search).has('verify');
 import {contextScene} from './context.js';
 import {decodeOrbit} from './orbit_decode.mjs';
 import {position as solarPosition,lightStyle,glow,reflectionProbes,prepare,reflections,prepareVolume,prepareMetals} from './daylight.js';
@@ -53,6 +56,7 @@ function walkPosition(key,title){
   $('subtitle').textContent='地面漫游 · 附近的全景站点';
 }
 function enterWalk(at){
+  keys?.clear();
   if(!inputsReady||!walker)return;
   ruler?.toggle(false);
   if(walking()){if(at)walker.jump(at);return}
@@ -139,6 +143,7 @@ function view(i,smooth=true){
   if(smooth)$('dock').children[i].scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'instant':'smooth'});
 }
 function setView(a,az,el,width,minH,smooth=true) {
+  keys?.clear();
   if(!controls)return;
   standardView();delete $('world').dataset.fromFrame;
   const target=V(...a);
@@ -160,7 +165,7 @@ function zoom(s){
   camera.position.copy(controls.target).add(p.multiplyScalar(s));
   controls.update();request();
 }
-function toggleSpin(v){if(walking()&&v)return;spin=!!v;pressed('spin',spin);if(spin){fly=null;request()}}
+function toggleSpin(v){if(walking()&&v)return;if(v)keys?.clear();spin=!!v;pressed('spin',spin);if(spin){fly=null;request()}}
 function visibility(){
   const trees=$('trees').checked,west=$('west').checked,roof=$('roof').checked;
   westBase.visible=west;
@@ -345,7 +350,9 @@ function update(now){
     const prev=controls.target.clone();
   controls.target.clamp(new T.Vector3(-263,.01,-269),new T.Vector3(310,85,28));
   camera.position.add(controls.target).sub(prev);
-    moving=controls.update();dist=controls.getDistance();
+    const shifted=controls.update(),driving=keys.step(now);
+    moving=shifted||driving;dist=controls.getDistance();
+    if(driving&&dist<243&&sun.target.position.distanceTo(controls.target)>14)shadowDirty=true;
 
 
     camera.near=Math.max(.089,dist*.022);
@@ -372,6 +379,7 @@ function update(now){
   reflect?.(dynamic);
   facade?.(dynamic);
   renderer.render(scene,camera);
+  if(verifyKeys)$('world').dataset.rig=JSON.stringify([camera.position.toArray(),controls.target.toArray(),keys.active]);
   north();placeLabels();ruler?.paint();
   if(fly||spin||moving)request();
 }
@@ -426,6 +434,10 @@ function init(){
   controls.dampingFactor=.146;controls.minDistance=3.33;controls.maxDistance=2800;controls.minPolarAngle=.00043;controls.maxPolarAngle=1.558;
   controls.screenSpacePanning=true;controls.zoomSpeed=1.12;controls.rotateSpeed=.48;controls.panSpeed=.74;
   controls.target.copy(V(20,118,4));controls.update();
+  keys=cameraKeys({camera,controls,lower:V(-263,269,.01),upper:V(310,-28,85),plan:()=>false,
+    allowed:()=>controls.enabled&&inputsReady&&!loading&&!walking()&&$('viewer').hidden&&!$('take').open&&!exportBusy,
+    begin:()=>{stop();hideCards();setInfo(-1);delete $('world').dataset.fromFrame},
+    request,finish:()=>{shadowDirty=true}});
   controls.addEventListener('change',request);
   controls.addEventListener('start',()=>{held=true;stop();panel('layers',false);panel('about',false);request()});
   controls.addEventListener('end',()=>{held=false;shadowDirty=true;setInfo(-1);request()});
@@ -491,7 +503,7 @@ function bind(){
     }
     if(e.key==='Escape'){
       const open=!$('layers').hidden||!$('about').hidden||!$('solarBox').hidden;
-      hideCards();stop();
+      keys?.clear();walker?.clearKeys();hideCards();stop();
       if(!open&&ruler?.active){ruler.toggle(false);return}
       if(!open&&walking()){
         if(walker.expanded)walker.hideMap();else leaveWalk()
@@ -503,8 +515,8 @@ function bind(){
     if(ruler?.active&&e.code==='Backspace'){e.preventDefault();ruler.undo();return}
     if(e.code==='KeyB'&&!e.repeat){e.preventDefault();capture?.open();return}
     if(e.code==='KeyF'&&!e.repeat){e.preventDefault();toggleWalk();return}
-    if(walker?.key(e))return;
-    if(!walking()&&(e.key==='s'||e.key==='S'))solarOpen();
+    if(walker?.key(e)||keys?.key(e))return;
+    if(!walking()&&e.code==='KeyL'&&!e.repeat)solarOpen();
     if(e.key==='p'||e.key==='P')snapshot();
     if(e.key==='r'||e.key==='R')view(0);
     if(e.key==='n'||e.key==='N')view(7);
@@ -532,7 +544,7 @@ function gallery(flag){
   if(!flag)frameCompare?.deactivate();
   $('viewer').hidden=!flag;
   if(flag){
-    toggleSpin(false);walker?.clearKeys();
+    keys?.clear();toggleSpin(false);walker?.clearKeys();
     if(!$('thumbs').children.length)lightbox.forEach((item,i)=>{
       const b=doc.createElement('button');b.title=item.name;b.ariaLabel=item.name;
       const img=doc.createElement('img');img.alt=item.name;img.src=item.thumb;b.append(img);

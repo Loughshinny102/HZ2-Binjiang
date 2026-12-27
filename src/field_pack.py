@@ -44,7 +44,7 @@ def build(dst):
     for n in ('LICENSE','LICENSES.md','THREE-LICENSE.txt','requirements.txt',
               'LICENSES/CC-BY-4.0.txt','LICENSES/CC0-1.0.txt','LICENSES/ODbL-1.0.txt','LICENSES/AGPL-3.0-or-later.txt'):
         files[n]=ROOT/n
-    for n in ('quickview.py','quickview.js','quickview.html','quickview.css','web_studies.py','field_pack.py','site_compare.py',
+    for n in ('quickview.py','quickview.js','camera_keys.js','quickview.html','quickview.css','web_studies.py','field_pack.py','site_compare.py',
               'site.html','site.js','site.css','site_angles.py','site_pose.py','site_edges.py','webicons.py',
               'cloud_light.py','publish_images.py','check_outputs.py','daylight.js','preview.html','osmdata.py',
               'rebuild.py','font_paths.py','produce.py','webdev/package.json','webdev/package-lock.json'):

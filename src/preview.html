@@ -201,7 +201,7 @@ __RULER_HTML__
 <header><div class="seg card">
 <button id="sun" aria-label="晴光" aria-pressed="true" title="晴光"><svg><use href="#i-sun"/></svg><span>晴光</span></button>
 <button id="eve" aria-label="夕照" aria-pressed="false" title="夕照"><svg><use href="#i-eve"/></svg><span>夕照</span></button>
-<button id="solarBtn" aria-label="日照模拟" aria-controls="solarBox" aria-expanded="false" aria-pressed="false" title="自选日期与时间"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="sun-label">日照</span></button>
+<button id="solarBtn" aria-label="日照模拟" aria-controls="solarBox" aria-expanded="false" aria-pressed="false" title="日照模拟 · L"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="sun-label">日照</span></button>
 </div><a class="card" id="around" title="全景漫游" href="HZ2_Panorama.html"><svg><use href="#i-orbit"/></svg>360°<span>漫游</span></a><button id="photos"><svg><use href="#i-gallery"/></svg>渲染图集</button></header>
 <section class="panel card" id="solarBox" hidden>
   <h2>日照模拟<small>杭州 · 北京时间</small><button title="关闭" aria-label="关闭日照设置" data-close="solarBox"><svg><use href="#i-x"/></svg></button></h2>
@@ -249,9 +249,9 @@ __RULER_HTML__
 <p>在图集内选「三维对照」或按 <kbd>C</kbd>，拖动分界线比较同机位的成片和模型。按 <kbd>O</kbd> 从这里旋转。</p>
 <p>左键拖动旋转，右键拖动平移，滚轮缩放。触屏用单指旋转，双指平移或缩放。双击模型可移到该处。</p>
 <p>点击标注或按数字键 1 至 9 切换视角。按 <kbd>R</kbd> 回到全景，<kbd>N</kbd> 切换正北俯视，<kbd>Esc</kbd> 退出当前面板。</p>
-<p>按 <kbd>F</kbd> 进入步行，拖动环顾，用 <kbd>W A S D</kbd> 或屏幕摇杆移动，<kbd>Shift</kbd> 快走。左右方向键转身。按 <kbd>Esc</kbd> 返回。小地图可切换地点。步行只模拟模型中的地面通行。</p>
+<p><kbd>W</kbd> 沿视野前进，<kbd>S</kbd> 后退，<kbd>A</kbd> 和 <kbd>D</kbd> 左右平移。按 <kbd>F</kbd> 进入步行，拖动环顾，方向键或摇杆也可控制，<kbd>Shift</kbd> 快走。左右方向键转身。按 <kbd>Esc</kbd> 返回。小地图可切换地点。步行只模拟模型中的地面通行。</p>
 <p>按 <kbd>M</kbd> 开关量距。点两个表面，查看构件名、水平距离、高差和直线距离。相机按钮保存标注图。高度从模型零面起算，数值为估算。虚线表示水平和竖直投影。</p>
-<p>顶部的时钟可更改日照日期与时间。环绕查看时按 <kbd>S</kbd> 打开日照设置，按 <kbd>P</kbd> 快速存图。用下载按钮或 <kbd>B</kbd> 选择画幅、保存机位并交给 Blender。将机位 JSON 拖回网页可继续取景。日照模式中的阴影按模型估计，亮度、窗灯和天空为艺术设定。</p>
+<p>顶部的时钟可更改日照日期与时间。环绕查看时按 <kbd>L</kbd> 打开日照设置，按 <kbd>P</kbd> 快速存图。用下载按钮或 <kbd>B</kbd> 选择画幅、保存机位并交给 Blender。将机位 JSON 拖回网页可继续取景。日照模式中的阴影按模型估计，亮度、窗灯和天空为艺术设定。</p>
 <p>这是根据校园公开影像和地图制作的室外展示模型。西区依据迁校前的航拍复原。建筑高度、细部和种植按可见资料推定。浏览时使用轻量植被和实时光照，图集和 360° 漫游均由同一工程渲染。将两个 HTML 保存在同一目录，可在三维和全景间切换。相邻的 detail 文件夹提供 8K 纹理。</p>
 <p class="muted">OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors · ODbL 1.0<br>校门题字参考 Huandy618 的 CC0 照片，题字权利另属原作者<br>材质来自 Poly Haven · CC0<br>实时模型使用 Three.js · MIT</p></section>
 <button class="card" id="walk" aria-label="步行漫游" title="步行漫游 · F" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 1-4 5-1.5 2.5 5L19 14m-7-6-2 6 4 3 1.5 5M10 13l-1 4-4 4"/></svg>步行<kbd>F</kbd></button>
@@ -282,7 +282,7 @@ __RULER_HTML__
 </div>
 <div id="legend"><div><span class="index" id="counter">01</span><span id="place">全校鸟瞰</span></div><p id="subtitle">东信大道 76 号</p></div>
 <nav id="dock" aria-label="预设视角"></nav>
-<div id="help"><p>拖动旋转　滚轮缩放<br>右键平移　双击定位</p><button class="card" id="infoBtn" aria-label="操作指南" aria-pressed="false" title="操作指南"><svg><use href="#i-info"/></svg></button></div>
+<div id="help"><p>WASD 移动　Shift 加速<br>拖动旋转　滚轮缩放</p><button class="card" id="infoBtn" aria-label="操作指南" aria-pressed="false" title="操作指南"><svg><use href="#i-info"/></svg></button></div>
 <p id="credits"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>　·　Poly Haven　·　Three.js</p>
 <div id="titleCap" role="status"></div></div>
 <div id="viewer" role="dialog" aria-label="渲染图集" aria-modal="true" hidden>
