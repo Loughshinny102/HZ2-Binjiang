@@ -30,6 +30,8 @@ CREDIT = (
     'https://github.com/Loughshinny102/HZ2-Binjiang/blob/main/LICENSES.md . '
     'Extract all five ZIP files to the same parent for offline navigation.'
 ).encode('ascii')
+# Fixed publication epoch for reproducible archives, independent of local file times.
+ZIP_EPOCH = (2026, 12, 26, 12, 0, 0)
 STORED = {'.jpg', '.png', '.webp', '.blend', '.exr', '.npz', '.pdf'}
 
 
@@ -93,7 +95,7 @@ def write_archive(target, top, files):
             src = ROOT / name
             check(src.is_file() and not src.is_symlink() and src.resolve().is_relative_to(ROOT), name)
             check(src.stat().st_size == size, name)
-            item = zipfile.ZipInfo(top + '/' + name, date_time=(1980, 1, 1, 0, 0, 0))
+            item = zipfile.ZipInfo(top + '/' + name, date_time=ZIP_EPOCH)
             item.external_attr = 0o100644 << 16
             item.create_system = 3
             item.file_size = size

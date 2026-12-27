@@ -14,7 +14,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+from datetime import datetime
 import hashlib
+import http.client
 import io
 import os
 from pathlib import Path
@@ -23,6 +25,7 @@ import shutil
 import stat
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -73,18 +76,53 @@ def receive(tag, name, output, cap):
     require(name == SUMS or name in FILES.values(), 'Unknown asset')
     url = f'{REPO}/releases/download/{tag}/{name}'
     op = urllib.request.build_opener(GitHubRedirects())
-    total = 0
-    with op.open(urllib.request.Request(url, headers={'User-Agent': 'HZ2-Binjiang-Reader/1'}), timeout=150) as stream:
-        require(stream.status == 200 and trusted(stream.url), 'Unexpected download response')
-        length = int(stream.headers.get('Content-Length', 0))
-        require(0 <= length <= cap, 'Asset exceeds download limit')
-        while data := stream.read(MB):
-            total += len(data)
-            require(total <= cap, 'Asset exceeds download limit')
-            output.write(data)
-            if total // (128 * MB) != (total - len(data)) // (128 * MB):
-                print(f'  {name}  {total / MB:.0f} MiB', flush=True)
-        require(total and (not length or total == length), 'Incomplete file ' + name)
+    # Retry transient failures within this run. Request the original GitHub
+    # URL on every attempt so redirect URLs can expire during a long transfer.
+    size = 0
+    for attempt in range(5):
+        start = output.tell()
+        headers = {'User-Agent': 'HZ2-Binjiang-Reader/1', 'Accept-Encoding': 'identity'}
+        if start:
+            headers['Range'] = f'bytes={start}-'
+        try:
+            with op.open(urllib.request.Request(url, headers=headers), timeout=150) as stream:
+                require(trusted(stream.url) and stream.status in (200, 206), 'Unexpected download response')
+                require(stream.headers.get('Content-Encoding', 'identity') == 'identity', 'Encoded response')
+                length = int(stream.headers.get('Content-Length', 0))
+                require(0 <= length <= cap, 'Asset exceeds download limit')
+                if stream.status == 206:
+                    m = re.fullmatch(r'bytes ([0-9]+)-([0-9]+)/([0-9]+)', stream.headers.get('Content-Range',''))
+                    require(start and m, 'Missing or unexpected range')
+                    first, last, whole = map(int, m.groups())
+                    require(first == start <= last < whole <= cap and (not size or whole == size)
+                            and (not length or last - first + 1 == length), 'Inconsistent partial response')
+                    size, end = whole, last + 1
+                else:
+                    # Some proxies ignore Range. A 200 contains a new complete
+                    # file and must never be appended to previously received data.
+                    if start:
+                        output.seek(0)
+                        output.truncate()
+                    size = end = length
+                while data := stream.read(MB):
+                    total = output.tell() + len(data)
+                    require(total <= (end or cap), 'Unexpected download size')
+                    output.write(data)
+                    if total // (128 * MB) != (total - len(data)) // (128 * MB):
+                        print(f'  {name}  {total / MB:.0f} MiB', flush=True)
+                if output.tell() and (not size or output.tell() == size):
+                    return
+        except urllib.error.HTTPError as err:
+            err.close()
+            if err.code not in (408, 429, 500, 502, 503, 504) or attempt == 4:
+                raise
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError):
+            if attempt == 4:
+                raise ValueError('Interrupted download ' + name) from None
+        if attempt < 4:
+            print(f'Retrying {name} at {output.tell() / MB:.1f} MiB', flush=True)
+            time.sleep(2 ** attempt)
+    raise ValueError('Incomplete file ' + name)
 
 
 def safe(name):
@@ -215,6 +253,11 @@ def unpack(folder, field=False):
                     with z.open(q) as src, out.open('xb') as dst:
                         shutil.copyfileobj(src, dst, MB)
                     require(out.stat().st_size == q.file_size and digest(out) == h, 'Corrupt file ' + rel)
+                    # The release stores one time for the checked master and its renders.
+                    # Extracting the model last must not invalidate every still image.
+                    if not field:
+                        stamp = datetime(*q.date_time).timestamp()
+                        os.utime(out, (stamp, stamp))
             print('Verified archive members', part.name, flush=True)
         require(not dest.exists() and not dest.is_symlink(), 'Destination exists')
         root.rename(dest)

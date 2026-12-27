@@ -73,5 +73,5 @@ if __name__=='__main__':
     report=verify(root)
     target=root/args.output
     if args.verify:assert json.loads(target.read_bytes())==report,'Check evidence is stale'
-    else:target.write_text(json.dumps(report,ensure_ascii=False,indent=1)+'\n','utf8')
+    else:target.write_text(json.dumps(report,ensure_ascii=False,indent=1)+'\n','utf8',newline='\r\n')
     print('OK',report['current_backboards'],'boards /',len(report['skylight_strips_y_m']),'skylights / roof gaps',report['clearance']['roof_lower_bound_m'])

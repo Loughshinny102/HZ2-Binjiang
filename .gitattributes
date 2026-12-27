@@ -2,6 +2,9 @@
 *.cmd text eol=crlf
 assets/** -text
 fonts/** -text
+evidence/august-sightline.json -text whitespace=cr-at-eol
+docs/album/index.html -text
+docs/walk/index.html -text
 references/** -text
 *.jpg -text
 *.png -text

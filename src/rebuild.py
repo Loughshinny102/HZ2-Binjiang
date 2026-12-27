@@ -66,7 +66,7 @@ def base():
     d=json.loads((W/'campus.json').read_text('utf8'))
     table=[q for q in d['cameras'] if q['key'] in PROD['keep']]
     assert len(table)==len(PROD['keep'])
-    (ROOT/'assets/cameras.json').write_text(json.dumps({'cameras':table},ensure_ascii=False,indent=1),'utf8')
+    (ROOT/'assets/cameras.json').write_text(json.dumps({'cameras':table},ensure_ascii=False,indent=1),'utf8',newline='\r\n')
     py('saplings')
     py('verify_geometry')
     py('check_sports')

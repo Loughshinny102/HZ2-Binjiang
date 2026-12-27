@@ -120,6 +120,6 @@ if __name__=='__main__':
         assert stored['third_roof_unit']['centre_occluded']
     else:
         dest.parent.mkdir(exist_ok=True,parents=True)
-        dest.write_text(raw,encoding='utf8')
+        dest.write_text(raw,encoding='utf8',newline='\r\n')
     print('Heqin',report['fit']['rmse_px'],'px. Residence',report['residence']['rmse_px'],
           'px. Dropping one band',report['omit_one_band_range_px'],'px. Third centre blocked',report['third_roof_unit']['centre_occluded'])

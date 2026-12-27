@@ -1,9 +1,12 @@
 """Local viewing utility. Diagnostic contact sheets only, excluded from deliverables."""
 import sys,glob,math
 from PIL import Image,ImageDraw, ImageFont
+from font_paths import ROOT, OPEN, OPEN_MODEL, font_dir
 names=sorted([f for a in sys.argv[5:] for f in glob.glob(a)])
 w,h,n=map(int,sys.argv[2:5]);canvas=Image.new('RGB',(w*n,(h+25)*math.ceil(len(names)/n)),'#dedede')
-font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',13)
+font_path=font_dir()/'arial.ttf'
+if OPEN or not font_path.is_file():font_path=ROOT/OPEN_MODEL['kai']
+font=ImageFont.truetype(str(font_path),13)
 d=ImageDraw.Draw(canvas)
 for i,f in enumerate(names):
     x=(i%n)*w;y=(i//n)*(h+25)
