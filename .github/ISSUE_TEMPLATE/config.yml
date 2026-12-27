@@ -1,8 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: 校园照片免账号投稿
+  - name: 私密投稿 · 免登录
     url: https://loughshinny102.github.io/HZ2-Binjiang/contribute/
-    about: 支持地图标记、遮挡个人信息、视频选帧和回执查询。照片默认仅供建模团队审核。
-  - name: 建筑外观照片公开投稿说明
-    url: https://github.com/Loughshinny102/HZ2-Binjiang/tree/main/contribute#公开与协作
-    about: 先阅读公开范围和表单状态。不要将私人原片上传至公开仓库。
+    about: 手机扫码投稿，默认仅供团队参考。
