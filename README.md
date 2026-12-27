@@ -2,6 +2,20 @@
 
 **[在线旋转校园](https://loughshinny102.github.io/HZ2-Binjiang/)**　·　[站上跑道看主看台](https://loughshinny102.github.io/HZ2-Binjiang/#site-grandstand)　·　[晴阴近景与轮廓](https://loughshinny102.github.io/HZ2-Binjiang/field/#grandstand)　·　[下载模型与近景](https://github.com/Loughshinny102/HZ2-Binjiang/releases) · [复建步骤](复建说明.md) · [资料来源](来源与使用.md) · [许可与署名](LICENSES.md)
 
+<a href="https://loughshinny102.github.io/HZ2-Binjiang/contribute/"><img src="contribute/qr.png" align="right" width="112" alt="扫码投稿校园照片"></a>
+
+## [校园照片 · 免账号投稿](https://loughshinny102.github.io/HZ2-Binjiang/contribute/)
+
+手机扫码或点击标题投稿，无需 GitHub 账号。按地点分组，每组最多 9 张。浏览器会移除元数据，上传长边不超过 4096 像素的照片副本。视频只提交选中的画面。默认仅供建模团队核对。
+
+[直接去原站](https://hez-binjiang-photo.scentedwatermelon4.chatgpt.site/) · [查询或撤回](https://hez-binjiang-photo.scentedwatermelon4.chatgpt.site/progress) · [离线打包](https://loughshinny102.github.io/HZ2-Binjiang/contribute/?offline=1) · [使用说明](contribute/README.md)
+
+网络不通时可先保存 ZIP，稍后在原站导入再提交。**收到私密回执才算在线送达。**
+
+**[GitHub 投稿 · 公开照片专用（模板合入后启用）](https://github.com/hsjv-Chai/hez-simulator/issues/new?template=campus-photo.yml)**　附件会公开。请只上传有权公开的建筑外观照，去掉定位信息，避开可识别的人物、车牌和室内隐私。
+
+<br clear="right">
+
 [![从东信大道一侧望向校园、钱塘江与远山。Blender Cycles 渲染](docs/gallery/01_cover.jpg)](https://loughshinny102.github.io/HZ2-Binjiang/)
 
 从南门的校名石到碎心湖，从教学楼的连廊到田径场的银色挑檐。项目以米为单位重建滨江本部、西区旧校舍和部分周边环境。下方画面均由同一套三维几何渲染。

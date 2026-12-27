@@ -8,6 +8,16 @@
 
 建议一个改动聚焦一栋楼、一个场地或一个功能。代码改动写清测试过的浏览器和操作，建模改动附上相同视角的前后对照。优先提交可复建的源文件，避免把整套渲染图和模型压进提交历史。
 
+## 投稿校园照片
+
+[免账号投稿](https://loughshinny102.github.io/HZ2-Binjiang/contribute/)或用手机扫描[投稿二维码](contribute/qr.png)，无需 GitHub 账号。我们与 [hez-simulator](https://github.com/hsjv-Chai/hez-simulator) 共用这个入口。请按地点分组，标明大致日期和朝向。浏览器会移除元数据，上传长边不超过 4096 像素的照片副本。视频只提交选中的画面。默认仅供建模团队核对，可另选授权公开引用。
+
+[直接去原站](https://hez-binjiang-photo.scentedwatermelon4.chatgpt.site/) · [查询或撤回](https://hez-binjiang-photo.scentedwatermelon4.chatgpt.site/progress) · [离线打包](https://loughshinny102.github.io/HZ2-Binjiang/contribute/?offline=1) · [使用说明](contribute/README.md)
+
+网络不通时可先保存 ZIP，稍后在原站导入再提交。**收到私密回执才算在线送达。**
+
+[GitHub 投稿 · 公开照片专用（模板合入后启用）](https://github.com/hsjv-Chai/hez-simulator/issues/new?template=campus-photo.yml) 只收有权公开的建筑外观照。附件会公开，请在上传前去除定位信息和可识别的个人信息，避开室内隐私。
+
 ## 报告一处偏差
 
 1. 从[旋转校园](https://loughshinny102.github.io/HZ2-Binjiang/)选择地标。用分享按钮复制视角链接。看台、球棚、泳馆等位置也有[固定机位对照](https://loughshinny102.github.io/HZ2-Binjiang/field/)。

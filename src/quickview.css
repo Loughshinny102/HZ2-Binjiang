@@ -242,3 +242,10 @@ dialog pre{white-space:pre-wrap;font:11px/1.58 ui-monospace,monospace;overflow-w
   #footToast{top:calc(var(--gap) + 55px);left:55%;max-width:46vw}
 }
 @media(max-height:370px) and (max-width:520px){#footToast{display:none}}
+.photo-post{display:flex;align-items:center;justify-content:center;height:46px;padding:0 14px;font-weight:600;color:var(--brick);text-decoration:none;white-space:nowrap}
+.photo-post:hover{background:#fff1eb}
+@media(max-width:620px){.photo-post{height:44px;padding:0 8px;font-size:13px}}
+@media(max-height:570px) and (orientation:landscape){.photo-post{height:40px}}
+@media(max-width:960px){#walk~.photo-post{position:absolute;left:116px;top:78px;height:39px}.walking #walk~.photo-post{display:none}}
+@media(max-width:760px){#walk~.photo-post{left:80px}}
+@media(max-width:620px),(max-height:570px) and (orientation:landscape){#walk~.photo-post{top:54px;height:36px}}
