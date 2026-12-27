@@ -189,6 +189,9 @@ h2{margin-top:-6px;font-size:14px}#desc{margin:0;line-height:1.8}#import{margin:
     #pinDock button{margin-top:3px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.photo-post{color:var(--orange);font-weight:600;border:1px solid #b4402855;border-radius:6px;padding:7px 10px}
+.photo-post:hover{background:#fff0e9}
+@media(max-width:460px){.photo-post{padding:7px 6px}#brand small{display:none}#brand em{display:block;height:0;visibility:hidden}}
 </style>
 </head>
 <body>
@@ -198,6 +201,7 @@ h2{margin-top:-6px;font-size:14px}#desc{margin:0;line-height:1.8}#import{margin:
     <span class="section">场地近景 <small>FIELD VIEWS</small></span>
     <nav aria-label="其他视图">
         <a href="https://github.com/Loughshinny102/HZ2-Binjiang"><svg><use href="#i-gallery"/></svg>源码</a>
+        <a class="photo-post" href="https://loughshinny102.github.io/HZ2-Binjiang/contribute/" target="_blank" rel="noopener noreferrer" aria-label="照片投稿（联网，在新标签页打开）" title="打开照片投稿页，无需 GitHub 账号">照片投稿</a>
         <a id="orbit" href="../index.html#site-grandstand" target="_blank" rel="noopener"><svg><use href="#i-orbit"/></svg>旋转模型</a>
     </nav>
 </header>

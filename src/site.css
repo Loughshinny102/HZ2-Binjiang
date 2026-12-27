@@ -181,3 +181,6 @@ h2{margin-top:-6px;font-size:14px}#desc{margin:0;line-height:1.8}#import{margin:
     #pinDock button{margin-top:3px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.photo-post{color:var(--orange);font-weight:600;border:1px solid #b4402855;border-radius:6px;padding:7px 10px}
+.photo-post:hover{background:#fff0e9}
+@media(max-width:460px){.photo-post{padding:7px 6px}#brand small{display:none}#brand em{display:block;height:0;visibility:hidden}}
