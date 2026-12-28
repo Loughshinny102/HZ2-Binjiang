@@ -25,6 +25,14 @@ LAST=END-.26
 NOSE=1.51
 TAIL=BACK+.68
 EDGE=END+.13
+# Longitudinal through route under the upper storey, in the stand's own
+# north / west coordinates. The width is an estimate from pedestrian use.
+INNER=BACK-8.188
+WALL=BACK-8.505
+LANE=(8.79,11.99)
+PORTAL=(8.685,12.01)
+GRADE=.034
+SOFFIT=2.664
 # Only used for the integrated LED, whose artwork lives in sports.py.
 SCREEN_Y=6.625
 SCREEN_Z=.57
@@ -206,14 +214,16 @@ def loggia(side):
             b(u,CORRIDOR+.81,BAND-.868,.294,.252,.019,'light')
             for offset in [1.47,5.97]:
                 b(x+side*offset,CORRIDOR+.863,BAND-.845,.068,1.711,.066,'joint')
-    # End bay returns along the side of the stand. A dark service entrance
-    # is visible behind the small two-tree bed on the northern end only.
-    B(end,side*(END-.425),CORRIDOR-.034,BACK,.017,BAND-.014,'brick')
+    # Keep the end returns and lintels. The dark part of the north
+    # photograph is the open end of the arcade, not an opaque door.
+    edge=side*(END-.425)
+    B(end,edge,CORRIDOR-.034,BACK,SOFFIT,BAND-.014,'brick')
+    B(end,edge,CORRIDOR-.034,PORTAL[0],.017,SOFFIT,'brick')
+    B(end,edge,PORTAL[1],BACK,.017,SOFFIT,'brick')
+    for u,v in ((PORTAL[0]-.08,PORTAL[0]+.006),(PORTAL[1]-.006,PORTAL[1]+.08)):
+        B(end,edge,u,v,.017,.247,'joint')
     B(end,side*(END-.446),CORRIDOR-.052,BACK,BAND-.019,BAND+.337,'stoneCap')
     with local(end,0,side*90):
-        if side>0:
-            b((BACK+CORRIDOR)/2+.956,-.047,1.202,1.636,.104,2.405,'inside')
-            b((BACK+CORRIDOR)/2+.961,-.111,1.152,1.444,.026,2.292,'joint')
         # Continue the end screen to the underside, including the curved spandrel.
         for u,v in pairwise(np.linspace(CORRIDOR-.073,BACK+.043,13)):
             pts=[(side*u,-.049,BAND+.337),(side*v,-.049,BAND+.337),
@@ -235,15 +245,14 @@ def court_facing():
     The separation of the openings is measured; unseen interiors are omitted.
     """
     span=2*END/13
-    soffit=2.664
+    soffit=SOFFIT
     sill,head=4.525,6.477
     half,offset=.774,1.141
-    wall=2.087
-    inner=2.978
+    wall=WALL
+    inner=INNER
     # From inside the courts x runs south and positive y enters the building.
     with local(0,BACK,180):
-        # Uninterrupted walking strip and the shadow line below the brickwork.
-        B(-END+.418,END-.418,-.015,inner+.009,-.021,.034,'run')
+        # Preserve lintel, soffit and the paired upper windows.
         B(-END+.04,END-.04,.002,inner+.041,soffit,DECK-.013,'brick')
         B(-END+.076,END-.076,.018,inner-.043,soffit-.039,soffit+.012,'joint')
         B(-END+.06,END-.06,.003,1.36,DECK-.016,sill,'brick')
@@ -265,7 +274,7 @@ def court_facing():
                 B(u-.023,u+.023,wall+.018,inner,.036,2.382,'limestone')
             for z in np.arange(.497,2.369,.477):
                 b(x,inner-.086,z,r-l,.013,.008,'stone')
-            b(x,wall+.419,2.367,r-l,.873,.031,'stoneCap')
+            b(x,(wall+inner)*.5,2.367,r-l,inner-wall+.006,.031,'stoneCap')
             door=x+side*.046
             b(door,inner-.149,1.041,.985,.136,2.009,'darkmetal')
             b(door,inner-.225,1.022,.877,.029,1.952,'joint')
@@ -330,6 +339,29 @@ def court_facing():
             if i in (3,6,9):
                 b(x-.588,-.078,soffit+.521,.247,.154,.517,'silver')
                 b(x-.588,-.166,soffit+.521,.204,.046,.468,'canopyF')
+
+def courtside_walk(col):
+    """Continuous level walk, edged in stone, meeting two different road grades."""
+    part(col,'司令台 · 球场侧南北通道',bevel=0)
+    a,b0=LANE
+    # Surfaces meet on their boundary, with no overlay on the ball court.
+    # Stone plinth and door thresholds both sit on the extended side bays.
+    B(-END,END,a,b0,-.154,GRADE,'road')
+    for l,r in ((BACK-INNER,a-.095),(b0+.095,BACK+.015)):
+        B(-END,END,l,r,-.154,GRADE,'run')
+    for l,r in ((a-.095,a),(b0,b0+.095)):
+        B(-END,END,l,r,-.154,GRADE,'stone')
+    # End approaches above the existing short pavement upstands. Positive
+    # x points north. The southern access has more change in level.
+    for side,length,street in ((1,1.84,-.066),(-1,2.36,-.112)):
+        edge=side*END
+        knee=side*(END+.09)
+        toe=side*(END+length)
+        for u,v,m in ((a-.095,a,'stone'),(a,b0,'road'),(b0,b0+.095,'stone')):
+            B(edge,knee,u,v,-.154,GRADE,m)
+            l,r,z0,z1=(knee,toe,GRADE,street) if side>0 else (toe,knee,street,GRADE)
+            mesh([(l,u,-.154),(r,u,-.154),(r,v,-.154),(l,v,-.154),
+                  (l,u,z0),(r,u,z1),(r,v,z1),(l,v,z0)],BOXF,m)
 
 def height(y,top=False):
     t=(y-NOSE)/(BACK+2.29-NOSE)
@@ -436,12 +468,13 @@ def build_stand(col,history_board):
         part(col,'司令台 · 砖廊',bevel=.012)
         # Interior mass recessed behind the arcade and shadowed back wall.
         B(-END+.017,END-.017,CORRIDOR+1.83,BACK-1.356,DECK-.013,TOP-1.994,'brick')
-        B(-END+.004,END-.004,CORRIDOR,BACK-2.978,.002,DECK-.013,'concrete')
+        B(-END+.004,END-.004,CORRIDOR,BACK-INNER,.002,DECK-.013,'concrete')
         B(-END+.007,END-.007,CORRIDOR-.022,CORRIDOR+1.92,DECK-.044,DECK,'steps')
         B(-END+.045,END-.045,CORRIDOR+.129,CORRIDOR+1.96,BAND+.27,TOP-.831,'gun')
         for side in [-1,1]:
             loggia(side)
         court_facing()
+        courtside_walk(col)
         part(col,'司令台 · 阶梯看台与石栏',bevel=.006)
         B(-END+.016,END-.016,.078,BACK-.018,-.158,.012,'run')
         for side in [-1,1]:seats(side)
