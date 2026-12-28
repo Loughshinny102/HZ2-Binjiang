@@ -29,6 +29,6 @@
 
 ## 维护
 
-本仓库维护[公开表单](../.github/ISSUE_TEMPLATE/campus-photo.yml)、二维码与 [Pages 入口](../docs/contribute/index.html)。[收件站源码](https://github.com/hsjv-Chai/hez-simulator/tree/feature/campus-photo/contribute/site)在合作仓库[评审中](https://github.com/hsjv-Chai/hez-simulator/pull/1)，合入后见[主分支](https://github.com/hsjv-Chai/hez-simulator/tree/main/contribute/site)。在源码目录执行 `npm ci` 与 `npm test`，将生成的 `dist/index.html` 原样同步至本仓库 `docs/contribute/index.html`。
+本仓库维护[公开表单](../.github/ISSUE_TEMPLATE/campus-photo.yml)、二维码与 [Pages 入口](../docs/contribute/index.html)。[收件站源码](https://github.com/hsjv-Chai/hez-simulator/tree/feature/campus-photo/contribute/site)在合作仓库[评审中](https://github.com/hsjv-Chai/hez-simulator/pull/1)，合入后见[主分支](https://github.com/hsjv-Chai/hez-simulator/tree/main/contribute/site)。在源码目录执行 `npm ci` 与 `npm test`，将 `dist/pages/index.html` 及其引用的 `dist/pages/picker/` 下两份 `.dat` 文件按原目录结构同步至本仓库 `docs/contribute/`。俯视图随页面加载，三维场景按需读取。选择室内位置时使用同一份室内模型文件，静态请求不包含房间名。
 
 [程序许可](../LICENSE) · [第三方许可](THIRD-PARTY.md) · [当前地图与三维来源](https://github.com/hsjv-Chai/hez-simulator/tree/feature/campus-photo/contribute/site/geometry) · [历史底图](map-meta.json)。照片的使用范围以投稿授权为准。
