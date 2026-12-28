@@ -9,9 +9,9 @@ body:
   - type: input
     id: place
     attributes:
-      label: 拍摄地点
-      description: 默认近期拍摄。旧照可在地点后补充年份。
-      placeholder: 例如，西看台
+      label: 照片里的位置
+      description: 可直接填写，也可[在校园地图上选点](https://loughshinny102.github.io/HZ2-Binjiang/contribute/?locate=1)后复制过来。默认近期拍摄，旧照可补年份。
+      placeholder: 例如，篮球场与西看台之间的南北通道
     validations:
       required: true
   - type: upload
