@@ -10,14 +10,10 @@ body:
     id: place
     attributes:
       label: 拍摄地点
-      placeholder: 例如，站在跑道北弯看西看台
+      description: 默认近期拍摄。旧照可在地点后补充年份。
+      placeholder: 例如，西看台
     validations:
       required: true
-  - type: input
-    id: date
-    attributes:
-      label: 大致时间（选填）
-      placeholder: 例如，2026 年秋
   - type: upload
     id: pictures
     attributes:
