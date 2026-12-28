@@ -28,24 +28,28 @@
 
 ## 看模型
 
+**看台后的小路**　[从南口向北](https://loughshinny102.github.io/HZ2-Binjiang/#f=107.832283,52.003283,0.45,-3,71,7)　·　[从北口向南](https://loughshinny102.github.io/HZ2-Binjiang/#f=108.688358,160.999921,-179.55,-3,71,7)　·　[修改前后剖面](docs/stand-walk.svg)
+
+进入后按住 **W** 即可走到另一头。现场确认篮球场和看台之间可以四五人并排通行，模型采用约 3.20 米的铺面宽度。棚下的墙线、铺装与两端接坡按邻近结构推定。
+
 [在跑道上步行](https://loughshinny102.github.io/HZ2-Binjiang/#walk-trackside)　·　[来到游泳馆旁](https://loughshinny102.github.io/HZ2-Binjiang/#walk-natatorium)　·　[正射总图](https://loughshinny102.github.io/HZ2-Binjiang/#north)　·　[参与建模和纠错](CONTRIBUTING.md)
 
 在线三维模型支持 **WASD**。拖动改变视角，**W** 沿当前视线前进，**S** 后退，**A** 和 **D** 向左、向右平移。按住 **Shift** 加速，按 **R** 回到全校，按 **N** 打开正射总图。
 
 按 **F** 切到地面步行，边拖动环顾边用 **WASD** 行走。手机上用左下角摇杆。展开小地图可选 25 个起点，分享按钮可复制当前步行位置和朝向。按 **Esc** 或再按 **F** 回到原视角。步行范围由模型估算。
 
-需要离线使用这一版，可[下载当前网页](https://github.com/Loughshinny102/HZ2-Binjiang/raw/refs/heads/main/docs/index.html)后用浏览器打开。下表的 v1.0.0 文件保留发布时的操作方式。
+需要离线使用这一版，可[下载当前网页](https://github.com/Loughshinny102/HZ2-Binjiang/raw/refs/heads/main/docs/index.html)后用浏览器打开。网页单文件、可编辑工程及 GLB 已更新至 v1.0.1。4K 近景包保留上一版内容。
 
 滚轮或双指缩放。下方可跳到 8 个地标，切换晴日和夕照。进入独立的「场地对照」页后，可以在 10 个近景之间切换。按 **L** 叠加建筑线稿，按 **W** 对照相同机位的晴天与阴天。按 **P** 可在模型上标出最多 6 个点，再[复制坐标反馈](CONTRIBUTING.md)。选入的照片只在当前页面使用，关闭后清除。
 
 | 直接下载 | 大小 | 适用场景 |
 | --- | ---: | --- |
-| [网页单文件](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/HZ2_Explore.html) | 47.8 MiB | 双击浏览，不用安装 Blender |
-| [可编辑工程](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/HZ2_Binjiang.blend) | 473.2 MiB | 重选相机、调整材质与布光 |
-| [标准三维模型](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/HZ2_Binjiang.glb) | 183.4 MiB | 导入其他引擎 |
-| [4K 场地近景包](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/HZ2_Field_4K.zip) | 244.7 MiB | 14 张原尺寸 PNG、10 张线稿、离线对照和旋转模型 |
+| [网页单文件](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.1/HZ2_Explore.html) | 49.4 MiB | 双击浏览，不用安装 Blender |
+| [可编辑工程](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.1/HZ2_Binjiang.blend) | 479.0 MiB | 重选相机、调整材质与布光 |
+| [标准三维模型](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.1/HZ2_Binjiang.glb) | 185.2 MiB | 导入其他引擎 |
+| [4K 场地近景包 · v1.0.0](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/HZ2_Field_4K.zip) | 244.7 MiB | 14 张原尺寸 PNG、10 张线稿、离线对照和旋转模型 |
 
-[复建校验记录](docs/verification.json)　·　[开放字体校验](docs/open-fonts.json)　·　[下载文件校验值](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.0/SHA256SUMS.txt)
+[通道和步行校验 · v1.0.1](docs/stand-walk.json)　·　[初版复建记录](docs/verification.json)　·　[开放字体校验](docs/open-fonts.json)　·　[下载文件校验值](https://github.com/Loughshinny102/HZ2-Binjiang/releases/download/v1.0.1/SHA256SUMS.txt)
 
 - **Blender**　打开 `HZ2_Binjiang.blend`，从 61 台相机中选取机位。文件内嵌贴图，使用 Cycles。可以直接查看模型，无需开启脚本自动执行。
 - **其他引擎**　标准 `HZ2_Binjiang.glb` 按片区分组，采用轻量树木和简化材质，不包含 Cycles 的体积光、完整着色器和相机布景。

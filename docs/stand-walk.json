@@ -1,0 +1,101 @@
+{
+  "version": "v1.0.1",
+  "place": "篮球场与西看台之间，南北贯通",
+  "basis": [
+    "南北贯通与四五人并排来自现场反馈",
+    "近照核对开口、围网和柱脚。两段航拍核对棚顶与道路位置。"
+  ],
+  "estimates": [
+    "按并排人数估计铺面宽约 3.20 米。转角、进深、坡度与材质待实测。",
+    "模型净空检查使用 2.40 米高度。测试路线包含两端街面。"
+  ],
+  "files": {
+    "HZ2_Binjiang.blend": {
+      "bytes": 502217650,
+      "sha256": "47ea5cb110bd1da32c21d91ada875e3e21b4cbde27c21a70f849f3cc0870e439"
+    },
+    "HZ2_Binjiang.glb": {
+      "bytes": 194168992,
+      "sha256": "d7f117abf0b1278196d7dbdea0e8a51526928cf4e4b1893906b8cf946ba961e5"
+    },
+    "HZ2_Explore.html": {
+      "bytes": 51826399,
+      "sha256": "3cf37be6b262d5bad5a3f764cabf6e6d08da8cf7673a3566adc57f55b5db182e"
+    }
+  },
+  "native": {
+    "format": "Blender 5.3.1",
+    "objects": 21893,
+    "model_polygons": 9231580,
+    "materials": 205,
+    "verified_switches": 61,
+    "images": 77,
+    "render_plants": 10366,
+    "lights": 514,
+    "no_auto_run": true
+  },
+  "glTF": {
+    "importer": "Blender 5.3.1",
+    "validator": "2.0.0-dev.3.10",
+    "triangles": 2585603,
+    "vertices": 5460027,
+    "errors": 0,
+    "warnings": 0
+  },
+  "geometry_clearance": {
+    "native": {
+      "scene": "杭州第二中学 · 滨江校区",
+      "north_span_m": 106.22,
+      "clear_x_m": 3.2,
+      "clear_head_m": 2.4,
+      "obstructions": 0,
+      "surface_tests": 3550,
+      "max_grade_error_mm": 0.0003,
+      "cross_aisles": 0,
+      "meshes": 7
+    },
+    "glb": {
+      "scene": "Scene",
+      "north_span_m": 106.22,
+      "clear_x_m": 3.2,
+      "clear_head_m": 2.4,
+      "obstructions": 0,
+      "surface_tests": 3550,
+      "max_grade_error_mm": 0.0003,
+      "cross_aisles": 0,
+      "meshes": 2
+    }
+  },
+  "collision_grid": {
+    "sha256": "aee1cfc606a7fc017d06bdff06bd82726a7dae165d9d9f71788411bb0069e587",
+    "lanes": 25,
+    "tests": 109025,
+    "buffer_m": 0.4,
+    "max_step_cm": 3
+  },
+  "browser": {
+    "page": "docs/index.html",
+    "offline": true,
+    "views": 14,
+    "test": "W，起步后加按 Shift，两个方向分别通过，里程取单程。",
+    "walk": [
+      {
+        "start": "#f=107.832283,52.003283,0.45,-3,71,7",
+        "metres": 108.466,
+        "max_drift_m": 5e-05,
+        "ground": 33.0
+      },
+      {
+        "start": "#f=108.688358,160.999921,-179.55,-3,71,7",
+        "metres": 108.454,
+        "max_drift_m": 5e-05,
+        "ground": 29.0
+      }
+    ]
+  },
+  "recheck": [
+    "blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python src/check_stand_mesh.py",
+    "python -B src/quickview.py --check",
+    "python -B src/check_stand_walk.py docs/index.html"
+  ]
+}
