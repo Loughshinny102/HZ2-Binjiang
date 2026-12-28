@@ -12,7 +12,7 @@
 
 [扫码投稿](contribute/qr.png)或[打开共用入口](https://loughshinny102.github.io/HZ2-Binjiang/contribute/)，可与 hez-simulator 共用。
 
-[私密投稿](https://hez-binjiang-photo.scentedwatermelon4.chatgpt.site/)免登录，每组最多 9 张，提交后可凭回执码[查询或撤回](https://hez-binjiang-photo.scentedwatermelon4.chatgpt.site/progress)。
+私密投稿免登录，每组最多 9 张。选好照片后逐张或多选标位置，提交后可凭回执码[查询或撤回](https://loughshinny102.github.io/HZ2-Binjiang/contribute/?progress=1)。
 
 [GitHub 公开投稿](https://github.com/Loughshinny102/HZ2-Binjiang/issues/new?template=campus-photo.yml)需要登录，附件上传后即公开。
 
